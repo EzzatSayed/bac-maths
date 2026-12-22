@@ -11,11 +11,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --board:#0A3A2C; --board-2:#072B21; --board-3:#0F4A38;
-  --gold:#E7B45A; --gold-soft:#F3D9A6;
-  --chalk:#F6F3EA; --paper:#FBF8F1; --line:#E4DCC9; --line-2:#EFE9DA;
-  --ink:#12211C; --ink-soft:#5C6B62;
-  --ok:#1E7F5C; --bad:#B8402F;
+  /* ── palette: the channel's board, paper and gold ───────────────── */
+  --c-board:#0A3A2C;          /* surface: board green */
+  --c-board-deep:#072B21;     /* surface-deep */
+  --c-board-light:#0F4A38;    /* surface-alt on dark */
+  --c-accent:#E7B45A;         /* gold: accent */
+  --c-accent-ink:var(--c-accent-ink);     /* text on accent */
+  --c-surface:#FBF8F1;        /* paper */
+  --c-surface-alt:#FFFFFF;    /* card */
+  --c-surface-sunken:var(--c-surface-sunken); /* input / chip ground */
+  --c-ink:#12211C;            /* body text on light */
+  --c-ink-soft:#57655C;       /* secondary text on light */
+  --c-on-dark:#F6F3EA;        /* body text on board */
+  --c-on-dark-soft:#C9D6CF;   /* secondary text on board */
+  --c-line:#E4DCC9;           /* border on light */
+  --c-line-soft:#EFE9DA;      /* hairline on light */
+  --c-line-on-dark:rgba(246,243,234,.18);
+  --c-success:#1E7F5C;        /* success surface tint */
+  --c-success-text:var(--c-success-text);   /* success text on board */
+  --c-success-ink:var(--c-success-ink);    /* success text on light */
+  --c-error:#B8402F;
+  --c-error-text:var(--c-error-text);
+  --c-error-ink:var(--c-error-ink);
   --r:16px; --r-sm:11px;
   --shadow:0 1px 2px rgba(10,58,44,.05),0 10px 30px rgba(10,58,44,.07);
   --font:"Tajawal","Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Arial,sans-serif;
@@ -23,7 +40,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.7;
+body{margin:0;background:var(--c-surface);color:var(--c-ink);font-family:var(--font);line-height:1.7;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 bdi{unicode-bidi:isolate}
 button{font-family:inherit;color:inherit}
@@ -32,190 +49,190 @@ a{color:inherit;text-decoration:none}
 @media(min-width:960px){.wrap{max-width:1000px}}
 
 /* ── top bar ── */
-.top{position:sticky;top:0;z-index:40;background:var(--board);color:var(--chalk);
-  border-bottom:1px solid rgba(231,180,90,.18)}
+.top{position:sticky;top:0;z-index:40;background:var(--c-board);color:var(--c-on-dark);
+  border-bottom:1px solid rgba(231,180,90,.22)}
 .top-in{max-width:600px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
 @media(min-width:960px){.top-in{max-width:1000px}}
-.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(160deg,var(--board-3),var(--board-2));
-  border:1px solid rgba(231,180,90,.35);display:grid;place-items:center;color:var(--gold);
+.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(160deg,var(--c-board-light),var(--c-board-deep));
+  border:1px solid rgba(231,180,90,.35);display:grid;place-items:center;color:var(--c-accent);
   font-family:var(--mono);font-size:16px;font-weight:500;flex:0 0 36px}
 .brand{font-weight:700;font-size:16px;line-height:1.25;letter-spacing:-.2px}
-.brand small{display:block;font-weight:400;font-size:10.5px;letter-spacing:1.4px;color:rgba(246,243,234,.62);font-family:var(--mono)}
+.brand small{display:block;font-weight:400;font-size:10.5px;letter-spacing:1.4px;color:var(--c-on-dark-soft);font-family:var(--mono)}
 .top .spacer{flex:1}
 .chip{font-size:11.5px;padding:5px 10px;border-radius:999px;background:rgba(231,180,90,.12);
-  border:1px solid rgba(231,180,90,.3);color:var(--gold-soft);white-space:nowrap}
-.back-btn{background:rgba(246,243,234,.08);border:1px solid rgba(246,243,234,.16);color:var(--chalk);
+  border:1px solid rgba(231,180,90,.3);color:var(--c-on-dark-soft);white-space:nowrap}
+.back-btn{background:rgba(246,243,234,.08);border:1px solid rgba(246,243,234,.16);color:var(--c-on-dark);
   border-radius:10px;padding:7px 11px;font-size:12.5px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
 .back-btn:hover{background:rgba(246,243,234,.14)}
 
 /* ── hero board ── */
-.hero{background:linear-gradient(165deg,var(--board-3) 0%,var(--board) 45%,var(--board-2) 100%);
-  color:var(--chalk);padding:30px 0 54px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(165deg,var(--c-board-light) 0%,var(--c-board) 45%,var(--c-board-deep) 100%);
+  color:var(--c-on-dark);padding:30px 0 54px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;
   background-image:radial-gradient(rgba(246,243,234,.09) .8px,transparent .8px);background-size:14px 14px;opacity:.6}
 .hero:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:80px;
   background:radial-gradient(60% 100% at 50% 0%,rgba(231,180,90,.10),transparent 70%)}
 .hero-in{max-width:600px;margin:0 auto;padding:0 18px;position:relative;z-index:1}
 @media(min-width:960px){.hero-in{max-width:1000px}}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--c-accent);text-transform:uppercase;margin-bottom:12px}
 .hero h1{margin:0 0 12px;font-size:27px;line-height:1.32;font-weight:700;letter-spacing:-.4px;max-width:22ch}
-.hero h1 .u{position:relative;white-space:nowrap;color:var(--gold-soft)}
+.hero h1 .u{position:relative;white-space:nowrap;color:var(--c-on-dark-soft)}
 .hero h1 .u svg{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:8px}
-.hero p{margin:0;font-size:14px;line-height:1.8;color:rgba(246,243,234,.82);max-width:44ch}
-.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--gold);color:#231A08;
+.hero p{margin:0;font-size:14px;line-height:1.8;color:var(--c-on-dark);max-width:44ch}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--c-accent);color:var(--c-accent-ink);
   font-weight:700;font-size:14.5px;padding:12px 20px;border-radius:12px;border:0;cursor:pointer;
   box-shadow:0 6px 18px rgba(231,180,90,.25)}
-.hero .cta:hover{background:#F0C270}
-.trust{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-size:11.5px;color:rgba(246,243,234,.68)}
+.hero .cta:hover{background:var(--c-accent-hover)}
+.trust{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;font-size:11.5px;color:var(--c-on-dark-soft)}
 .trust span{display:inline-flex;align-items:center;gap:5px}
-.trust i{color:var(--gold);font-style:normal}
+.trust i{color:var(--c-accent);font-style:normal}
 
 /* ── branch segmented ── */
-.branchbar{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;
+.branchbar{display:flex;gap:6px;background:var(--c-surface-alt);border:1px solid var(--c-line);border-radius:14px;
   padding:5px;margin-top:-26px;position:relative;z-index:2;box-shadow:var(--shadow)}
 .branchbar button{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 8px;cursor:pointer;
-  font-size:13.5px;font-weight:600;color:var(--ink-soft);transition:.15s;line-height:1.35}
-.branchbar button b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--ink-soft);font-weight:500}
-.branchbar button.on{background:var(--board);color:var(--chalk);box-shadow:0 4px 12px rgba(10,58,44,.18)}
-.branchbar button.on b{color:var(--gold)}
+  font-size:13.5px;font-weight:600;color:var(--c-ink-soft);transition:.15s;line-height:1.35}
+.branchbar button b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--c-ink-soft);font-weight:500}
+.branchbar button.on{background:var(--c-board);color:var(--c-on-dark);box-shadow:0 4px 12px rgba(10,58,44,.18)}
+.branchbar button.on b{color:var(--c-accent)}
 
 /* ── sections ── */
 .sec{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px}
 .sec h2{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.2px}
-.sec .line{flex:1;height:1px;background:var(--line);transform:translateY(-3px)}
-.sec .count{font-size:11.5px;color:var(--ink-soft);font-family:var(--mono)}
-.progress-line{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-soft);margin-bottom:14px}
-.bar{flex:1;height:5px;border-radius:99px;background:var(--line-2);overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--board),var(--board-3));border-radius:99px;transition:width .4s}
+.sec .line{flex:1;height:1px;background:var(--c-line);transform:translateY(-3px)}
+.sec .count{font-size:11.5px;color:var(--c-ink-soft);font-family:var(--mono)}
+.progress-line{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--c-ink-soft);margin-bottom:14px}
+.bar{flex:1;height:5px;border-radius:99px;background:var(--c-line-soft);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c-board),var(--c-board-light));border-radius:99px;transition:width .4s}
 
 /* ── chapter list ── */
 .chapters{display:grid;gap:9px}
 @media(min-width:960px){.chapters{grid-template-columns:1fr 1fr;gap:11px}}
-.ch{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);
+.ch{display:flex;align-items:center;gap:13px;background:var(--c-surface-alt);border:1px solid var(--c-line);
   border-radius:var(--r);padding:13px 15px;cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s}
-.ch:hover{transform:translateY(-1px);border-color:#D6CCB4;box-shadow:var(--shadow)}
+.ch:hover{transform:translateY(-1px);border-color:var(--c-line);box-shadow:var(--shadow)}
 .ch:active{transform:translateY(0)}
-.ch .num{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1.5px solid var(--line);
-  display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft)}
-.ch.done .num{border-color:var(--board);background:var(--board);color:var(--gold)}
+.ch .num{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1.5px solid var(--c-line);
+  display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;color:var(--c-ink-soft)}
+.ch.done .num{border-color:var(--c-board);background:var(--c-board);color:var(--c-accent)}
 .ch .txt{flex:1;min-width:0}
 .ch .txt b{display:block;font-size:14.5px;font-weight:700;line-height:1.45}
-.ch .txt span{display:block;font-size:11.5px;color:var(--ink-soft);direction:ltr;text-align:right;
+.ch .txt span{display:block;font-size:11.5px;color:var(--c-ink-soft);direction:ltr;text-align:right;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);letter-spacing:.2px}
-.ch .go{color:var(--line);font-size:18px;line-height:1}
-.ch:hover .go{color:var(--gold)}
+.ch .go{color:var(--c-line);font-size:18px;line-height:1}
+.ch:hover .go{color:var(--c-board)}
 .ring{width:30px;height:30px;flex:0 0 30px}
 
 /* ── chapter page ── */
-.crumb{font-size:12px;color:var(--ink-soft);margin:20px 0 8px;font-family:var(--mono);letter-spacing:.3px}
-.crumb a{color:var(--board);font-weight:600;border-bottom:1px solid rgba(10,58,44,.25)}
+.crumb{font-size:12px;color:var(--c-ink-soft);margin:20px 0 8px;font-family:var(--mono);letter-spacing:.3px}
+.crumb a{color:var(--c-board);font-weight:600;border-bottom:1px solid rgba(10,58,44,.25)}
 h1.title{font-size:24px;margin:0 0 3px;letter-spacing:-.4px;line-height:1.3;font-weight:700}
-.subtitle{font-size:12.5px;color:var(--ink-soft);direction:ltr;text-align:right;margin-bottom:18px;font-family:var(--mono)}
+.subtitle{font-size:12.5px;color:var(--c-ink-soft);direction:ltr;text-align:right;margin-bottom:18px;font-family:var(--mono)}
 
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+.card{background:var(--c-surface-alt);border:1px solid var(--c-line);border-radius:var(--r);box-shadow:var(--shadow);
   padding:16px 17px;margin-bottom:13px}
 .card h3{margin:0 0 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;letter-spacing:-.1px}
-.card h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 6px}
+.card h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-accent);flex:0 0 6px}
 
 /* video */
 .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;
-  background:linear-gradient(150deg,var(--board-3),var(--board-2));cursor:pointer;border:0;padding:0;display:block}
+  background:linear-gradient(150deg,var(--c-board-light),var(--c-board-deep));cursor:pointer;border:0;padding:0;display:block}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--chalk)}
+.video .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--c-on-dark)}
 .video .play .btn-play{width:54px;height:54px;border-radius:50%;background:rgba(246,243,234,.14);
   border:1.5px solid rgba(246,243,234,.5);display:grid;place-items:center;font-size:18px;padding-inline-start:3px}
-.video .play span{font-size:12px;color:rgba(246,243,234,.75);font-family:var(--mono);letter-spacing:.6px}
-.video-meta{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:11.5px;color:var(--ink-soft)}
-.video-meta a{color:var(--board);font-weight:600;border-bottom:1px solid rgba(10,58,44,.25)}
+.video .play span{font-size:12px;color:var(--c-on-dark-soft);font-family:var(--mono);letter-spacing:.6px}
+.video-meta{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:11.5px;color:var(--c-ink-soft)}
+.video-meta a{color:var(--c-board);font-weight:600;border-bottom:1px solid rgba(10,58,44,.25)}
 
 /* summary */
-.sum-item{padding:12px 0;border-top:1px dashed var(--line-2)}
+.sum-item{padding:12px 0;border-top:1px dashed var(--c-line-soft)}
 .sum-item:first-of-type{border-top:0;padding-top:0}
-.sum-item b{display:block;font-size:12.5px;color:var(--board);margin-bottom:3px;font-weight:700;letter-spacing:.2px}
+.sum-item b{display:block;font-size:12.5px;color:var(--c-board);margin-bottom:3px;font-weight:700;letter-spacing:.2px}
 .sum-item p{margin:0;font-size:14px;line-height:1.85}
 
 /* formulas */
 .formulas{display:grid;gap:7px}
-.formula{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FCFAF4;
-  border:1px solid var(--line-2);border-inline-start:3px solid var(--gold);border-radius:9px;padding:10px 12px}
-.formula code{font-family:var(--mono);font-size:13.5px;direction:ltr;color:var(--ink);letter-spacing:.2px}
-.formula span{font-size:11px;color:var(--ink-soft);white-space:nowrap}
+.formula{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--c-surface-alt);
+  border:1px solid var(--c-line-soft);border-inline-start:3px solid var(--c-accent);border-radius:9px;padding:10px 12px}
+.formula code{font-family:var(--mono);font-size:13.5px;direction:ltr;color:var(--c-ink);letter-spacing:.2px}
+.formula span{font-size:11px;color:var(--c-ink-soft);white-space:nowrap}
 
 /* practice board */
-.board{background:linear-gradient(160deg,var(--board-3),var(--board-2));border-radius:var(--r);
-  padding:16px 17px;color:var(--chalk);position:relative;overflow:hidden;margin-bottom:13px}
+.board{background:linear-gradient(160deg,var(--c-board-light),var(--c-board-deep));border-radius:var(--r);
+  padding:16px 17px;color:var(--c-on-dark);position:relative;overflow:hidden;margin-bottom:13px}
 .board:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(246,243,234,.07) .7px,transparent .7px);
   background-size:12px 12px;opacity:.7;pointer-events:none}
 .board > *{position:relative}
 .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:11px}
-.qhead .tag{font-family:var(--mono);letter-spacing:1px;color:var(--gold);text-transform:uppercase}
-.qhead .n{color:rgba(246,243,234,.6)}
+.qhead .tag{font-family:var(--mono);letter-spacing:1px;color:var(--c-accent);text-transform:uppercase}
+.qhead .n{color:var(--c-on-dark-soft)}
 .qtext{font-size:16px;line-height:1.85;margin:0 0 14px;font-weight:500}
 .qtext code{font-family:var(--mono);direction:ltr;background:rgba(246,243,234,.10);padding:1px 6px;border-radius:5px;font-size:14.5px}
 .answer-row{display:flex;gap:7px}
 .answer-row input{flex:1;min-width:0;font-family:var(--mono);font-size:16px;padding:12px 14px;border-radius:11px;
-  border:1.5px solid rgba(246,243,234,.22);background:rgba(246,243,234,.07);color:var(--chalk);direction:ltr;text-align:left}
-.answer-row input::placeholder{color:rgba(246,243,234,.42);font-family:var(--font);direction:rtl;text-align:right}
-.answer-row input:focus{outline:none;border-color:var(--gold);background:rgba(246,243,234,.11)}
+  border:1.5px solid rgba(246,243,234,.22);background:rgba(246,243,234,.07);color:var(--c-on-dark);direction:ltr;text-align:left}
+.answer-row input::placeholder{color:var(--c-on-dark-soft);font-family:var(--font);direction:rtl;text-align:right}
+.answer-row input:focus{outline:none;border-color:var(--c-accent);background:rgba(246,243,234,.11)}
 .btn{border:0;border-radius:11px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;
-  background:var(--gold);color:#231A08;transition:.14s}
-.btn:hover{background:#F0C270}
-.btn.ghost{background:rgba(246,243,234,.10);color:var(--chalk);border:1px solid rgba(246,243,234,.18)}
+  background:var(--c-accent);color:var(--c-accent-ink);transition:.14s}
+.btn:hover{background:var(--c-accent-hover)}
+.btn.ghost{background:rgba(246,243,234,.10);color:var(--c-on-dark);border:1px solid rgba(246,243,234,.18)}
 .btn.ghost:hover{background:rgba(246,243,234,.16)}
-.btn.light{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.btn.light:hover{border-color:#D6CCB4}
+.btn.light{background:var(--c-surface-alt);border:1px solid var(--c-line);color:var(--c-ink)}
+.btn.light:hover{border-color:var(--c-line)}
 .keypad{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px}
 .keypad button{background:rgba(246,243,234,.07);border:1px solid rgba(246,243,234,.13);border-radius:8px;
-  padding:8px 0;font-size:13px;font-family:var(--mono);color:rgba(246,243,234,.85);cursor:pointer;direction:ltr}
+  padding:8px 0;font-size:13px;font-family:var(--mono);color:var(--c-on-dark);cursor:pointer;direction:ltr}
 .keypad button:hover{background:rgba(246,243,234,.14)}
 
 /* feedback */
 .feedback{margin-top:13px;border-radius:12px;padding:12px 14px;font-size:13.5px;display:none;line-height:1.75}
 .feedback.show{display:block;animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.feedback.ok{background:rgba(30,127,92,.16);border:1px solid rgba(30,127,92,.4);color:#B9E7D3}
-.feedback.bad{background:rgba(184,64,47,.16);border:1px solid rgba(184,64,47,.4);color:#F3C9C2}
-.feedback b{display:block;margin-bottom:3px;font-size:13.5px;color:#fff}
+.feedback.ok{background:rgba(30,127,92,.16);border:1px solid rgba(30,127,92,.4);color:var(--c-success-text)}
+.feedback.bad{background:rgba(184,64,47,.16);border:1px solid rgba(184,64,47,.4);color:var(--c-error-text)}
+.feedback b{display:block;margin-bottom:3px;font-size:13.5px;color:var(--c-surface-alt)}
 .steps{margin-top:13px;border-top:1px solid rgba(246,243,234,.14);padding-top:12px;display:none}
 .steps.show{display:block}
 .steps ol{margin:0;padding-inline-start:18px}
-.steps li{font-size:13.5px;margin-bottom:8px;line-height:1.8;color:rgba(246,243,234,.92)}
+.steps li{font-size:13.5px;margin-bottom:8px;line-height:1.8;color:var(--c-on-dark)}
 .steps .more{margin-top:8px}
 
 /* tutor */
-.tutor{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+.tutor{background:var(--c-surface-alt);border:1px solid var(--c-line);border-radius:var(--r);box-shadow:var(--shadow);
   padding:16px 17px;margin-bottom:13px}
 .tutor h3{margin:0 0 3px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
-.tutor h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.tutor p.sub{margin:0 0 13px;font-size:12px;color:var(--ink-soft)}
+.tutor h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-accent)}
+.tutor p.sub{margin:0 0 13px;font-size:12px;color:var(--c-ink-soft)}
 .chat{display:flex;flex-direction:column;gap:9px}
 .msg{max-width:94%;padding:11px 13px;border-radius:13px;font-size:13.5px;line-height:1.8;animation:pop .18s ease-out}
-.msg.me{align-self:flex-start;background:#F1EDE1;color:var(--ink);font-family:var(--mono);font-size:13px;direction:ltr;text-align:left}
-.msg.bot{align-self:flex-end;background:linear-gradient(160deg,var(--board-3),var(--board-2));color:var(--chalk)}
-.msg.bot .name{font-size:10.5px;color:var(--gold);font-weight:700;display:block;margin-bottom:4px;letter-spacing:.6px;font-family:var(--mono)}
+.msg.me{align-self:flex-start;background:var(--c-surface-sunken);color:var(--c-ink);font-size:13.5px;text-align:right}
+.msg.bot{align-self:flex-end;background:linear-gradient(160deg,var(--c-board-light),var(--c-board-deep));color:var(--c-on-dark)}
+.msg.bot .name{font-size:10.5px;color:var(--c-accent);font-weight:700;display:block;margin-bottom:4px;letter-spacing:.6px;font-family:var(--mono)}
 .msg.bot ol{margin:9px 0 0;padding-inline-start:18px}
 .msg.bot li{font-size:13px;margin-bottom:7px;line-height:1.8}
 .msg.bot .badge{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;
-  margin-bottom:7px;background:rgba(231,180,90,.18);color:var(--gold-soft);letter-spacing:.3px}
-.msg.bot .badge.ok{background:rgba(30,127,92,.28);color:#BFEBD7}
+  margin-bottom:7px;background:rgba(231,180,90,.22);color:var(--c-on-dark-soft);letter-spacing:.3px}
+.msg.bot .badge.ok{background:rgba(30,127,92,.28);color:var(--c-success-text)}
 .msg.bot code{font-family:var(--mono);background:rgba(246,243,234,.12);padding:1px 6px;border-radius:5px;direction:ltr;display:inline-block}
 .tutor-input{display:flex;gap:7px;margin-top:13px}
-.tutor-input input{flex:1;min-width:0;border-radius:11px;border:1.5px solid var(--line);background:#FCFAF4;
-  padding:12px 14px;font-size:14px;font-family:var(--font);color:var(--ink)}
-.tutor-input input:focus{outline:none;border-color:var(--board);background:#fff}
-.tutor-input button{border:0;border-radius:11px;background:var(--board);color:var(--chalk);font-weight:700;
+.tutor-input input{flex:1;min-width:0;border-radius:11px;border:1.5px solid var(--c-line);background:var(--c-surface-alt);
+  padding:12px 14px;font-size:14px;font-family:var(--font);color:var(--c-ink)}
+.tutor-input input:focus{outline:none;border-color:var(--c-board);background:var(--c-surface-alt)}
+.tutor-input button{border:0;border-radius:11px;background:var(--c-board);color:var(--c-on-dark);font-weight:700;
   padding:0 18px;cursor:pointer;font-size:14px}
-.tutor-input button:hover{background:var(--board-3)}
+.tutor-input button:hover{background:var(--c-board-light)}
 .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.quick button{background:#F4F0E5;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;
+.quick button{background:var(--c-surface-sunken);border:1px solid var(--c-line);color:var(--c-ink-soft);border-radius:999px;
   padding:6px 11px;font-size:11.5px;cursor:pointer}
-.quick button:hover{border-color:var(--board);color:var(--board)}
+.quick button:hover{border-color:var(--c-board);color:var(--c-board)}
 
-.foot{text-align:center;font-size:11.5px;color:var(--ink-soft);margin:28px 0 0;line-height:2}
-.foot a{color:var(--board);font-weight:600;border-bottom:1px solid rgba(10,58,44,.25)}
-.tiny{font-size:11.5px;color:var(--ink-soft)}
+.foot{text-align:center;font-size:11.5px;color:var(--c-ink-soft);margin:28px 0 0;line-height:2}
+.foot a{color:var(--c-board);font-weight:600;border-bottom:1px solid rgba(10,58,44,.25)}
+.tiny{font-size:11.5px;color:var(--c-ink-soft)}
 .hidden{display:none!important}
-.err{color:#F3C9C2;font-size:12.5px;margin-top:8px;display:none}
+.err{color:var(--c-error-text);font-size:12.5px;margin-top:8px;display:none}
 .err.show{display:block}
 
 code,.formula code{unicode-bidi:isolate;direction:ltr}
@@ -225,6 +242,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 </head>
 <body class="rtl">
 <div id="app"></div>
+
 
 
 
@@ -655,7 +673,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
   var CHAPTERS = [
     {
       id: 'ln', name: 'logarithme népérien', fr: 'Fonction logarithme népérien',
-      branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', order: 1,
+      branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', order: 4,
       sections: [
         { t: 'الفكرة', p: 'الـ ln هي fonction réciproque للـ exponentielle e^x. معرّفة بس على ]0, +∞[، لأنّ e^x ما بتعطي إلا أعداد موجبة.' },
         { t: 'propriétés', p: 'ln(ab) = ln a + ln b، و ln(a/b) = ln a − ln b، و ln(aⁿ) = n·ln a. و ln(1) = 0، ln(e) = 1.' },
@@ -673,7 +691,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'exp', name: 'fonction exponentielle', fr: 'Fonction exponentielle',
-      branches: ['SV', 'GS'], video: 'NIpIW_PYQNs', order: 2,
+      branches: ['SV', 'GS'], video: 'NIpIW_PYQNs', order: 5,
       sections: [
         { t: 'الفكرة', p: 'e^x معرّفة على كل ℝ، وموجبة دايماً، وما بتوصل للصفر. e⁰ = 1.' },
         { t: 'dérivée', p: 'dérivée الـ e^u هي u′·e^u. يعني الـ exponentielle هي dérivée حالها.' },
@@ -691,16 +709,16 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'int', name: 'intégrale', fr: 'Les intégrales',
-      branches: ['SV', 'GS'], video: '_FM8Ao2_HnQ', order: 3,
+      branches: ['SV', 'GS'], video: '_FM8Ao2_HnQ', order: 6,
       sections: [
         { t: 'الفكرة', p: 'الـ intégrale هي العملية العكسية للـ dérivation. إذا F′ = f، منقول F هي primitive لـ f.' },
-        { t: 'les bases', p: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C، و ∫(1/x) dx = ln|x| + C، و ∫e^x dx = e^x + C.' },
+        { t: 'les bases', p: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C (لـ n ≠ −1)، و ∫(1/x) dx = ln|x| + C، و ∫e^x dx = e^x + C.' },
         { t: 'linéarité', p: '∫(af + bg) = a∫f + b∫g. يعني منفصل ومنشتغل terme terme.' },
         { t: 'bornes', p: 'الـ intégrale définie ∫ₐᵇ f(x)dx = F(b) − F(a). النتيجة عدد، مش fonction.' },
         { t: 'attention', p: 'ما تنسى + C بالـ primitive، وما تنسى تعوّض les deux bornes بالـ intégrale définie.' }
       ],
       formulas: [
-        { e: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C', n: 'puissance' },
+        { e: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C، n ≠ −1', n: 'puissance' },
         { e: '∫dx/x = ln|x| + C', n: 'logarithme' },
         { e: '∫e^x dx = e^x + C', n: 'exponentielle' },
         { e: '∫ₐᵇ f = F(b) − F(a)', n: 'intégrale définie' }
@@ -709,7 +727,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'tech', name: 'techniques d’intégration', fr: 'Méthodes d’intégration',
-      branches: ['SV', 'GS'], video: "_4Rg6fImH6s", order: 4,
+      branches: ['SV', 'GS'], video: "_4Rg6fImH6s", order: 7,
       sections: [
         { t: 'الفكرة', p: 'لمّا الـ intégrale ما بتكون مباشرة، منستعمل قاعدة: تغيير متغيّر، أو intégration par parties.' },
         { t: 'u′/u', p: 'كل intégrale شكلها u′/u نتيجتها ln|u| + C. هيدا أسرع من كل شي.' },
@@ -726,7 +744,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'app', name: 'applications de l’intégrale', fr: 'Applications du calcul intégral',
-      branches: ['SV'], video: '7_KQLY-DfWE', order: 5,
+      branches: ['SV'], video: '7_KQLY-DfWE', order: 8,
       sections: [
         { t: 'aire', p: 'الـ aire بين courbe f وaxe الـ abscisses بين a وb = ∫ₐᵇ |f(x)|dx. ولمّا f فوق l’axe، منشيل القيمة المطلقة.' },
         { t: 'entre deux courbes', p: 'الـ aire بين f وg = ∫ₐᵇ (f − g)dx، مع f فوق g على المجال.' },
@@ -742,7 +760,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'prob', name: 'probabilités conditionnelles', fr: 'Probabilité conditionnelle',
-      branches: ['SV', 'GS'], video: 'F6CV4X7mdIM', order: 6,
+      branches: ['SV', 'GS'], video: 'F6CV4X7mdIM', order: 9,
       sections: [
         { t: 'الفكرة', p: 'P(A|B) هي probabilité A بشرط إنّ B صار. منحسبها P(A∩B)/P(B)، و P(B) لازم تكون > 0.' },
         { t: 'produit', p: 'P(A∩B) = P(B)·P(A|B). هيدي القاعدة اللي منبني فيها شجرة الـ probabilités.' },
@@ -759,7 +777,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'va', name: 'variable aléatoire', fr: 'Variable aléatoire',
-      branches: ['SV'], video: '-DLS9aBXmZk', order: 7,
+      branches: ['SV'], video: '-DLS9aBXmZk', order: 10,
       sections: [
         { t: 'الفكرة', p: 'الـ variable aléatoire X بتربط كل نتيجة برقم. وقانون الـ probabilité بيعطي لكل قيمة xᵢ الـ probabilité تبعها pᵢ.' },
         { t: 'espérance', p: 'E(X) = Σ xᵢ·pᵢ. يعني المعدّل على المدى الطويل.' },
@@ -775,7 +793,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'cont', name: 'continuité et TVI', fr: 'Continuité et TVI',
-      branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 8,
+      branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11,
       sections: [
         { t: 'continuité', p: 'f continue بـ x₀ إذا lim f(x) = f(x₀) لمّا x→x₀. الـ courbe بتضلّ متّصلة بلا فجوة.' },
         { t: 'TVI', p: 'إذا f continue على [a,b] و f(a)·f(b) < 0، في على الأقل حل للـ équation f(x)=0 بين a وb.' },
@@ -789,7 +807,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'der2', name: 'dérivée seconde et convexité', fr: 'Dérivée seconde et convexité',
-      branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 9,
+      branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 12,
       sections: [
         { t: 'الفكرة', p: 'الـ dérivée seconde f″ هي dérivée الـ f′. الـ signe تبعها بيحكيلنا عن الـ convexité.' },
         { t: 'convexité', p: 'إذا f″ > 0 على مجال، f convexe والـ courbe فوق tangenteّاتها.' },
@@ -804,7 +822,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     },
     {
       id: 'recip', name: 'fonctions réciproques', fr: 'Fonctions réciproques',
-      branches: ['SV'], video: 'lqEc7W1psus', order: 10,
+      branches: ['SV'], video: 'lqEc7W1psus', order: 13,
       sections: [
         { t: 'الفكرة', p: 'الـ fonction réciproque f⁻¹ بترجّع كل صورة لسابقها. موجودة إذا f continue وmonotone على مجال.' },
         { t: 'graphe', p: 'الـ courbe تبع f⁻¹ هي الـ courbe تبع f معكوسة بالنسبة للـ droite y = x.' },
@@ -944,7 +962,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
   function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function nz(a, b) { var v = 0; while (v === 0) v = ri(a, b); return v; }
-  function sgn(v) { return v < 0 ? ' − ' + Math.abs(v) : ' + ' + v; }
+  function sgn(v) { return v === 0 ? '' : (v < 0 ? ' − ' + Math.abs(v) : ' + ' + v); }
 
   var GEN = {};
 
@@ -1230,8 +1248,8 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
   };
 
   GEN.inverseValue = function () {
-    var a = ri(2, 3), b = nz(1, 5);
-    var y = a * 4 + b;
+    var a = ri(2, 3), b = nz(1, 5), x0 = ri(2, 9);
+    var y = a * x0 + b;
     return {
       prompt: 'إذا f(x) = ' + a + 'x' + sgn(b) + '، احسب f⁻¹(' + y + ').',
       placeholder: 'f⁻¹(' + y + ') = …',
@@ -1296,6 +1314,8 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
   var E = global.Engine;
   function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function g2(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function frac(n, d) { if (d < 0) { n = -n; d = -d; } var k = g2(n, d); n = n / k; d = d / k; return d === 1 ? String(n) : n + '/' + d; }
   var GEN = global.GEN || {};
 
   GEN.probCond = function () {
@@ -1306,7 +1326,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     return {
       prompt: 'إذا P(A∩B) = ' + P(pab) + ' و P(B) = ' + P(pb) + '، احسب P(A|B).',
       placeholder: 'P(A|B) = …',
-      kind: 'num', answer: val, tol: 0.0005,
+      kind: 'num', answer: val, tol: 0.0005, answerText: frac(pab[0] * pb[1], pab[1] * pb[0]),
       traps: [],
       steps: [
         'القاعدة: P(A|B) = P(A∩B)/P(B).',
@@ -1455,20 +1475,89 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 
   global.GEN = GEN;
 })(window);
+/* المدرّس: يبني السياق من تقدّم التلميذ، بيبعت للـ Worker إذا موجود، وإلا بيرجع لخطة الفصل (fallback صادق). */
+(function (global) {
+  'use strict';
+  var TUTOR_URL = '';           // ينحط رابط الـ Worker هون (أو window.BAC_TUTOR_URL قبل التحميل) — بلا إعادة بناء
+  var MODEL = 'gemini-3.5-flash-lite';
+
+  function url() { return (global.BAC_TUTOR_URL || TUTOR_URL || '').trim(); }
+  function enabled() { return !!url(); }
+
+  // ── تقدّم التلميذ: محفوظ على الجهاز، مبني لكل فصل ─────────────────────
+  var KEY = 'bac_progress_v2';
+  function read() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function write(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { } }
+
+  var P = {
+    open: function (chapterId) {
+      var p = read(); var c = p[chapterId] || { opened: 0, attempts: 0, correct: 0, mistakes: [], lastFamily: null, stoppedAt: null };
+      c.opened++; c.lastOpen = new Date().toISOString(); p[chapterId] = c; write(p);
+    },
+    answered: function (chapterId, family, ok, why) {
+      var p = read(); var c = p[chapterId] || { opened: 0, attempts: 0, correct: 0, mistakes: [] };
+      c.attempts++; if (ok) c.correct++;
+      if (!ok && why) { c.mistakes.push({ family: family || '', why: String(why).slice(0, 140), at: new Date().toISOString() }); if (c.mistakes.length > 8) c.mistakes.shift(); }
+      c.lastFamily = family || c.lastFamily; p[chapterId] = c; write(p);
+    },
+    stop: function (chapterId, where) {
+      var p = read(); var c = p[chapterId] || { opened: 0, attempts: 0, correct: 0, mistakes: [] };
+      c.stoppedAt = where; p[chapterId] = c; write(p);
+    },
+    summary: function (chapterId) {
+      var c = read()[chapterId]; if (!c) return 'ما في سجل بعد.';
+      return 'فتح الفصل ' + c.opened + ' مرّة، جاوب ' + c.attempts + ' مرّة، صح ' + c.correct + '، آخر أغلاط: ' +
+        (c.mistakes.length ? c.mistakes.slice(-3).map(function (m) { return m.why; }).join(' | ') : 'ما في');
+    },
+    all: read
+  };
+
+  // ── السياق اللي بينبعت للموديل ─────────────────────────────────────────
+  function context(chapter, inst, branch) {
+    return {
+      branch: branch,
+      chapter: { id: chapter.id, title: chapter.title ? chapter.title.ar : chapter.name, fr: chapter.fr },
+      exercise: inst ? { prompt: inst.prompt, answer: inst.answerText || String(inst.answer), family: inst.family, kind: inst.kind } : null,
+      progress: P.summary(chapter.id),
+      level: 'Bac Libanais'
+    };
+  }
+
+  // ── النداء ─────────────────────────────────────────────────────────────
+  function ask(payload) {
+    if (!enabled()) return Promise.resolve(null);
+    return fetch(url(), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ model: MODEL, message: payload.message, context: payload.context, history: payload.history || [] })
+    }).then(function (r) { if (!r.ok) throw new Error('worker ' + r.status); return r.json(); })
+      .then(function (d) { return d && d.ok ? d : null; })
+      .catch(function () { return null; });
+  }
+
+  global.TUTOR = { ask: ask, context: context, enabled: enabled, progress: P, model: MODEL, setUrl: function (u) { TUTOR_URL = u; } };
+})(window);
 /* الواجهة */
 (function () {
   'use strict';
-  var E = window.Engine, C = window.CONTENT, GEN = window.GEN, ACCESS = window.ACCESS, t = window.I18N.t;
+  var E = window.Engine, C = window.CONTENT, GEN = window.GEN, ACCESS = window.ACCESS, t = window.I18N.t, TUTOR = window.TUTOR;
   var app = document.getElementById('app');
   var state = { branch: 'SV', inst: {}, reveal: {}, chat: {}, play: {} };
 
-  var MATH_RE = /([A-Za-z\u00C0-\u024F0-9<>=\u2264\u2265\u2260\u2070-\u209f\u221e\u03c0\u221a\u2212\[\]][A-Za-z\u00C0-\u024F0-9\u2070-\u209f\u221e\u03c0\u221a\u2032'^\/()\[\]{}+\-\u2212*\u00b7=.,<>\u2264\u2265\u2260\u2192\u27f9\u2208 ]*)/g;
+  var ARABIC = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  var HASMATH = /[A-Za-z0-9\u00C0-\u024F<>=+\-*/^()\[\]{}\u00b7\u2212\u221e\u03c0\u221a\u222b\u2211\u2229\u222a\u2032\u2033\u2070-\u209f\u2080-\u209f]/;
+  // كل مقطع مش عربي وفيه رموز رياضية بينعزل LTR — بلا قائمة محارف ثابتة
   function mathify(s) {
-    return String(s).replace(MATH_RE, function (m) {
-      var t = m.replace(/\s+$/, ''), tail = m.slice(t.length);
-      if (!t) return m;
-      return '<bdi dir="ltr">' + t + '</bdi>' + tail;
-    });
+    s = String(s);
+    if (/<\/?[a-z]/i.test(s)) return s;               // ما نلمس HTML جاهز
+    return s.split(/([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)/).map(function (part) {
+      if (!part || ARABIC.test(part) || !HASMATH.test(part)) return part;
+      var t = part.replace(/^\s+/, ''), lead = part.slice(0, part.length - t.length);
+      var t2 = t.replace(/\s+$/, ''), tail = t.slice(t2.length);
+      return lead + '<bdi dir="ltr">' + t2 + '</bdi>' + tail;
+    }).join('');
   }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }
 
@@ -1542,7 +1631,14 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
   function newQuestion(ch) {
     var fam = ch.families[Math.floor(Math.random() * ch.families.length)];
     var fn = GEN[fam.g]; if (!fn) return null;
-    var inst = fn(); inst.family = fam.g; return inst;
+    var inst = fn(); inst.family = fam.g;
+    if (inst.kind === 'choice') {
+      var correctText = inst.correct;
+      var arr = inst.choices.slice();
+      for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp; }
+      inst.choices = arr; inst.correct = correctText;
+    }
+    return inst;
   }
   function instFor(ch) {
     if (!state.inst[ch.id]) {
@@ -1670,6 +1766,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     if (err) err.className = 'err';
     var res = diagnose(txt, inst);
     bump(ch.id, res.ok);
+    if (TUTOR) TUTOR.progress.answered(ch.id, inst.family, res.ok, res.ok ? '' : res.why);
     if (window.BAC_ANALYTICS) BAC_ANALYTICS.log(res.ok ? 'practice_correct' : 'practice_wrong', ch.id);
     var fb = document.getElementById('fb');
     fb.className = 'feedback show ' + (res.ok ? 'ok' : 'bad');
@@ -1720,12 +1817,26 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       reply = { who: 'bot', ok: false, badge: 'من وين تبلّش', text: 'خدها بهالترتيب، وكل خطوة بتطلع من اللي قبلها:', steps: ch.sections.map(function (s) { return '<b>' + s.t + ':</b> ' + s.p; }).concat(inst.steps.slice(0, 2)) };
     }
     chat.push(reply);
-    var c = document.getElementById('chat'); if (c) c.innerHTML = chat.map(renderMsg).join('');
+    paintChat(ch);
+    // إذا الـ Worker موصول، منسأل الموديل ومنستبدل الجواب لمّا يوصل
+    if (TUTOR && TUTOR.enabled() && asksMethod === false || (TUTOR && TUTOR.enabled())) {
+      var history = chat.slice(-6).map(function (m) { return { role: m.who === 'me' ? 'user' : 'model', text: m.text }; });
+      TUTOR.ask({ message: text, context: TUTOR.context(ch, inst, state.branch), history: history }).then(function (res) {
+        if (!res) return;
+        var bot = { who: 'bot', ok: false, badge: res.badge || t('namedMistake'), text: mathify(res.text || ''), steps: (res.steps || []).map(function (x) { return mathify(x); }) };
+        chat[chat.length - 1] = bot; paintChat(ch);
+      });
+    }
   };
+
+  function paintChat(ch) {
+    var c = document.getElementById('chat'); if (!c) return;
+    c.innerHTML = (state.chat[ch.id] || []).map(renderMsg).join('');
+  }
 
   function render() {
     var ch = currentChapter();
-    if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); }
+    if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (TUTOR) TUTOR.progress.open(ch.id); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); }
     else renderHome();
     window.scrollTo(0, 0);
   }
