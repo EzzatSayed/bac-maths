@@ -427,6 +427,10 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 .jump{display:flex;gap:8px;margin:var(--sp-2) 0 var(--sp-4)}
 .jump .btn{flex:0 0 auto;background:var(--c-surface-alt);color:var(--ch);border:1px solid var(--ch-line);font-size:var(--fs-sm)}
 .jump .btn:hover{background:var(--ch-soft)}
+/* صندوق القراءة: أوضح — هو الدليل اللي لازم التلميذ يشوفو */
+.bread{padding:12px 14px;border-width:1.5px;border-color:var(--ch-line);background:var(--ch-soft)}
+.bread b{font-size:12.5px;font-weight:700;color:var(--ch);margin-bottom:6px;letter-spacing:.2px}
+.bread code{font-size:17px;font-weight:600;color:var(--c-ink)}
 
 </style>
 </head>
@@ -468,7 +472,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
       board: 'اللوح', boardHint: 'اكتب الحل بإيدك متل ما بتكتبه عالورقة، وبعدها اضغط صحّح حلّي.',
       pen: 'قلم', eraser: 'ممحاة', undo: 'تراجع', clear: 'مسح', checkMyWork: 'صحّح حلّي',
       boardEmpty: 'اللوح فاضي. اكتب خطواتك الأول.',
-      boardAsk: 'هيدي حلّي مكتوب بخط إيدي عاللوح. جاوبني بهالترتيب وبلا زيادة: سطر أول بيبلّش بـ«قراءة:» وبعده بالحرف شو شايف مكتوب عاللوح. سطر تاني بيبلّش بـ«تصحيح:» وبعده التصحيح عاللي كتبته انت بالقراءة بس، مش عالتمرين. إذا القراءة غير واضحة اكتب «قراءة: غير واضح» وما تكتب تصحيح.',
+      boardAsk: 'هيدي حلّي مكتوب بخط إيدي عاللوح. جاوبني بهالترتيب وبلا زيادة: سطر أول بيبلّش بـ«قراءة:» وبعده بالحرف شو شايف مكتوب عاللوح. سطر تاني بيبلّش بـ«تصحيح:» وبعده التصحيح عاللي كتبته انت بالقراءة بس، مش عالتمرين. إذا السطر صحيح: قول بجملة وحدة قصيرة إنه صح وليش، بلا مدح زايد، وإذا في تمرين بالفصل قول شو بيفيده هالجواب. إذا في غلطة: سمّيها بالاسم بجملة، وبعدها الخطوة الصح. إذا القراءة غير واضحة اكتب «قراءة: غير واضح» وما تكتب تصحيح.',
       boardFail: 'ما وصلني جواب من المدرّس هالمرة. جرّب اضغط صحّح حلّي من جديد.',
       boardRead: 'هيدا اللي شفته عاللوح:',
       boardUnreadable: 'ما قدرت أقرا خطك عاللوح. اكتب من جديد أكبر وأوضح — وبعدها بصحّحلك.',
