@@ -672,14 +672,14 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 
   var CHAPTERS = [
     {
-      id: 'ln', name: 'logarithme népérien', fr: 'Fonction logarithme népérien',
+      id: 'ln', name: 'اللوغاريتم النيبيري', fr: 'Fonction logarithme népérien',
       branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', order: 4,
       sections: [
-        { t: 'الفكرة', p: 'الـ ln هي fonction réciproque للـ exponentielle e^x. معرّفة بس على ]0, +∞[، لأنّ e^x ما بتعطي إلا أعداد موجبة.' },
-        { t: 'propriétés', p: 'ln(ab) = ln a + ln b، و ln(a/b) = ln a − ln b، و ln(aⁿ) = n·ln a. و ln(1) = 0، ln(e) = 1.' },
-        { t: 'dérivée', p: 'dérivée الـ ln(u) هي u′/u. إذا u(x) = x، بتصير 1/x.' },
-        { t: 'limites', p: 'لـ x→0⁺ الـ ln رايحة لـ −∞. ولـ x→+∞ رايحة لـ +∞. و ln x / x رايحة لـ 0.' },
-        { t: 'méthode', p: 'أول شي ensemble de définition: اللي جوّا الـ ln لازم يكون x > 0. بعدين dérivée، بعدين tableau de variations، وبعدها الرسم.' }
+        { t: 'الفكرة', p: 'الـln هي fonction réciproque للـexponentielle e^x. معرّفة بس على ]0, +∞[، لأنّ e^x ما بتعطي إلا أعداد موجبة.' },
+        { t: 'propriétés', p: 'ln(ab) = ln a + ln b، و ln(a/b) = ln a − ln b، و ln(aⁿ) = n·ln a. و ln(1) = 0، و ln(e) = 1.' },
+        { t: 'dérivée', p: 'الـdérivée تبع الـln(u) هي u′/u. وإذا كان u(x) = x، بتصير 1/x.' },
+        { t: 'limites', p: 'لمّا x→0⁺ الـln رايحة لـ −∞، ولمّا x→+∞ رايحة لـ +∞. و ln x / x رايحة لـ 0.' },
+        { t: 'méthode', p: 'أول شي منحدّد الـensemble de définition: اللي جوّا الـln لازم يكون x > 0. بعدين منحسب الـdérivée، بعدين الـtableau de variations، وبعدها منرسم.' }
       ],
       formulas: [
         { e: 'ln(ab) = ln a + ln b', n: 'produit' },
@@ -690,32 +690,32 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'deriveLnU', n: 2 }, { g: 'solveLn', n: 1 }, { g: 'limitLn', n: 1 }]
     },
     {
-      id: 'exp', name: 'fonction exponentielle', fr: 'Fonction exponentielle',
+      id: 'exp', name: 'الدالة الأسّية', fr: 'Fonction exponentielle',
       branches: ['SV', 'GS'], video: 'NIpIW_PYQNs', order: 5,
       sections: [
-        { t: 'الفكرة', p: 'e^x معرّفة على كل ℝ، وموجبة دايماً، وما بتوصل للصفر. e⁰ = 1.' },
-        { t: 'dérivée', p: 'dérivée الـ e^u هي u′·e^u. يعني الـ exponentielle هي dérivée حالها.' },
-        { t: 'limites', p: 'لـ x→−∞ الـ e^x رايحة لـ 0. ولـ x→+∞ رايحة لـ +∞، وأسرع من أي puissance: e^x/x → +∞.' },
-        { t: 'الربط مع ln', p: 'e^{ln a} = a لكل a > 0، و ln(e^x) = x لكل x. هيدا اللي بيخلّينا نحلّ équations فيها e.' },
-        { t: 'méthode', p: 'منحطّ كل شي على طرف، منستعمل propriétés الـ exposants، ومنوصل لـ e^A = e^B يعني A = B.' }
+        { t: 'الفكرة', p: 'e^x معرّفة على كل ℝ، وموجبة دايماً، وما بتوصل للصفر. و e⁰ = 1.' },
+        { t: 'dérivée', p: 'الـdérivée تبع e^u هي u′·e^u. يعني الـexponentielle هي dérivée حالها.' },
+        { t: 'limites', p: 'لمّا x→−∞ الـe^x رايحة لـ 0، ولمّا x→+∞ رايحة لـ +∞، وأسرع من أي puissance: e^x/x → +∞.' },
+        { t: 'الربط مع الـln', p: 'e^{ln a} = a لكل a > 0، و ln(e^x) = x لكل x. وهيدا اللي بيخلّينا نحلّ équations فيها e.' },
+        { t: 'méthode', p: 'منحطّ كل شي على طرف، منستعمل propriétés الـexposants، ومنوصل لـ e^A = e^B يعني A = B.' }
       ],
       formulas: [
         { e: 'e^{a+b} = e^a·e^b', n: 'produit' },
         { e: 'e^{a−b} = e^a/e^b', n: 'quotient' },
         { e: '(e^u)′ = u′·e^u', n: 'dérivée' },
-        { e: 'e^{ln a} = a', n: 'الربط مع ln' }
+        { e: 'e^{ln a} = a', n: 'الربط مع الـln' }
       ],
       families: [{ g: 'deriveExpU', n: 2 }, { g: 'solveExp', n: 1 }, { g: 'limitExp', n: 1 }]
     },
     {
-      id: 'int', name: 'intégrale', fr: 'Les intégrales',
+      id: 'int', name: 'التكامل', fr: 'Les intégrales',
       branches: ['SV', 'GS'], video: '_FM8Ao2_HnQ', order: 6,
       sections: [
-        { t: 'الفكرة', p: 'الـ intégrale هي العملية العكسية للـ dérivation. إذا F′ = f، منقول F هي primitive لـ f.' },
-        { t: 'les bases', p: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C (لـ n ≠ −1)، و ∫(1/x) dx = ln|x| + C، و ∫e^x dx = e^x + C.' },
+        { t: 'الفكرة', p: 'الـintégrale هي العملية العكسية للـdérivation. إذا F′ = f، منقول إنّ F هي primitive تبع f.' },
+        { t: 'les bases', p: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C (لـ n ≠ −1)، و ∫dx/x = ln|x| + C، و ∫e^x dx = e^x + C.' },
         { t: 'linéarité', p: '∫(af + bg) = a∫f + b∫g. يعني منفصل ومنشتغل terme terme.' },
-        { t: 'bornes', p: 'الـ intégrale définie ∫ₐᵇ f(x)dx = F(b) − F(a). النتيجة عدد، مش fonction.' },
-        { t: 'attention', p: 'ما تنسى + C بالـ primitive، وما تنسى تعوّض les deux bornes بالـ intégrale définie.' }
+        { t: 'bornes', p: 'الـintégrale définie ∫ₐᵇ f(x)dx = F(b) − F(a). والنتيجة عدد، مش fonction.' },
+        { t: 'attention', p: 'ما تنسى + C بالـprimitive، وما تنسى تعوّض les deux bornes بالـintégrale définie.' }
       ],
       formulas: [
         { e: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C، n ≠ −1', n: 'puissance' },
@@ -726,14 +726,14 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'integralPoly', n: 2 }, { g: 'integralLn', n: 1 }, { g: 'defIntegral', n: 1 }]
     },
     {
-      id: 'tech', name: 'techniques d’intégration', fr: 'Méthodes d’intégration',
+      id: 'tech', name: 'تقنيات التكامل', fr: 'Méthodes d’intégration',
       branches: ['SV', 'GS'], video: "_4Rg6fImH6s", order: 7,
       sections: [
-        { t: 'الفكرة', p: 'لمّا الـ intégrale ما بتكون مباشرة، منستعمل قاعدة: تغيير متغيّر، أو intégration par parties.' },
-        { t: 'u′/u', p: 'كل intégrale شكلها u′/u نتيجتها ln|u| + C. هيدا أسرع من كل شي.' },
+        { t: 'الفكرة', p: 'لمّا الـintégrale ما بتكون مباشرة، منستعمل قاعدة: تغيير متغيّر، أو الـintégration par parties.' },
+        { t: 'u′/u', p: 'كل intégrale شكلها u′/u نتيجتها ln|u| + C، وهيدا أسرع من كل شي.' },
         { t: 'u′·e^u', p: 'وكل intégrale شكلها u′·e^u نتيجتها e^u + C.' },
-        { t: 'par parties', p: '∫u′v = [uv] − ∫uv′. منختار v هي اللي بتنبسط لمّا on la dérive (متل ln x)، وu′ هي اللي بتنسهل لمّا نintégrale.' },
-        { t: 'méthode', p: 'قبل ما تبلّش، شوف إذا في u′ فوق وu تحت. إذا لا، جرّب الـ intégration par parties.' }
+        { t: 'par parties', p: '∫u′v = [uv] − ∫uv′. منختار v هي اللي بتنبسط لمّا نشتقّها (متل ln x)، وu′ هي اللي بتنسهل لمّا نتكامل.' },
+        { t: 'méthode', p: 'قبل ما تبلّش، شوف إذا في u′ فوق وu تحت. وإذا ما في، جرّب الـintégration par parties.' }
       ],
       formulas: [
         { e: '∫u′/u dx = ln|u| + C', n: 'forme logarithmique' },
@@ -743,13 +743,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'integralLn', n: 1 }, { g: 'integralExp', n: 1 }, { g: 'integralByParts', n: 1 }]
     },
     {
-      id: 'app', name: 'applications de l’intégrale', fr: 'Applications du calcul intégral',
+      id: 'app', name: 'تطبيقات التكامل', fr: 'Applications du calcul intégral',
       branches: ['SV'], video: '7_KQLY-DfWE', order: 8,
       sections: [
-        { t: 'aire', p: 'الـ aire بين courbe f وaxe الـ abscisses بين a وb = ∫ₐᵇ |f(x)|dx. ولمّا f فوق l’axe، منشيل القيمة المطلقة.' },
-        { t: 'entre deux courbes', p: 'الـ aire بين f وg = ∫ₐᵇ (f − g)dx، مع f فوق g على المجال.' },
-        { t: 'valeur moyenne', p: 'الـ valeur moyenne لـ f على [a,b] = (1/(b−a))·∫ₐᵇ f(x)dx.' },
-        { t: 'attention', p: 'إذا الـ courbe بتقطع l’axe جوّا المجال، لازم نقسّم الـ intégrale، ما منحسب دغري.' }
+        { t: 'aire', p: 'الـaire بين الـcourbe تبع f ومحور الـabscisses بين a وb = ∫ₐᵇ |f(x)|dx. ولمّا f فوق المحور، منشيل القيمة المطلقة.' },
+        { t: 'entre deux courbes', p: 'الـaire بين courbeين f وg = ∫ₐᵇ (f − g)dx، مع f فوق g على المجال.' },
+        { t: 'valeur moyenne', p: 'الـvaleur moyenne تبع f على [a,b] = (1/(b−a))·∫ₐᵇ f(x)dx.' },
+        { t: 'attention', p: 'إذا الـcourbe بتقطع المحور جوّا المجال، لازم نقسّم الـintégrale، ما منحسب دغري.' }
       ],
       formulas: [
         { e: 'A = ∫ₐᵇ (f − g) dx', n: 'entre deux courbes' },
@@ -759,14 +759,14 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'areaBetween', n: 2 }, { g: 'averageValue', n: 1 }]
     },
     {
-      id: 'prob', name: 'probabilités conditionnelles', fr: 'Probabilité conditionnelle',
+      id: 'prob', name: 'الاحتمالات الشرطية', fr: 'Probabilité conditionnelle',
       branches: ['SV', 'GS'], video: 'F6CV4X7mdIM', order: 9,
       sections: [
-        { t: 'الفكرة', p: 'P(A|B) هي probabilité A بشرط إنّ B صار. منحسبها P(A∩B)/P(B)، و P(B) لازم تكون > 0.' },
-        { t: 'produit', p: 'P(A∩B) = P(B)·P(A|B). هيدي القاعدة اللي منبني فيها شجرة الـ probabilités.' },
+        { t: 'الفكرة', p: 'P(A|B) هي probabilité تبع A بشرط إنّ B صار. منحسبها P(A∩B)/P(B)، و P(B) لازم تكون > 0.' },
+        { t: 'produit', p: 'P(A∩B) = P(B)·P(A|B). وهيدي القاعدة اللي منبني فيها شجرة الـprobabilités.' },
         { t: 'probabilités totales', p: 'إذا B₁ و B₂ تجزئة للفضاء: P(A) = P(B₁)P(A|B₁) + P(B₂)P(A|B₂).' },
-        { t: 'indépendance', p: 'A و B مستقلّين إذا P(A∩B) = P(A)·P(B). وبيصير P(A|B) = P(A).' },
-        { t: 'méthode', p: 'ارسم الشجرة، حطّ الـ probabilités على الفروع، واضرب عالطريق واجمع عlimites.' }
+        { t: 'indépendance', p: 'A و B مستقلّين إذا P(A∩B) = P(A)·P(B)، وبيصير P(A|B) = P(A).' },
+        { t: 'méthode', p: 'ارسم الشجرة، حطّ الـprobabilités على الفروع، واضرب عالطريق واجمع عالنهايات.' }
       ],
       formulas: [
         { e: 'P(A|B) = P(A∩B)/P(B)', n: 'conditionnelle' },
@@ -776,13 +776,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'probCond', n: 2 }, { g: 'probTotal', n: 1 }]
     },
     {
-      id: 'va', name: 'variable aléatoire', fr: 'Variable aléatoire',
+      id: 'va', name: 'المتغيّر العشوائي', fr: 'Variable aléatoire',
       branches: ['SV'], video: '-DLS9aBXmZk', order: 10,
       sections: [
-        { t: 'الفكرة', p: 'الـ variable aléatoire X بتربط كل نتيجة برقم. وقانون الـ probabilité بيعطي لكل قيمة xᵢ الـ probabilité تبعها pᵢ.' },
+        { t: 'الفكرة', p: 'الـvariable aléatoire X بتربط كل نتيجة برقم، وقانون الـprobabilité بيعطي لكل قيمة xᵢ الـprobabilité تبعها pᵢ.' },
         { t: 'espérance', p: 'E(X) = Σ xᵢ·pᵢ. يعني المعدّل على المدى الطويل.' },
-        { t: 'variance', p: 'V(X) = Σ xᵢ²·pᵢ − (E(X))². والـ écart-type σ = √V(X).' },
-        { t: 'attention', p: 'مجموع الـ probabilités لازم يكون 1. وإذا ما كان، في غلط بالمعطيات.' }
+        { t: 'variance', p: 'V(X) = Σ xᵢ²·pᵢ − (E(X))²، والـécart-type σ = √V(X).' },
+        { t: 'attention', p: 'مجموع الـprobabilités لازم يكون 1. وإذا ما كان، في غلط بالمعطيات.' }
       ],
       formulas: [
         { e: 'E(X) = Σ xᵢpᵢ', n: 'espérance' },
@@ -792,13 +792,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'esperance', n: 2 }, { g: 'variance', n: 1 }]
     },
     {
-      id: 'cont', name: 'continuité et TVI', fr: 'Continuité et TVI',
+      id: 'cont', name: 'الاستمرار ونظرية القيم المتوسّطة', fr: 'Continuité et TVI',
       branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11,
       sections: [
-        { t: 'continuité', p: 'f continue بـ x₀ إذا lim f(x) = f(x₀) لمّا x→x₀. الـ courbe بتضلّ متّصلة بلا فجوة.' },
-        { t: 'TVI', p: 'إذا f continue على [a,b] و f(a)·f(b) < 0، في على الأقل حل للـ équation f(x)=0 بين a وb.' },
-        { t: 'unicité', p: 'الحل وحيد إذا كانت f monotone على المجال. منبرهن الـ monotonie بـ tableau de variations.' },
-        { t: 'méthode', p: 'منحسب f(a) و f(b)، منشوف الـ signe، منستعمل TVI، بعدين منضيّق المجال بالحساب.' }
+        { t: 'continuité', p: 'f continue بـ x₀ إذا lim f(x) = f(x₀) لمّا x→x₀. يعني الـcourbe بتضلّ متّصلة بلا فجوة.' },
+        { t: 'TVI', p: 'إذا f continue على [a,b] و f(a)·f(b) < 0، في على الأقل حل للـéquation f(x) = 0 بين a وb.' },
+        { t: 'unicité', p: 'الحل وحيد إذا كانت f monotone على المجال، ومنبرهن الـmonotonie بالـtableau de variations.' },
+        { t: 'méthode', p: 'منحسب f(a) و f(b)، منشوف الـsigne، منستعمل الـTVI، بعدين منضيّق المجال بالحساب.' }
       ],
       formulas: [
         { e: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c)=0', n: 'TVI' }
@@ -806,13 +806,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'tvi', n: 2 }, { g: 'derivePoly', n: 1 }]
     },
     {
-      id: 'der2', name: 'dérivée seconde et convexité', fr: 'Dérivée seconde et convexité',
+      id: 'der2', name: 'المشتقّة الثانية والتقوّس', fr: 'Dérivée seconde et convexité',
       branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 12,
       sections: [
-        { t: 'الفكرة', p: 'الـ dérivée seconde f″ هي dérivée الـ f′. الـ signe تبعها بيحكيلنا عن الـ convexité.' },
-        { t: 'convexité', p: 'إذا f″ > 0 على مجال، f convexe والـ courbe فوق tangenteّاتها.' },
-        { t: 'concavité', p: 'إذا f″ < 0، f concave والـ courbe تحت tangenteّاتها.' },
-        { t: 'point d’inflexion', p: 'الـ point d’inflexion هو وين f″ بتغيّر الـ signe تبعها، يعني الـ courbe بتقلب الـ convexité.' }
+        { t: 'الفكرة', p: 'الـdérivée seconde f″ هي dérivée تبع f′، والـsigne تبعها بيحكيلنا عن الـconvexité.' },
+        { t: 'convexité', p: 'إذا f″ > 0 على مجال، f convexe والـcourbe فوق مماسّاتها.' },
+        { t: 'concavité', p: 'إذا f″ < 0، f concave والـcourbe تحت مماسّاتها.' },
+        { t: 'point d’inflexion', p: 'الـpoint d’inflexion هو وين f″ بتغيّر الـsigne تبعها، يعني الـcourbe بتقلب الـconvexité.' }
       ],
       formulas: [
         { e: 'f″ > 0 ⟹ convexe', n: 'signe' },
@@ -821,13 +821,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'deriveSecond', n: 2 }, { g: 'convexity', n: 1 }]
     },
     {
-      id: 'recip', name: 'fonctions réciproques', fr: 'Fonctions réciproques',
+      id: 'recip', name: 'الدوال العكسية', fr: 'Fonctions réciproques',
       branches: ['SV'], video: 'lqEc7W1psus', order: 13,
       sections: [
-        { t: 'الفكرة', p: 'الـ fonction réciproque f⁻¹ بترجّع كل صورة لسابقها. موجودة إذا f continue وmonotone على مجال.' },
-        { t: 'graphe', p: 'الـ courbe تبع f⁻¹ هي الـ courbe تبع f معكوسة بالنسبة للـ droite y = x.' },
-        { t: 'dérivée', p: '(f⁻¹)′(y) = 1/f′(x) مع y = f(x). لهيك إذا f′ كبيرة، f⁻¹ بطيئة.' },
-        { t: 'méthode', p: 'منشتغل على مجال تكون فيه f monotone، ومنبدّل x وy بالـ équation.' }
+        { t: 'الفكرة', p: 'الـfonction réciproque f⁻¹ بترجّع كل صورة لسابقها، وموجودة إذا f continue وmonotone على مجال.' },
+        { t: 'graphe', p: 'الـcourbe تبع f⁻¹ هي الـcourbe تبع f معكوسة بالنسبة للـdroite y = x.' },
+        { t: 'dérivée', p: '(f⁻¹)′(y) = 1/f′(x) مع y = f(x). ولهيك إذا f′ كبيرة، f⁻¹ بطيئة.' },
+        { t: 'méthode', p: 'منشتغل على مجال تكون فيه f monotone، ومنبدّل x وy بالـéquation.' }
       ],
       formulas: [
         { e: '(f⁻¹)′(y) = 1/f′(x)', n: 'dérivée' }
@@ -835,13 +835,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'derivePoly', n: 1 }, { g: 'inverseValue', n: 1 }]
     },
     {
-      id: 'cplx-mod', name: 'nombre complexe : module et argument', fr: 'Module et argument d’un nombre complexe',
+      id: 'cplx-mod', name: 'الأعداد العقدية: المقياس والعمدة', fr: 'Module et argument d’un nombre complexe',
       branches: ['GS'], video: 'T8CgDUqpdd0', order: 1,
       sections: [
-        { t: 'الفكرة', p: 'الـ nombre complexe z = a + bi منصوّره كنقطة (a, b) بالـ plan complexe.' },
-        { t: 'module', p: '|z| = √(a² + b²). دايماً موجب، وهو الـ distance من المبدأ.' },
-        { t: 'argument', p: 'arg(z) هي الـ angle، ومنحسبها بـ cos θ = a/|z| و sin θ = b/|z|. لازم ننتبه للربع.' },
-        { t: 'forme trigonométrique', p: 'z = |z|(cos θ + i sin θ)، وهاد اللي بيفتح باب الـ produit والـ quotient.' }
+        { t: 'الفكرة', p: 'الـnombre complexe z = a + bi منصوّره كنقطة (a, b) بالـplan complexe.' },
+        { t: 'module', p: '|z| = √(a² + b²). دايماً موجب، وهو الـdistance من المبدأ.' },
+        { t: 'argument', p: 'arg(z) هي الـangle، ومنحسبها بـ cos θ = a/|z| و sin θ = b/|z|. ولازم ننتبه للربع.' },
+        { t: 'forme trigonométrique', p: 'z = |z|(cos θ + i sin θ)، وهاد اللي بيفتح باب الـproduit والـquotient.' }
       ],
       formulas: [
         { e: '|z| = √(a²+b²)', n: 'module' },
@@ -850,12 +850,12 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'complexMod', n: 2 }, { g: 'complexArg', n: 1 }]
     },
     {
-      id: 'cplx-exp', name: 'forme exponentielle d’un nombre complexe', fr: 'Forme exponentielle d’un nombre complexe',
+      id: 'cplx-exp', name: 'الشكل الأسّي للعدد العقدي', fr: 'Forme exponentielle d’un nombre complexe',
       branches: ['GS'], video: 'OZuM_ZTgmqk', order: 2,
       sections: [
-        { t: 'الفكرة', p: 'z = r·e^{iθ}، مع r = |z| و θ = arg(z). هالشكل بيخلّي الـ produit جمع للـ argument.' },
-        { t: 'produit', p: 'r₁e^{iθ₁} · r₂e^{iθ₂} = r₁r₂ e^{i(θ₁+θ₂)}. الـ modules بتضرب والـ arguments بتجمع.' },
-        { t: 'puissance', p: '(re^{iθ})ⁿ = rⁿ e^{inθ} — هيدي قاعدة موافر (Moivre).' },
+        { t: 'الفكرة', p: 'z = r·e^{iθ}، مع r = |z| و θ = arg(z). وهالشكل بيخلّي الـproduit جمع للـarguments.' },
+        { t: 'produit', p: 'r₁e^{iθ₁} · r₂e^{iθ₂} = r₁r₂ e^{i(θ₁+θ₂)}. الـmodules بتضرب والـarguments بتجمع.' },
+        { t: 'puissance', p: '(re^{iθ})ⁿ = rⁿ e^{inθ}، وهيدي قاعدة موافر (Moivre).' },
         { t: 'cas particuliers', p: 'e^{iπ} = −1، و e^{iπ/2} = i، و e^{−iπ/2} = −i.' }
       ],
       formulas: [
@@ -866,13 +866,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       families: [{ g: 'complexExpForm', n: 2 }, { g: 'complexPower', n: 1 }]
     },
     {
-      id: 'cplx-geo', name: 'nombres complexes et géométrie', fr: 'Les complexes en géométrie',
+      id: 'cplx-geo', name: 'الأعداد العقدية والهندسة', fr: 'Les complexes en géométrie',
       branches: ['GS'], video: '2fOn5sdzB9g', order: 3,
       sections: [
-        { t: 'الفكرة', p: 'كل نقطة M بالـ plan إلها لاحقتها z_M. والـ distances والـ angles بتنقرا من الـ nombres complexes.' },
-        { t: 'distance', p: '|z_B − z_A| = الـ distance AB. و|z − z_A| = r équation تبع cercle مركزها A وrayon r.' },
-        { t: 'angle', p: 'arg((z_C − z_A)/(z_B − z_A)) = الـ angle BAC الموجّهة.' },
-        { t: 'transformations', p: 'الـ transformation z ↦ z + b هي translation، z ↦ kz هي تكبير/تحجيم، و z ↦ e^{iθ}z هي rotation.' }
+        { t: 'الفكرة', p: 'كل نقطة M بالـplan إلها لاحقتها z_M، والـdistances والـangles بتنقرا من الـnombres complexes.' },
+        { t: 'distance', p: '|z_B − z_A| = الـdistance AB، و|z − z_A| = r هي équation تبع cercle مركزها A وrayon r.' },
+        { t: 'angle', p: 'arg((z_C − z_A)/(z_B − z_A)) = الـangle BAC الموجّهة.' },
+        { t: 'transformations', p: 'الـtransformation z ↦ z + b هي translation، و z ↦ kz تكبير/تحجيم، و z ↦ e^{iθ}z هي rotation.' }
       ],
       formulas: [
         { e: '|z_B − z_A| = AB', n: 'distance' },
@@ -970,19 +970,19 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     var a = nz(2, 5), b = nz(-6, 6);
     var f = 'ln(' + a + 'x' + sgn(b) + ')';
     return {
-      prompt: 'dérive fonction f المعرّفة بـ f(x) = ' + f,
+      prompt: 'احسب الـdérivée تبع الـfonction f(x) = ' + f,
       placeholder: 'f′(x) = …',
       kind: 'expr',
       answer: a + '/(' + a + 'x' + sgn(b) + ')',
       traps: [
-        { v: '1/(' + a + 'x' + sgn(b) + ')', why: 'نسيت dérivée الداخل: u = ' + a + 'x' + sgn(b) + '، و u′ = ' + a + '.' },
-        { v: a + '/(' + a + 'x' + sgn(b) + ')^2', why: 'هيدي dérivée 1/u، مش dérivée ln(u).' }
+        { v: '1/(' + a + 'x' + sgn(b) + ')', why: 'نسيت الـdérivée تبع الداخل: u = ' + a + 'x' + sgn(b) + '، و u′ = ' + a + '.' },
+        { v: a + '/(' + a + 'x' + sgn(b) + ')^2', why: 'هيدي الـdérivée تبع 1/u، مش الـdérivée تبع ln(u).' }
       ],
       steps: [
         'القاعدة: (ln u)′ = u′/u.',
         'هون u = ' + a + 'x' + sgn(b) + '، يعني u′ = ' + a + '.',
         'منعوّض: f′(x) = ' + a + '/(' + a + 'x' + sgn(b) + ').',
-        'ما في تبسيط زيادة، هيدا الجواب النهائي.'
+        'ما في تبسيط زيادة، وهيدا الجواب النهائي.'
       ]
     };
   };
@@ -991,18 +991,18 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     var k = ri(2, 6), c = nz(1, 4);
     var b = k * c; // ln(x/k)=c  -> x = k e^c
     return {
-      prompt: 'حلّ بالـ ℝ équation: ln(x/' + k + ') = ' + c,
+      prompt: 'حلّ بالـℝ الـéquation: ln(x/' + k + ') = ' + c,
       placeholder: 'x = …',
       kind: 'expr',
       answer: k + '*e^' + c,
       note: 'الجواب بالشكل المضبوط، بلا تقريب.',
       traps: [
-        { v: String(b), why: 'خلطت بين ln وproduit: ln ما بتشيل، بتعطي exposant. منقول x/' + k + ' = e^' + c + '.' },
-        { v: k + '*e^(-' + c + ')', why: 'signe: e^' + c + ' موجبة، ما منقلب exposant.' }
+        { v: String(b), why: 'خلطت بين الـln والـproduit: ln ما بتشيل، بتعطي الـexposant. منقول x/' + k + ' = e^' + c + '.' },
+        { v: k + '*e^(-' + c + ')', why: 'الـsigne: e^' + c + ' موجبة، ما منقلب الـexposant.' }
       ],
       steps: [
-        'المجال: x/' + k + ' > 0 يعني x > 0.',
-        'منحوّل من logarithme للexposant: ln(A) = ' + c + ' يعني A = e^' + c + '.',
+        'الـensemble de définition: x/' + k + ' > 0 يعني x > 0.',
+        'منحوّل من الـlogarithme للـexposant: ln(A) = ' + c + ' يعني A = e^' + c + '.',
         'هون A = x/' + k + '، يعني x/' + k + ' = e^' + c + '.',
         'منضرب الطرفين بـ ' + k + ': x = ' + k + 'e^' + c + '.',
         'الجواب ' + k + 'e^' + c + ' أكبر من صفر، فمقبول بالمجال.'
@@ -1012,14 +1012,14 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 
   GEN.limitLn = function () {
     var items = [
-      { q: 'lim (x→0⁺) ln(x)', a: '−∞', w: ['0', '+∞'], why: 'الـ ln عند الصفر الموجب بتنزل لـ −∞، ما بتوصل لعدد.' },
+      { q: 'lim (x→0⁺) ln(x)', a: '−∞', w: ['0', '+∞'], why: 'الـln عند الصفر الموجب بتنزل لـ −∞، وما بتوصل لعدد.' },
       { q: 'lim (x→+∞) ln(x)/x', a: '0', w: ['+∞', '1'], why: 'النمو logarithmeي أبطأ من x، فالنسبة رايحة لـ 0.' },
-      { q: 'lim (x→+∞) ln(x)', a: '+∞', w: ['0', '1'], why: 'الـ ln بتكبر بلا حدود، بس ببطء.' },
+      { q: 'lim (x→+∞) ln(x)', a: '+∞', w: ['0', '1'], why: 'الـln بتكبر بلا حدود، بس ببطء.' },
       { q: 'lim (x→1) ln(x)/(x−1)', a: '1', w: ['0', '+∞'], why: 'هيدي dérivée ln ب x=1، يعني 1/1 = 1.' }
     ];
     var it = pick(items);
     return {
-      prompt: 'احسب limite: ' + it.q,
+      prompt: 'احسب الـlimite: ' + it.q,
       kind: 'choice',
       choices: [it.a].concat(it.w),
       correct: it.a,
@@ -1037,11 +1037,11 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       kind: 'expr',
       answer: ans,
       traps: [
-        { v: a + '*e^x', why: 'dériveيت الجزء الأوّل بس. القاعدة (uv)′ = u′v + uv′.' },
-        { v: '(' + a + 'x' + sgn(b) + ')*e^x', why: 'هيدي f نفسها، مش dérivéeتها: نسيت terme التاني uv′.' }
+        { v: a + '*e^x', why: 'اشتقّيت الجزء الأوّل بس. القاعدة (uv)′ = u′v + uv′.' },
+        { v: '(' + a + 'x' + sgn(b) + ')*e^x', why: 'هيدي f نفسها، مش الـdérivée تبعها: نسيت الـterme التاني uv′.' }
       ],
       steps: [
-        'هون produit: u = ' + a + 'x' + sgn(b) + ' و v = e^x.',
+        'هون الـproduit: u = ' + a + 'x' + sgn(b) + ' و v = e^x.',
         '(uv)′ = u′v + uv′، و u′ = ' + a + '، و v′ = e^x.',
         'f′(x) = ' + a + 'e^x + (' + a + 'x' + sgn(b) + ')e^x.',
         'منشترك e^x: f′(x) = e^x(' + a + 'x' + sgn(b + a) + ').'
@@ -1055,13 +1055,13 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     var x = (c - b) / a;
     var num = c - b;
     return {
-      prompt: 'حلّ équation: e^(' + a + 'x' + sgn(b) + ') = e^' + c,
+      prompt: 'حلّ الـéquation: e^(' + a + 'x' + sgn(b) + ') = e^' + c,
       placeholder: 'x = …',
       kind: 'expr',
       answer: (num / a).toString(),
       traps: [
-        { v: String(num), why: 'نسيت تقسيم على ' + a + ': exposant هو ' + a + 'x' + sgn(b) + '، لازم تعزل x.' },
-        { v: String(-num / a), why: 'signe مقلوبة: ' + a + 'x = ' + num + '، يعني x = ' + (num / a) + '.' }
+        { v: String(num), why: 'نسيت القسمة على ' + a + ': الـexposant هو ' + a + 'x' + sgn(b) + '، لازم تعزل x.' },
+        { v: String(-num / a), why: 'الـsigne مقلوب: ' + a + 'x = ' + num + '، يعني x = ' + (num / a) + '.' }
       ],
       steps: [
         'fonction e^x وحدة لواحد لواحد، فـ e^A = e^B يعني A = B.',
@@ -1080,7 +1080,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     ];
     var it = pick(items);
     return {
-      prompt: 'احسب limite: ' + it.q,
+      prompt: 'احسب الـlimite: ' + it.q,
       kind: 'choice', choices: [it.a].concat(it.w), correct: it.a, answer: it.a,
       steps: ['منشوف شكل عدم التعيين.', it.why, 'الجواب: ' + it.a + '.']
     };
@@ -1089,20 +1089,20 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
   GEN.integralPoly = function () {
     var a = nz(2, 6), b = nz(-6, 6), c = nz(-6, 6);
     return {
-      prompt: 'احسب الـ primitive: ∫ (' + a + 'x²' + sgn(b) + 'x' + sgn(c) + ') dx',
+      prompt: 'احسب الـprimitive: ∫ (' + a + 'x²' + sgn(b) + 'x' + sgn(c) + ') dx',
       placeholder: 'F(x) = … + C',
       kind: 'expr',
       answer: '(' + a + '/3)*x^3 + (' + b + '/2)*x^2 + (' + c + ')*x',
       allowC: true,
       traps: [
-        { v: '(' + a + ')*x^3 + (' + b + ')*x^2 + (' + c + ')*x', why: 'نسيت quotient على exposant الجديد: ∫xⁿ = xⁿ⁺¹/(n+1).' },
+        { v: '(' + a + ')*x^3 + (' + b + ')*x^2 + (' + c + ')*x', why: 'نسيت القسمة على الـexposant الجديد: ∫xⁿ = xⁿ⁺¹/(n+1).' },
         { v: '(' + a + ')*x + (' + b + ')*x^0 + (' + c + ')*x^-1', why: 'هيدي اشتقاق، مش intégrale: dérivée بتنزّل exposant، intégrale بترفعها.' }
       ],
       steps: [
-        'منشتغل حد حد: ∫' + a + 'x² dx + ∫' + b + 'x dx + ∫' + c + ' dx.',
-        '∫x² dx = x³/3، فحدّ ' + a + 'x² بيعطي ' + a + 'x³/3.',
-        '∫x dx = x²/2، فحدّ ' + b + 'x بيعطي ' + b + 'x²/2.',
-        '∫dx = x، فحدّ ' + c + ' بيعطي ' + c + 'x.',
+        'منشتغل terme terme: ∫' + a + 'x² dx + ∫' + b + 'x dx + ∫' + c + ' dx.',
+        '∫x² dx = x³/3، فالـterme ' + a + 'x² بيعطي ' + a + 'x³/3.',
+        '∫x dx = x²/2، فالـterme ' + b + 'x بيعطي ' + b + 'x²/2.',
+        '∫dx = x، فالـterme ' + c + ' بيعطي ' + c + 'x.',
         'النتيجة: F(x) = (' + a + '/3)x³ + (' + b + '/2)x²' + sgn(c) + 'x + C.'
       ]
     };
@@ -1117,12 +1117,12 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       answer: (k / a) + '*ln(abs(' + a + 'x' + sgn(b) + '))',
       allowC: true,
       traps: [
-        { v: k + '*ln(abs(' + a + 'x' + sgn(b) + '))', why: 'نسيت quotient على ' + a + ' (dérivée الداخل).' },
-        { v: '(' + k + ')*ln(' + a + 'x' + sgn(b) + ')^2/2', why: 'هيدي لو كانت numérateur فيها u′، بس هون u′ ثابت، الجواب logarithmique.' }
+        { v: k + '*ln(abs(' + a + 'x' + sgn(b) + '))', why: 'نسيت القسمة على ' + a + ' (الـdérivée تبع الداخل).' },
+        { v: '(' + k + ')*ln(' + a + 'x' + sgn(b) + ')^2/2', why: 'هيدي لو كان الـnumérateur فيه u′، بس هون u′ ثابت، فالجواب logarithmique.' }
       ],
       steps: [
         'الشكل u′/u: هون u = ' + a + 'x' + sgn(b) + ' و u′ = ' + a + '.',
-        'منعدّل numérateur: ' + k + ' = ' + (k / a) + '·' + a + '.',
+        'منعدّل الـnumérateur: ' + k + ' = ' + (k / a) + '·' + a + '.',
         '∫ u′/u dx = ln|u| + C.',
         'يعني الجواب ' + (k / a) + 'ln|' + a + 'x' + sgn(b) + '| + C.'
       ]
@@ -1138,8 +1138,8 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       answer: '(' + a + '/' + b + ')*e^(' + b + 'x)',
       allowC: true,
       traps: [
-        { v: a + '*e^(' + b + 'x)', why: 'نسيت quotient على ' + b + '، dérivée exposant.' },
-        { v: '(' + a + '/' + b + ')*e^(' + b + 'x)*(' + b + ')', why: 'ضربت بdérivée exposant بدل ما تقسم — هيدا بيعطيك fonction الأصلية مش الـ primitive.' }
+        { v: a + '*e^(' + b + 'x)', why: 'نسيت القسمة على ' + b + '، الـdérivée تبع الـexposant.' },
+        { v: '(' + a + '/' + b + ')*e^(' + b + 'x)*(' + b + ')', why: 'ضربت بالـdérivée تبع الـexposant بدل ما تقسم — هيدا بيعطيك fonction الأصلية مش الـ primitive.' }
       ],
       steps: [
         'القاعدة: ∫u′e^u dx = e^u + C.',
@@ -1154,18 +1154,18 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     var a = ri(1, 3), b = ri(0, 3), lo = 0, hi = ri(1, 2);
     var val = a * (Math.pow(hi, 3) - Math.pow(lo, 3)) / 3 + b * (hi - lo);
     return {
-      prompt: 'احسب intégrale définie: ∫ من ' + lo + ' لـ ' + hi + ' (' + a + 'x²' + sgn(b) + ') dx',
+      prompt: 'احسب الـintégrale définie: ∫ من ' + lo + ' لـ ' + hi + ' (' + a + 'x²' + sgn(b) + ') dx',
       placeholder: 'النتيجة = …',
       kind: 'num',
       answer: val,
       tol: 0.002,
       traps: [],
       steps: [
-        'الـ primitive: F(x) = ' + a + 'x³/3' + sgn(b) + 'x.',
-        'منعوّض terme الأعلى: F(' + hi + ') = ' + (a * Math.pow(hi, 3) / 3 + b * hi).toFixed(3) + '.',
-        'منعوّض terme الأدنى: F(' + lo + ') = ' + (a * Math.pow(lo, 3) / 3 + b * lo).toFixed(3) + '.',
+        'الـprimitive: F(x) = ' + a + 'x³/3' + sgn(b) + 'x.',
+        'منعوّض الـborne الأعلى: F(' + hi + ') = ' + (a * Math.pow(hi, 3) / 3 + b * hi).toFixed(3) + '.',
+        'منعوّض الـborne الأدنى: F(' + lo + ') = ' + (a * Math.pow(lo, 3) / 3 + b * lo).toFixed(3) + '.',
         'منطرح: F(' + hi + ') − F(' + lo + ') = ' + val.toFixed(3) + '.',
-        'الجواب عدد، لأنّ intégrale محدود.'
+        'الجواب عدد، لأنّ الـintégrale définie.'
       ]
     };
   };
@@ -1179,12 +1179,12 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
       answer: a + '*(x-1)*e^x',
       allowC: true,
       traps: [
-        { v: a + '*x^2/2*e^x', why: 'كاملت x²/2 وخلّيت e^x متل ما هي — لازم الأجزاء.' },
-        { v: a + '*x*e^x', why: 'نسيت terme التاني: ∫u′v = uv − ∫uv′.' }
+        { v: a + '*x^2/2*e^x', why: 'كاملت x²/2 وخلّيت e^x متل ما هي، ولازم الـintégration par parties.' },
+        { v: a + '*x*e^x', why: 'نسيت الـterme التاني: ∫u′v = uv − ∫uv′.' }
       ],
       steps: [
-        'بالأجزاء: ∫u′v = uv − ∫uv′.',
-        'منختار u′ = e^x (بتنسهل بintégrale) و v = x (بتنبسط بdérivation).',
+        'بالـintégration par parties: ∫u′v = uv − ∫uv′.',
+        'منختار u′ = e^x (بتنسهل بالـintégrale) و v = x (بتنبسط بالـdérivation).',
         'يعني u = e^x و v′ = 1.',
         '∫x e^x dx = x e^x − ∫e^x dx = x e^x − e^x.',
         'النتيجة: ' + (a === 1 ? '' : a) + '(x − 1)e^x + C.'
@@ -1216,7 +1216,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
   GEN.deriveSecond = function () {
     var a = nz(1, 3), b = nz(-5, 5), c = nz(-5, 5);
     return {
-      prompt: 'احسب dérivée seconde لـ f(x) = ' + a + 'x³' + sgn(b) + 'x²' + sgn(c) + 'x',
+      prompt: 'احسب الـdérivée seconde تبع f(x) = ' + a + 'x³' + sgn(b) + 'x²' + sgn(c) + 'x',
       placeholder: 'f″(x) = …',
       kind: 'expr',
       answer: (6 * a) + '*x + ' + (2 * b),
@@ -1265,8 +1265,8 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 
   GEN.tvi = function () {
     var items = [
-      { q: 'f continue على [0,2]، f(0) = −3 و f(2) = 5. شو بيضمن الـ TVI؟', a: 'في على الأقل حل لـ f(x)=0 بين 0 و2', w: ['ما في حل', 'الحل برّا [0,2]'], why: 'f(0)·f(2) < 0، فالـ TVI بيعطي على الأقل حل.' },
-      { q: 'لتحقيق وحدة الحل بالـ TVI، شو لازم كمان؟', a: 'f monotone تماماً على المجال', w: ['f موجبة', 'f قابلة للاشتقاق مرّتين'], why: 'monotonie التامّة بتمنع تكرار الحل.' }
+      { q: 'f continue على [0,2]، f(0) = −3 و f(2) = 5. شو بيضمن الـTVI؟', a: 'في على الأقل حل لـ f(x)=0 بين 0 و2', w: ['ما في حل', 'الحل برّا [0,2]'], why: 'f(0)·f(2) < 0، فالـTVI بيعطي على الأقل حل.' },
+      { q: 'لتحقيق وحدة الحل بالـTVI، شو لازم كمان؟', a: 'f monotone تماماً على المجال', w: ['f موجبة', 'f قابلة للاشتقاق مرّتين'], why: 'monotonie التامّة بتمنع تكرار الحل.' }
     ];
     var it = pick(items);
     return { prompt: it.q, kind: 'choice', choices: [it.a].concat(it.w), correct: it.a, answer: it.a, steps: [it.why, 'الجواب: ' + it.a + '.'] };
@@ -1277,11 +1277,11 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     // f = kx², g = kx  -> intersections 0 and 1 ; area = k*(1/2-1/3)=k/6
     var area = k / 6;
     return {
-      prompt: 'احسب aire بين المنحنيين f(x) = ' + k + 'x² و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
+      prompt: 'احسب aire بين الـcourbeين f(x) = ' + k + 'x² و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
       placeholder: 'A = …',
       kind: 'num', answer: area, tol: 0.002, traps: [],
       steps: [
-        'نقاط التقاطع: ' + k + 'x² = ' + k + 'x يعني x(x−1)=0، فـ x=0 و x=1.',
+        'نقاط التقاطع: ' + k + 'x² = ' + k + 'x يعني x(x−1) = 0، فـ x = 0 و x = 1.',
         'بين 0 و1، g فوق f.',
         'A = ∫₀¹ (' + k + 'x − ' + k + 'x²) dx.',
         'A = ' + k + '[x²/2 − x³/3] من 0 لـ 1 = ' + k + '(1/2 − 1/3) = ' + k + '/6.',
@@ -1350,7 +1350,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
         'منستعمل probabilités totales: P(R) = P(B₁)P(R|B₁) + P(B₂)P(R|B₂).',
         'P(B₁) = ' + p1[0] + '/' + p1[1] + ' و P(B₂) = ' + (p1[1] - p1[0]) + '/' + p1[1] + '.',
         'terme الأول: ' + (p1[0] / p1[1]) + ' × ' + (c1[0] / c1[1]) + ' = ' + (Math.round((p1[0] / p1[1]) * (c1[0] / c1[1]) * 1000) / 1000) + '.',
-        'terme التاني: ' + (Math.round((1 - p1[0] / p1[1]) * 1000) / 1000) + ' × ' + (c2[0] / c2[1]) + ' = ' + (Math.round((1 - p1[0] / p1[1]) * (c2[0] / c2[1]) * 1000) / 1000) + '.',
+        'الـterme التاني: ' + (Math.round((1 - p1[0] / p1[1]) * 1000) / 1000) + ' × ' + (c2[0] / c2[1]) + ' = ' + (Math.round((1 - p1[0] / p1[1]) * (c2[0] / c2[1]) * 1000) / 1000) + '.',
         'المجموع = ' + (Math.round(val * 1000) / 1000) + '.'
       ]
     };
@@ -1367,12 +1367,12 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     for (var j = 0; j < n; j++) { ps.push(weights[j] / total); sum += xs[j] * ps[j]; }
     var table = xs.map(function (x, i) { return 'x=' + x + ' → p=' + weights[i] + '/' + total; }).join('، ');
     return {
-      prompt: 'قانون probabilité X: ' + table + '. احسب E(X).',
+      prompt: 'قانون الـprobabilité تبع X: ' + table + '. احسب E(X).',
       placeholder: 'E(X) = …',
       kind: 'num', answer: sum, tol: 0.002, traps: [],
       steps: [
         'القاعدة: E(X) = Σ xᵢ·pᵢ.',
-        'منضرب كل قيمة بprobabilitéها: ' + xs.map(function (x, i) { return x + '×' + weights[i] + '/' + total; }).join(' + ') + '.',
+        'منضرب كل قيمة بالـprobabilité تبعها: ' + xs.map(function (x, i) { return x + '×' + weights[i] + '/' + total; }).join(' + ') + '.',
         'المجموع = ' + (Math.round(sum * 1000) / 1000) + '.'
       ]
     };
@@ -1387,7 +1387,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     var v = e2 - e * e;
     var table = xs.map(function (x, i) { return 'x=' + x + ' → p=' + weights[i] + '/' + total; }).join('، ');
     return {
-      prompt: 'قانون probabilité X: ' + table + '. احسب V(X).',
+      prompt: 'قانون الـprobabilité تبع X: ' + table + '. احسب V(X).',
       placeholder: 'V(X) = …',
       kind: 'num', answer: v, tol: 0.003, traps: [],
       steps: [
@@ -1405,7 +1405,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
     var a = sa * t[0], b = sb * t[1];
     var z = a + (b < 0 ? ' − ' + Math.abs(b) : ' + ' + b) + 'i';
     return {
-      prompt: 'احسب |z| للعدد complexe z = ' + z + '.',
+      prompt: 'احسب |z| للـnombre complexe z = ' + z + '.',
       placeholder: '|z| = …',
       kind: 'num', answer: t[2], tol: 0.001, traps: [],
       steps: [
