@@ -2736,7 +2736,198 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ]
   };
 
-  global.SCRIPTED = { byChapter: { 'cplx-mod': CX1, 'cont': CONT, 'recip': RECIP, 'der2': DER2, 'ln': LN, 'exp': EXP, 'prob': PROB } };
+
+  // ── SV+GS · Variable aléatoire ───────────────────────────────────────
+  var VA = {
+    chapterId: 'va',
+    exercises: [
+      {
+        id: 'va-esperance',
+        title: 'E(X) و V(X) لـ X على {1 ; 2 ; 3}',
+        prompt: 'X بتاخد 1 و2 و3 باحتمالات 0.2 و0.5 و0.3.',
+        steps: [
+          {
+            ask: 'شو مجموع الـprobabilités؟',
+            expect: ['1'],
+            praise: 'برافو: 0.2 + 0.5 + 0.3 = 1، فالقانون سليم.',
+            hint: 'اجمع 0.2 + 0.5 + 0.3.',
+            mistake: [{ when: ['0.9', '0,9', '1.1', '1,1'], say: 'راجع الجمع: 0.2 + 0.5 + 0.3 = 1 بالضبط.' }]
+          },
+          {
+            ask: 'احسب E(X) = Σ xᵢ pᵢ.',
+            expect: ['2.1', '2,1', '21/10'],
+            praise: 'برافو: 1×0.2 + 2×0.5 + 3×0.3 = 0.2 + 1 + 0.9 = 2.1.',
+            hint: 'اضرب كل قيمة بـprobabilitéها واجمع: 0.2 + 1 + 0.9.',
+            mistake: [
+              { when: ['2', '1.5', '1,5'], say: 'شوف هون: 0.2 + 1.0 + 0.9 = 2.1.' },
+              { when: ['6', '1.8', '1,8'], say: 'ما منجمع القيم (1+2+3=6). منضرب كل قيمة بـprobabilitéها.' }
+            ]
+          },
+          {
+            ask: 'احسب E(X²) = Σ xᵢ² pᵢ.',
+            expect: ['4.9', '4,9'],
+            praise: 'برافو: 1×0.2 + 4×0.5 + 9×0.3 = 0.2 + 2 + 2.7 = 4.9.',
+            hint: 'ربّع كل قيمة بعدين اضربها بـprobabilitéها: 0.2 + 2.0 + 2.7.',
+            mistake: [{ when: ['2.1', '2,1', '4.41', '4,41'], say: 'E(X²) مش (E(X))². ربّع القيم أولاً: 0.2 + 2 + 2.7 = 4.9.' }]
+          },
+          {
+            ask: 'احسب V(X) = E(X²) − (E(X))².',
+            expect: ['0.49', '0,49'],
+            praise: 'برافو: 4.9 − (2.1)² = 4.9 − 4.41 = 0.49.',
+            hint: '(2.1)² = 4.41، فـ 4.9 − 4.41.',
+            mistake: [
+              { when: ['2.8', '2,8'], say: 'نسيت التربيع: (E(X))² = 4.41 مش 2.1.' },
+              { when: ['0.7', '0,7'], say: '0.7 هو الانحراف المعياري (جذر الـvariance)، مش الـvariance.' }
+            ]
+          }
+        ],
+        solution: [
+          'مجموع الـprobabilités = 1',
+          'E(X) = 1(0.2) + 2(0.5) + 3(0.3) = 2.1',
+          'E(X²) = 1(0.2) + 4(0.5) + 9(0.3) = 4.9',
+          'V(X) = 4.9 − 4.41 = 0.49، وσ(X) = 0.7'
+        ]
+      }
+    ]
+  };
+
+  // ── SV+GS · Intégrale ────────────────────────────────────────────────
+  var INT = {
+    chapterId: 'int',
+    exercises: [
+      {
+        id: 'int-3x2',
+        title: 'الـintégrale définie تبع 3x² بين 1 و 2',
+        prompt: 'منحسب ∫ من 1 لـ2 تبع 3x² dx.',
+        steps: [
+          {
+            ask: 'شو الـprimitive تبع 3x²؟ (اكتب بالشكل x^n)',
+            expect: ['x^3', 'x³'],
+            praise: 'برافو: الـprimitive هي x³، لأنّ مشتقتها 3x².',
+            hint: 'الـpuissance بتنزل واحد وبتنقسم على الأسّ الجديد: 3x³/3 = x³.',
+            mistake: [
+              { when: ['6x', '3x', '3x^3', '3x³'], say: 'شوف هون: 3x³/3 = x³. الـfacteur 3 بينقسم على الأسّ 3.' },
+              { when: ['x^2', 'x²'], say: 'x² مشتقتها 2x مش 3x². الـprimitive هي x³.' }
+            ]
+          },
+          {
+            ask: 'احسب قيمة الـprimitive عند 2.',
+            expect: ['8'],
+            praise: 'برافو: 2³ = 8.',
+            hint: 'عوّض x = 2 بـ x³.',
+            mistake: [{ when: ['6', '4'], say: '2³ = 8، مش 2×3 ولا 2².' }]
+          },
+          {
+            ask: 'احسب قيمة الـprimitive عند 1.',
+            expect: ['1'],
+            praise: 'برافو: 1³ = 1.',
+            hint: 'عوّض x = 1 بـ x³.',
+            mistake: [{ when: ['0', '3'], say: '1³ = 1.' }]
+          },
+          {
+            ask: 'إذن شو قيمة الـintégrale؟ (الأعلى ناقص الأدنى)',
+            expect: ['7'],
+            praise: 'برافو: [x³] من 1 لـ2 = 8 − 1 = 7.',
+            hint: 'منعوّض الحدّ الأعلى ناقص الحدّ الأدنى: 8 − 1.',
+            mistake: [{ when: ['9', '8', '1'], say: 'الـintégrale = F(2) − F(1) = 8 − 1 = 7.' }]
+          }
+        ],
+        solution: [
+          'الـprimitive: F(x) = x³',
+          'F(2) = 8، F(1) = 1',
+          '∫₁² 3x² dx = 8 − 1 = 7'
+        ]
+      }
+    ]
+  };
+
+  // ── SV+GS · Techniques d’intégration ─────────────────────────────────
+  var TECH = {
+    chapterId: 'tech',
+    exercises: [
+      {
+        id: 'tech-ln-u',
+        title: '∫ 2x/(x² + 1) dx — شكل u′/u',
+        prompt: 'منبحث عن الـdérivée تبع الداخل قبل كل شي.',
+        steps: [
+          {
+            ask: 'شو الـdérivée تبع الداخل x² + 1؟',
+            expect: ['2x'],
+            praise: 'برافو، u′ = 2x، وهو موجود فوق الكسر.',
+            hint: 'اشتقّ x² + 1.',
+            mistake: [{ when: ['x', '2'], say: 'مشتقة x² هي 2x، ومشتقة 1 هي 0.' }]
+          },
+          {
+            ask: 'بما إنّو الشكل u′/u، شو النتيجة؟ (اكتب بالشكل ln)',
+            expect: ['ln(x^2+1)+C', 'ln(x²+1)+C', 'ln(x² + 1) + C', 'ln(x^2+1)'],
+            praise: 'برافو: ∫ u′/u dx = ln|u| + C = ln(x² + 1) + C (والداخل موجب دايماً).',
+            hint: 'القاعدة: ∫ u′/u dx = ln|u| + C.',
+            mistake: [
+              { when: ['1/(x^2+1)', '1/(x²+1)'], say: 'هاد مش الـintégrale. u′/u بيعطي logarithme، مش كسر.' },
+              { when: ['ln(2x)+C'], say: 'الداخل هو x² + 1، مش 2x. النتيجة ln(x² + 1) + C.' }
+            ]
+          },
+          {
+            ask: 'تحقّق: شو الـdérivée تبع ln(x² + 1)؟',
+            expect: ['2x/(x^2+1)', '2x/(x²+1)', '2x/(x² + 1)'],
+            praise: 'برافو، رجعنا لنفس الـfonction الأصلية، فالجواب صح.',
+            hint: '(ln u)′ = u′/u مع u = x² + 1.',
+            mistake: [{ when: ['1/(x^2+1)', '1/(x²+1)'], say: 'نسيت u′ = 2x بالبسط.' }]
+          }
+        ],
+        solution: [
+          'u = x² + 1، u′ = 2x',
+          'الشكل هو u′/u، فـ ∫ = ln|u| + C',
+          'الجواب: ln(x² + 1) + C، والتحقّق بالاشتقاق بيرجّع 2x/(x² + 1)'
+        ]
+      },
+      {
+        id: 'tech-parties',
+        title: '∫ x e^x dx — الـintégration par parties',
+        prompt: 'هون ما في u′/u، فمنجرّب الـintégration par parties.',
+        steps: [
+          {
+            ask: 'منختار u و v′. شو منحطّ u؟ (اكتب x أو e^x)',
+            expect: ['x'],
+            praise: 'برافو، u = x لأنّ مشتقتها 1 وبتنعزل بسهولة.',
+            hint: 'الجزء اللي بينبسط لمّا نشتقّو هو x.',
+            mistake: [{ when: ['e^x', 'ex'], say: 'لو حطّينا u = e^x ما منستفيد. منختار u = x.' }]
+          },
+          {
+            ask: 'إذن v′ = e^x، وشو v؟',
+            expect: ['e^x'],
+            praise: 'برافو، v = e^x.',
+            hint: 'الـprimitive تبع e^x هي e^x.',
+            mistake: [{ when: ['xe^x', 'x'], say: 'الـprimitive تبع e^x هي e^x نفسها.' }]
+          },
+          {
+            ask: 'شو الـrègle تبع الـintégration par parties؟ (اكتب الصيغة)',
+            expect: ['uv-∫u\'v', 'uv - ∫u′v', 'uv-∫vdu', 'uv − ∫ u′v'],
+            praise: 'برافو: ∫ u v′ dx = u v − ∫ u′ v dx.',
+            hint: 'الصيغة: ∫ u v′ = u v − ∫ u′ v.',
+            mistake: [{ when: ['uv+∫u\'v'], say: 'الـsigne سالب بين الحدّين: u v − ∫ u′ v.' }]
+          },
+          {
+            ask: 'طبّق: شو النتيجة النهائية؟ (اكتب بالشكل (x-1)e^x + C)',
+            expect: ['(x-1)e^x+C', '(x−1)e^x + C', '(x-1)e^x', '(x−1)e^x'],
+            praise: 'برافو: x e^x − e^x + C = (x − 1)e^x + C.',
+            hint: 'u v − ∫ u′ v = x e^x − ∫ e^x dx = x e^x − e^x + C.',
+            mistake: [
+              { when: ['xe^x+C', 'x e^x + C'], say: 'ناقصك الحدّ −e^x اللي بيجي من الـintégrale التانية.' },
+              { when: ['(x+1)e^x+C'], say: 'الـsigne: x e^x − e^x = (x − 1)e^x.' }
+            ]
+          }
+        ],
+        solution: [
+          'u = x، v′ = e^x، فـ u′ = 1 و v = e^x',
+          '∫ x e^x dx = x e^x − ∫ e^x dx',
+          '= x e^x − e^x + C = (x − 1)e^x + C'
+        ]
+      }
+    ]
+  };
+
+  global.SCRIPTED = { byChapter: { 'cplx-mod': CX1, 'cont': CONT, 'recip': RECIP, 'der2': DER2, 'ln': LN, 'exp': EXP, 'prob': PROB, 'va': VA, 'int': INT, 'tech': TECH } };
 })(window);
 /* الواجهة */
 (function () {
@@ -2805,21 +2996,35 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       .replace(/\$\$?/g, '');
   }
   // عزل الكتابة اللاتينية عن العربية قبل العرض: ما في رمز بيقلب الجملة
+  // ما منلزّق أبداً أداة التعريف العربية بمصطلح لاتيني: المصطلح بيوقف لحاله
+  var LATINHEAD = '[A-Za-z\\u00C0-\\u024F\\u0391-\\u03c9\\u0394\\u2100-\\u214F]';
+  function deglue(s) {
+    if (!s) return s;
+    var L = LATINHEAD;
+    return String(s)
+      .replace(new RegExp('(^|[^\\u0600-\\u06FF])والـ(?=' + L + ')', 'g'), '$1و ')
+      .replace(new RegExp('(^|[^\\u0600-\\u06FF])فالـ(?=' + L + ')', 'g'), '$1فـ ')
+      .replace(new RegExp('(^|[^\\u0600-\\u06FF])بالـ(?=' + L + ')', 'g'), '$1بـ ')
+      .replace(new RegExp('(^|[^\\u0600-\\u06FF])كالـ(?=' + L + ')', 'g'), '$1كـ ')
+      .replace(new RegExp('(^|[^\\u0600-\\u06FF])للـ(?=' + L + ')', 'g'), '$1لـ ')
+      .replace(new RegExp('(^|[^\\u0600-\\u06FF])الـ(?=' + L + ')', 'g'), '$1');
+  }
   function bidiPass(html) {
     if (!html) return html;
     return String(html).split(/(<[^>]+>)/).map(function (part) {
       if (/^</.test(part)) return part;
+      part = deglue(part);
       part = part.replace(/\r/g, '');
       part = part.replace(/\n/g, '\u0001');
-      part = part.replace(/([\u0600-\u06FF])([A-Za-z0-9])/g, '$1 $2')
-                 .replace(/([A-Za-z0-9\u00b2\u00b3])([\u0600-\u06FF])/g, '$1 $2');
-      part = part.replace(/[A-Za-z0-9\u0391-\u03c9\u0394][A-Za-z0-9\u00C0-\u024F\u0391-\u03c9\u0394+\-*/^=<>|().,:;'\u03c0\u221e\u221a\u2260\u2264\u2265\u2032\u00b7\u2192\u2190\u00d7\u00f7\u2016 ]*[A-Za-z0-9)\]]|[A-Za-z0-9]/g,
+      part = part.replace(/([\u0600-\u063F\u0641-\u06FF])([A-Za-z0-9])/g, '$1 $2')
+                 .replace(/([A-Za-z0-9\u00b2\u00b3])([\u0600-\u063F\u0641-\u06FF])/g, '$1 $2');
+      part = part.replace(/[A-Za-z0-9\u00C0-\u024F\u0391-\u03c9\u0394][A-Za-z0-9\u00C0-\u024F\u0391-\u03c9\u0394+\-*/^=<>|().,:;'\u03c0\u221e\u221a\u2260\u2264\u2265\u2032\u00b7\u2192\u2190\u00d7\u00f7\u2016 ]*[A-Za-z0-9\u00C0-\u024F)\]]|[A-Za-z0-9\u00C0-\u024F]/g,
         function (m) { return '<bdi dir="ltr">' + m.trim() + '</bdi>'; });
       return part.split('\u0001').join('<br>');
     }).join('');
   }
   function mathify(s) {
-    return bidiPass(termize(mathifyCore(s)));
+    return bidiPass(termize(mathifyCore(deglue(s))));
   }
   // سؤال التمرين: عزل كامل بلا منطق السوابق (كان بيقلب المعادلة)
   // المصطلح الفرنسي ملزوق بالـ: ما بينكسر سطر بيناتهن
@@ -2830,7 +3035,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       .replace(/([−+]\s?∞)/g, '<bdi dir="ltr">$1</bdi>');
   }
   function promptify(s) {
-    return bidiPass(termize(delatex(String(s == null ? '' : s))));
+    return bidiPass(termize(delatex(deglue(String(s == null ? '' : s)))));
   }
   function mathifyCore(s) {
     s = delatex(s);
