@@ -440,10 +440,11 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 .sx .sx-prog i.on{background:var(--c-accent)}
 .sx .sx-log{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
 .sx .sx-line{border-radius:12px;padding:10px 13px;font-size:14.5px;line-height:1.75;background:rgba(246,243,234,.08);color:#f6f3ea}
-.sx .sx-line .who{display:block;font-size:11.5px;letter-spacing:.4px;opacity:.65;margin-bottom:4px}
+.sx .sx-line{max-width:92%;width:fit-content}
+.sx .sx-line .who{display:inline;font-size:11px;letter-spacing:.3px;opacity:.6;margin-inline-end:7px;white-space:nowrap}
 .sx .sx-line.ok{background:rgba(120,200,140,.16)}
 .sx .sx-line.bad{background:rgba(231,180,90,.16)}
-.sx .sx-line.me{background:rgba(246,243,234,.14);font-weight:600}
+.sx .sx-line.me{background:rgba(246,243,234,.14);font-weight:600;margin-inline-start:auto}
 .sx .sx-ask{font-size:15.5px;line-height:1.8;color:#f6f3ea;margin:0 0 10px}
 .sx .sx-done{background:rgba(120,200,140,.16);border-radius:12px;padding:11px 13px;font-size:14.5px;margin:0 0 12px;color:#f6f3ea}
 .sx .sx-sol{margin:0 0 12px;padding-inline-start:20px;color:#f6f3ea;font-size:14.5px;line-height:1.9}
@@ -2262,8 +2263,12 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
         return '<i class="' + (k < s.step ? 'on' : '') + '"></i>';
       }).join('') + '</div>';
     if (s.log.length) {
+      var run = '';
       html += '<div class="sx-log">' + s.log.map(function (l) {
-        return '<div class="sx-line ' + l.t + '"><span class="who">' + t('tutor') + '</span>' + mathify(l.x) + '</div>';
+        var isMe = (l.t === 'me');
+        var label = (!isMe && run !== 'bot') ? '<span class="who">' + t('tutor') + '</span>' : '';
+        run = isMe ? 'me' : 'bot';
+        return '<div class="sx-line ' + l.t + '">' + label + mathify(l.x) + '</div>';
       }).join('') + '</div>';
     }
     if (!s.done) {
