@@ -1435,7 +1435,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   CHAPTERS.push({
     id: 'trigrecip', name: 'Fonctions trigonométriques réciproques', fr: 'الدوال المثلثية العكسية',
-    branches: ['GS'], video: '', order: 16, orderGS: 16, families: [],
+    branches: ['GS'], video: '', order: 16, orderGS: 16, families: [{ g: 'arctanDerive', n: 2 }, { g: 'arcsinDerive', n: 1 }],
     sections: [
       { label: 'définition', ar: 'الـfonctions réciproques تبع sin و cos و tan، معرّفة على مجالات محدّدة كرمال تكون injectives.', f: 'y = arcsin x، arccos x، arctan x' },
       { label: 'domaines', ar: 'الـarcsin والـarccos معرّفين بين −1 و 1، والـarctan معرّف على كل الـnombres réels.', f: 'arcsin, arccos : [−1, 1]' },
@@ -1450,7 +1450,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   CHAPTERS.push({
     id: 'plans', name: 'Plans et Droites', fr: 'المستويات والمستقيمات في الفضاء',
-    branches: ['GS'], video: '', order: 23, orderGS: 20, families: [],
+    branches: ['GS'], video: '', order: 23, orderGS: 20, families: [{ g: 'planeEquation', n: 2 }],
     sections: [
       { label: 'plan', ar: 'الـplan بينعطى بنقطة وشعاع ناظمي، ومعادلتوه الديكارتية بتجي من الـproduit scalaire.', f: 'a x + b y + c z + d = 0' },
       { label: 'droite', ar: 'الـdroite بينعطى بنقطة وشعاع موازي، وتمثيلو الوسيطي بيحدّد كل نقطو.', f: 'M = A + t·u' },
@@ -1464,7 +1464,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   CHAPTERS.push({
     id: 'parall', name: 'Parallélisme et orthogonalité', fr: 'التوازي والتعامد',
-    branches: ['GS'], video: '', order: 24, orderGS: 21, families: [],
+    branches: ['GS'], video: '', order: 24, orderGS: 21, families: [{ g: 'scalarProduct', n: 2 }, { g: 'planePosition', n: 1 }],
     sections: [
       { label: 'parallélisme', ar: 'droiteين متوازيين إذا شعاعيهم الموجّهين مترابطين خطياً. planين متوازيين إذا شعاعيهم الناظميين مترابطين خطياً.', f: 'u₁ = k u₂' },
       { label: 'orthogonalité', ar: 'droiteين متعامدين إذا الـproduit scalaire لشعاعيهم صفر، وكذلك الـplanين إذا الـproduit scalaire لشعاعيهم الناظميين صفر.', f: 'u · v = 0' },
@@ -2050,6 +2050,110 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     };
   };
 
+
+  GEN.arctanDerive = function () {
+    var a = nz2(-4, 4), b = nz2(-5, 5);
+    var u = a + 'x' + sg2(b);
+    return {
+      prompt: 'احسب الـdérivée تبع الـfonction f(x) = arctan(' + u + ').',
+      placeholder: 'f′(x) = …',
+      kind: 'expr',
+      answer: a + '/(1+(' + u + ')^2)',
+      traps: [
+        { v: '1/(1+(' + u + ')^2)', why: 'نسيت الـdérivée تبع الداخل: u = ' + u + '، و u′ = ' + a + '.' },
+        { v: a + '/(1+' + u + '^2)', why: 'الـcarré لازم يغطّي كامل الداخل: (1 + (' + u + ')²).' }
+      ],
+      steps: [
+        'الـrègle: (arctan u)′ = u′ / (1 + u²).',
+        'هون u = ' + u + '، يعني u′ = ' + a + '.',
+        'منعوّض: f′(x) = ' + a + ' / (1 + (' + u + ')²).',
+        'الـdérivée معرّفة على كل الـℝ، لأنّ 1 + u² ما بينعدم أبداً.'
+      ]
+    };
+  };
+
+  GEN.arcsinDerive = function () {
+    var a = [2, 3, 4][r2(0, 2)];
+    return {
+      prompt: 'احسب الـdérivée تبع الـfonction f(x) = arcsin(' + a + 'x).',
+      placeholder: 'f′(x) = …',
+      kind: 'expr',
+      answer: a + '/sqrt(1-(' + a + 'x)^2)',
+      traps: [
+        { v: '1/sqrt(1-(' + a + 'x)^2)', why: 'نسيت الـdérivée تبع الداخل: u = ' + a + 'x، و u′ = ' + a + '.' },
+        { v: a + '/sqrt(1-' + a + 'x^2)', why: 'الـcarré على كامل الداخل: (' + a + 'x)² = ' + (a * a) + 'x².' }
+      ],
+      steps: [
+        'الـrègle: (arcsin u)′ = u′ / √(1 − u²).',
+        'هون u = ' + a + 'x، يعني u′ = ' + a + '.',
+        'منعوّض: f′(x) = ' + a + ' / √(1 − ' + (a * a) + 'x²).',
+        'الـdomaine de définition: |' + a + 'x| ≤ 1، يعني x بين −1/' + a + ' و 1/' + a + '، والـdérivée معرّفة جوّا الـintervalle.'
+      ]
+    };
+  };
+
+  GEN.planeEquation = function () {
+    var a = nz2(-3, 3), b = nz2(-3, 3), c = nz2(-3, 3);
+    var x0 = nz2(-2, 2), y0 = nz2(-2, 2), z0 = nz2(-2, 2);
+    var d = -(a * x0 + b * y0 + c * z0);
+    return {
+      prompt: 'الـplan (P) بيمرق من النقطة A(' + x0 + ' ; ' + y0 + ' ; ' + z0 + ') وشعاعو الناظمي n(' + a + ' ; ' + b + ' ; ' + c + '). احسب الـterme الثابت d بالـéquation cartésienne ' + a + 'x' + sg2(b) + 'y' + sg2(c) + 'z + d = 0.',
+      placeholder: 'd = …',
+      kind: 'expr',
+      answer: String(d),
+      traps: [
+        { v: String(-d), why: 'الـsigne: d = −(a x₀ + b y₀ + c z₀)، يعني ' + d + '، مش ' + (-d) + '.' },
+        { v: String(a * x0 + b * y0 + c * z0), why: 'نسيت الـsigne سالب قدّام القوس.' }
+      ],
+      steps: [
+        'الـéquation cartésienne للـplan: a(x − x₀) + b(y − y₀) + c(z − z₀) = 0.',
+        'مننشر: ' + a + 'x' + sg2(b) + 'y' + sg2(c) + 'z − (' + a + '×' + x0 + sg2(b * y0) + sg2(c * z0) + ') = 0.',
+        'منحسب القوس: ' + (a * x0) + sg2(b * y0) + sg2(c * z0) + ' = ' + (a * x0 + b * y0 + c * z0) + '.',
+        'فالـterme الثابت d = ' + fm2(d) + '، والـéquation: ' + a + 'x' + sg2(b) + 'y' + sg2(c) + 'z ' + sg2(d) + ' = 0.'
+      ]
+    };
+  };
+
+  GEN.scalarProduct = function () {
+    var u = [nz2(-3, 3), nz2(-3, 3), nz2(-3, 3)], v = [nz2(-3, 3), nz2(-3, 3), nz2(-3, 3)];
+    var p = u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+    return {
+      prompt: 'عندك u(' + u.join(' ; ') + ') و v(' + v.join(' ; ') + '). احسب الـproduit scalaire u · v.',
+      placeholder: 'u · v = …',
+      kind: 'expr',
+      answer: String(p),
+      traps: [
+        { v: String(Math.abs(p)), why: 'الـsigne مهم: ' + u[0] + '×' + v[0] + sg2(u[1] * v[1]) + sg2(u[2] * v[2]) + ' = ' + p + '.' },
+        { v: String(u[0] * v[0]), why: 'الـproduit scalaire مجموع التلاتة، مش الحدّ الأول بس.' }
+      ],
+      steps: [
+        'الـrègle: u · v = x x′ + y y′ + z z′.',
+        'منعوّض: (' + u[0] + ')(' + v[0] + ')' + sg2(u[1] * v[1]) + sg2(u[2] * v[2]) + '.',
+        'الـproduit scalaire = ' + fm2(p) + '.',
+        p === 0 ? 'بما إنّو صفر، الـvecteurs u و v متعامدين.' : 'بما إنّو ما هو صفر، الـvecteurs مش متعامدين.'
+      ]
+    };
+  };
+
+  GEN.planePosition = function () {
+    var items = [
+      { q: 'الـplans (P): 2x + 3y − z + 1 = 0 و (Q): 4x + 6y − 2z − 5 = 0. شو وضعيتهن؟',
+        a: 'متوازيين (شعاعيهن الناظميين مترابطين خطياً)', w: ['متعامدين', 'متقاطعين بزاوية 60°'] },
+      { q: 'الـplans (P): x + y + z − 1 = 0 و (Q): x − y = 0. شو وضعيتهن؟',
+        a: 'متعامدين (n·n′ = 0)', w: ['متوازيين', 'متقاطعين بزاوية 30°'] },
+      { q: 'الـdroite (d) شعاعها الموجّه u(1 ; 2 ; 3) والـplan (P) شعاعو الناظمي n(1 ; 2 ; 3). شو وضعيتهن؟',
+        a: 'الـdroite عمودية على الـplan', w: ['الـdroite موازية للـplan', 'الـdroite محتواة بالـplan'] }
+    ];
+    var it = items[r2(0, items.length - 1)];
+    return {
+      prompt: it.q, kind: 'choice', choices: [it.a].concat(it.w), correct: it.a, answer: it.a,
+      steps: [
+        'منقارن الـvecteurs: إذا كانوا مترابطين خطياً في توازي أو تعامد، وإذا الـproduit scalaire صفر فتعامد.',
+        'الجواب: ' + it.a + '.'
+      ]
+    };
+  };
+
   global.GEN = GEN;
 })(window);
 /* المدرّس: يبني السياق من تقدّم التلميذ، بيبعت للـ Worker إذا موجود، وإلا بيرجع لخطة الفصل (fallback صادق). */
@@ -2270,7 +2374,203 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ]
   };
 
-  global.SCRIPTED = { byChapter: { 'cplx-mod': CX1 } };
+
+  // ── SV+GS · Continuité et TVI ────────────────────────────────────────
+  var CONT = {
+    chapterId: 'cont',
+    exercises: [
+      {
+        id: 'cont-tvi-x3',
+        title: 'théorème des valeurs intermédiaires على f(x) = x³ + 2x − 5',
+        prompt: 'f(x) = x³ + 2x − 5. منبدا بالـvaleurs عند 1 و 2.',
+        steps: [
+          {
+            ask: 'احسب f(1) للـfonction f(x) = x³ + 2x − 5.',
+            expect: ['-2', '−2'],
+            praise: 'برافو: 1 + 2 − 5 = −2.',
+            hint: 'عوّض x = 1: (1)³ + 2(1) − 5.',
+            mistake: [
+              { when: ['-4', '−4'], say: 'شوف هون: 1³ = 1 و 2×1 = 2، فـ 1 + 2 − 5 = −2.' },
+              { when: ['2', '4'], say: 'ما تنسى الـ −5 بالآخر: 1 + 2 = 3، و 3 − 5 = −2.' }
+            ]
+          },
+          {
+            ask: 'تمام. هلق احسب f(2).',
+            expect: ['7'],
+            praise: 'برافو: 8 + 4 − 5 = 7.',
+            hint: 'عوّض x = 2: (2)³ + 2(2) − 5.',
+            mistake: [
+              { when: ['9', '11'], say: 'شوف هون: 8 + 4 = 12، و 12 − 5 = 7.' },
+              { when: ['3', '5'], say: 'الـcube تبع 2 هو 8، مش 4. جرّب من جديد.' }
+            ]
+          },
+          {
+            ask: 'شو إشارة f(1) وشو إشارة f(2)؟ (اكتب: سالب / موجب)',
+            expect: ['سالب وموجب', 'موجب وسالب', 'سالب، موجب', 's-, s+'],
+            praise: 'مضبوط: f(1) سالبة و f(2) موجبة، يعني الـsigne تبدّل.',
+            hint: 'f(1) = −2 (سالب) و f(2) = 7 (موجب).',
+            mistake: [
+              { when: ['موجب وموجب', 'سالب وسالب'], say: 'راجع الـvaleurs: −2 سالب، و 7 موجب. الإشارتين مختلفتين.' }
+            ]
+          },
+          {
+            ask: 'الـfonction f مستمرّة على ℝ و f′(x) = 3x² + 2. شو إشارة f′(x)؟ (موجبة / سالبة)',
+            expect: ['موجبة', 'موجب', 'positive'],
+            praise: 'برافو، f′(x) = 3x² + 2 > 0 دايماً، فـ f متزايدة تماماً (strictement croissante).',
+            hint: 'x² ≥ 0، فـ 3x² ≥ 0، و 3x² + 2 > 0 دايماً.',
+            mistake: [
+              { when: ['سالبة', 'سالب'], say: 'ما ممكن: 3x² ≥ 0، فـ 3x² + 2 > 0 دايماً.' }
+            ]
+          },
+          {
+            ask: 'إذن بأي مجال في حل وحيد للـéquation f(x) = 0؟ (اكتب المجال)',
+            expect: ['1,2', '1 ، 2', ']1,2[', 'بين 1 و 2', '1 و 2'],
+            praise: 'برافو. بالـTVI في حل وحيد بـ ]1 ; 2[، وبما إنّ f متزايدة تماماً فالحل وحيد.',
+            hint: 'الإشارة تبدّلت بين 1 و 2، والـfonction متزايدة تماماً، فالحل وحيد بـ ]1 ; 2[.',
+            mistake: [
+              { when: ['2,3', '0,1', '3,4'], say: 'شوف وين تبدّلت الإشارة: بين 1 و 2.' }
+            ]
+          }
+        ],
+        solution: [
+          'f(1) = 1 + 2 − 5 = −2',
+          'f(2) = 8 + 4 − 5 = 7',
+          'f مستمرّة على ℝ، و f′(x) = 3x² + 2 > 0 يعني f متزايدة تماماً',
+          'بـTVI: بما إنّ f(1) < 0 < f(2)، في حل وحيد للـéquation f(x) = 0 بـ ]1 ; 2['
+        ]
+      }
+    ]
+  };
+
+  // ── SV+GS · Fonctions réciproques ────────────────────────────────────
+  var RECIP = {
+    chapterId: 'recip',
+    exercises: [
+      {
+        id: 'recip-x2',
+        title: 'الـfonction réciproque تبع f(x) = x² على [0 ; +∞[',
+        prompt: 'f(x) = x² معرّفة على [0 ; +∞[، وهي متزايدة تماماً، فإلها réciproque.',
+        steps: [
+          {
+            ask: 'احسب f(3).',
+            expect: ['9'],
+            praise: 'برافو، f(3) = 9.',
+            hint: 'عوّض x = 3 بـ x².',
+            mistake: [{ when: ['6'], say: 'شوف هون: x² يعني 3×3 = 9، مش 2×3.' }]
+          },
+          {
+            ask: 'بما إنّ f(3) = 9، شو قيمة f⁻¹(9)؟',
+            expect: ['3'],
+            praise: 'برافو. الـréciproque بترجّع الصورة لسابقها: f⁻¹(9) = 3.',
+            hint: 'الـréciproque بترجّع 9 للعدد اللي أعطانا 9.',
+            mistake: [{ when: ['81', '4.5'], say: 'الـréciproque مش تربيع ولا قسمة: f⁻¹(9) هو الـx اللي بيعطي 9، يعني 3.' }]
+          },
+          {
+            ask: 'شو تعبير f⁻¹(x) على هالمجال؟ (اكتب بالشكل sqrt(x))',
+            expect: ['sqrt(x)', '√x', 'جذر x', 'جذر(x)'],
+            praise: 'برافو، f⁻¹(x) = √x.',
+            hint: 'منحلّ y = x² بالنسبة لـ x على [0 ; +∞[: x = √y.',
+            mistake: [{ when: ['x^2', 'x²'], say: 'هاد الـfonction نفسها، مش الـréciproque. الـréciproque هي √x.' }]
+          },
+          {
+            ask: 'شو الـdérivée تبع f عند 3؟ (f′(x) = 2x)',
+            expect: ['6'],
+            praise: 'برافو، f′(3) = 6.',
+            hint: 'f′(x) = 2x، فعند 3 بتصير 2×3.',
+            mistake: [{ when: ['9', '3'], say: 'الـdérivée تبع x² هي 2x، فعند 3: 2×3 = 6.' }]
+          },
+          {
+            ask: 'وشو الـdérivée تبع f⁻¹ عند 9؟ (القاعدة: (f⁻¹)′(b) = 1/f′(a) مع f(a) = b)',
+            expect: ['1/6', '0.167', '0,167'],
+            praise: 'برافو: (f⁻¹)′(9) = 1/f′(3) = 1/6.',
+            hint: 'b = 9 و a = 3، فـ (f⁻¹)′(9) = 1/f′(3) = 1/6.',
+            mistake: [
+              { when: ['6'], say: 'هاد f′(3). الـréciproque بتاخد المقلوب: 1/6.' },
+              { when: ['1/9', '0.111', '0,111'], say: 'المقسوم عليه هو f′(3) = 6، مش 9.' }
+            ]
+          }
+        ],
+        solution: [
+          'f(3) = 9',
+          'f⁻¹(9) = 3',
+          'على [0 ; +∞[: y = x² يعني x = √y، فـ f⁻¹(x) = √x',
+          'f′(x) = 2x، فـ f′(3) = 6',
+          '(f⁻¹)′(9) = 1/f′(3) = 1/6'
+        ]
+      }
+    ]
+  };
+
+  // ── SV+GS · Dérivée seconde et convexité ─────────────────────────────
+  var DER2 = {
+    chapterId: 'der2',
+    exercises: [
+      {
+        id: 'der2-x3-3x2',
+        title: 'convexité و point d’inflexion تبع f(x) = x³ − 3x²',
+        prompt: 'f(x) = x³ − 3x². منحسب الـdérivées وحدة وحدة.',
+        steps: [
+          {
+            ask: 'احسب f′(x) للـfonction f(x) = x³ − 3x².',
+            expect: ['3x^2-6x', '3x²-6x', '3x^2 - 6x', '3x² − 6x'],
+            praise: 'برافو: f′(x) = 3x² − 6x.',
+            hint: 'الـdérivée تبع x³ هي 3x²، وتبع −3x² هي −6x.',
+            mistake: [
+              { when: ['3x^2-3x', '3x²-3x'], say: 'شوف هون: −3x² مشتقتها −6x، مش −3x.' },
+              { when: ['x^2-6x', 'x²-6x'], say: 'x³ مشتقتها 3x²، ما بتنزل لـ x².' }
+            ]
+          },
+          {
+            ask: 'تمام. هلق احسب f″(x).',
+            expect: ['6x-6', '6x − 6', '6(x-1)', '6(x − 1)'],
+            praise: 'برافو: f″(x) = 6x − 6.',
+            hint: 'اشتقّ f′(x) = 3x² − 6x: مشتقة 3x² هي 6x، ومشتقة −6x هي −6.',
+            mistake: [
+              { when: ['6x', '6x-0'], say: 'نسيت مشتقة الحدّ −6x، وهي −6.' },
+              { when: ['3x-6', '3x − 6'], say: 'مشتقة 3x² هي 6x، مش 3x.' }
+            ]
+          },
+          {
+            ask: 'احسب f″(0).',
+            expect: ['-6', '−6'],
+            praise: 'برافو، f″(0) = −6.',
+            hint: 'عوّض x = 0 بـ 6x − 6.',
+            mistake: [{ when: ['6', '0'], say: '6(0) − 6 = −6، والـsigne سالب.' }]
+          },
+          {
+            ask: 'بما إنّ f″(0) = −6 < 0، شو شكل الـcourbe عند 0؟ (مقعّرة / محدّبة)',
+            expect: ['مقعرة', 'مقعّرة', 'concave'],
+            praise: 'برافو، الـcourbe مقعّرة (concave) عند 0، لأنّ f″ < 0.',
+            hint: 'f″ سالبة يعني الـcourbe مقعّرة.',
+            mistake: [{ when: ['محدبة', 'محدّبة', 'convexe'], say: 'عكسها: f″ < 0 يعني مقعّرة، وf″ > 0 يعني محدّبة.' }]
+          },
+          {
+            ask: 'وين بتنعدم f″(x)؟ (اكتب قيمة x)',
+            expect: ['1'],
+            praise: 'برافو: 6x − 6 = 0 يعني x = 1.',
+            hint: 'منحلّ 6x − 6 = 0.',
+            mistake: [{ when: ['6', '0'], say: '6x − 6 = 0 يعني 6x = 6، فـ x = 1.' }]
+          },
+          {
+            ask: 'وبما إنّ الـsigne تبع f″ بيتبدّل عند x = 1، شو اسم هالنقطة؟',
+            expect: ['نقطة انعطاف', 'انعطاف', 'inflexion'],
+            praise: 'برافو، هي نقطة انعطاف (point d’inflexion): (1 ; −2).',
+            hint: 'النقطة اللي بيتبدّل عندها التقوّس اسمها نقطة انعطاف.',
+            mistake: [{ when: ['قيمة حدية', 'ذروة'], say: 'هاد للـextrema. اللي بيتبدّل عندها التقوّس هي نقطة انعطاف.' }]
+          }
+        ],
+        solution: [
+          'f′(x) = 3x² − 6x',
+          'f″(x) = 6x − 6',
+          'f″(0) = −6 < 0 يعني الـcourbe مقعّرة عند 0',
+          'f″(x) = 0 يعني x = 1، والـsigne بيتبدّل، فهي نقطة انعطاف',
+          'f(1) = 1 − 3 = −2، فالنقطة هي (1 ; −2)'
+        ]
+      }
+    ]
+  };
+
+  global.SCRIPTED = { byChapter: { 'cplx-mod': CX1, 'cont': CONT, 'recip': RECIP, 'der2': DER2 } };
 })(window);
 /* الواجهة */
 (function () {
