@@ -599,6 +599,9 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 /* الهيدر عالموبايل: ما ينكسر عادي — العناصر بتضل بسطر واحد */
 @media(max-width:430px){
   .top-in{gap:6px;padding:8px 10px}
+  .top .themebtn+.themebtn{margin-inline-start:4px}
+  .top .themebtn{padding:7px 9px;min-width:34px}
+  .top .chip{margin-inline-end:2px}
   .top .brand{font-size:13.5px;line-height:1.25}
   .top .brand small{display:none}
   .top .chip{font-size:10.5px;padding:4px 7px}
@@ -669,6 +672,9 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 .qtext bdi,.sum-body bdi,.sum-item bdi{white-space:nowrap}
 .tutor-input button,html:not([data-theme="dark"]) .tutor-input button{background:var(--c-btn);color:var(--c-btn-ink)}
 [data-theme="dark"] .tutor-input button{background:var(--c-btn);color:var(--c-btn-ink)}
+
+.themebtn svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.themebtn{display:inline-flex;align-items:center;justify-content:center}
 
 </style>
 </head>
@@ -1121,7 +1127,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'ln', name: 'Fonction logarithme népérien', fr: 'اللوغاريتم النيبيري',
       branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', order: 4, orderGS: 5, orderSV: 4,
       sections: [
-        { label: 'définition', ar: 'هي الـfonction réciproque تبع الـexponentielle. معرّفة بس على الـnombres الموجبة، وبتعطي قيم من −∞ للـ +∞.', f: '' },
+        { label: 'définition', ar: 'هي الـfonction réciproque تبع الـexponentielle. معرّفة بس على الـnombres réels positifs، وبتعطي قيم من −∞ للـ +∞.', f: '' },
         { label: 'propriétés', ar: 'الـlogarithme بيحوّل الـproduit لجمع، والـquotient لفرق، والـpuissance لضرب قدّام. وlogarithme الواحد صفر، وlogarithme الأساس واحد.', f: 'ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n·ln a' },
         { label: 'dérivée', ar: 'الـdérivée تبعها هي dérivée الداخل مقسومة على الداخل نفسه. ولمّا يكون الداخل x، بتصير 1/x.', f: '(ln u)′ = u′ / u' },
         { label: 'limites', ar: 'عند الصفر من اليمين بتنزل للـ −∞، وعند الـ +∞ بتطلع للـ +∞، وهي أبطأ من x، فالنسبة بينهن رايحة لصفر.', f: 'lim(x→0⁺) ln x = −∞ ; lim(x→+∞) ln x / x = 0' },
@@ -1143,7 +1149,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         { label: 'dérivée', ar: 'الـdérivée تبعها هي dérivée الداخل مضروبة بالـfonction نفسها. لهيك هي dérivée حالها.', f: '(e^u)′ = u′·e^u' },
         { label: 'limites', ar: 'عند الـ −∞ بتروح لصفر، وعند الـ +∞ بتطلع بلا حدود، وأسرع من أي puissance.', f: 'lim(x→−∞) e^x = 0 ; lim(x→+∞) e^x / x = +∞' },
         { label: 'lien avec ln', ar: 'التانين عكس بعض: الـexponentielle بترجّع الـnombre اللي جوّا الـlogarithme، والـlogarithme بيرجّع الأسّ.', f: 'e^{ln a} = a ; ln(e^x) = x' },
-        { label: 'méthode', ar: 'منحطّ كل شي على طرف، منستعمل خصائص الأسس، ومنوصل لأسّين متساويين يعني الـexponentielles متساويتين.', f: 'e^A = e^B ⟹ A = B' }
+        { label: 'méthode', ar: 'منحطّ كل شي على طرف، منستعمل خصائص الأسس، ومنوصل لأسّين متساويين يعني الـexponentielles كمان متساويتين.', f: 'e^A = e^B ⟹ A = B' }
       ],
       formulas: [
         { e: 'e^{a+b} = e^a·e^b', n: 'produit' },
@@ -1240,9 +1246,9 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'cont', name: 'Continuité et TVI', fr: 'الاستمرار ونظرية القيم المتوسّطة',
       branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
       sections: [
-        { label: 'continuité', ar: 'الـfonction مستمرّة بنقطة إذا كانت الـlimite عندها هي valeur الـfonction بنفس النقطة. يعني الـcourbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
-        { label: 'TVI', ar: 'إذا كانت الـfonction مستمرّة على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c) = 0' },
-        { label: 'unicité', ar: 'الـsolution وحيدة إذا كانت الـfonction monotone على الـintervalle، ومنبرهن الـmonotonie بجدول التغيّرات.', f: '' },
+        { label: 'continuité', ar: 'الـfonction continue بنقطة إذا كانت الـlimite عندها هي valeur الـfonction بنفس النقطة. يعني الـcourbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
+        { label: 'TVI', ar: 'إذا كانت الـfonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c) = 0' },
+        { label: 'unicité', ar: 'الـsolution unique إذا كانت الـfonction monotone على الـintervalle، ومنبرهن الـmonotonie بجدول التغيّرات.', f: '' },
         { label: 'méthode', ar: 'منحسب الـvaleur عند الطرفين، منشوف الإشارة، منستعمل النظرية، بعدين منضيّق الـintervalle بالحساب.', f: '' }
       ],
       formulas: [
@@ -1254,9 +1260,9 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'der2', name: 'Dérivée seconde et convexité', fr: 'المشتقّة الثانية والتقوّس',
       branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 12, orderGS: 3, orderSV: 3,
       sections: [
-        { label: 'définition', ar: 'هي dérivée الـdérivée الأولى، وإشارتها بتحكيلنا عن convexité الـcourbe.', f: '' },
-        { label: 'convexité', ar: 'إذا كانت موجبة على intervalle، الـcourbe محدّبة وفوق مماسّاتها.', f: 'f″ > 0 ⟹ convexe' },
-        { label: 'concavité', ar: 'وإذا كانت سالبة، الـcourbe مقعّرة وتحت مماسّاتها.', f: 'f″ < 0 ⟹ concave' },
+        { label: 'définition', ar: 'هي dérivée الـdérivée première، وإشارتها بتحكيلنا عن convexité الـcourbe.', f: '' },
+        { label: 'convexité', ar: 'إذا كانت موجبة على intervalle، الـcourbe convexe وفوق مماسّاتها.', f: 'f″ > 0 ⟹ convexe' },
+        { label: 'concavité', ar: 'وإذا كانت سالبة، الـcourbe concave وتحت مماسّاتها.', f: 'f″ < 0 ⟹ concave' },
         { label: 'point d’inflexion', ar: 'هي النقطة اللي بتغيّر عندها الإشارة، يعني الـcourbe بتقلب convexitéها.', f: 'f″ = 0 مع تغيير الإشارة' }
       ],
       formulas: [
@@ -1269,9 +1275,9 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'recip', name: 'Fonctions réciproques', fr: 'الدوال العكسية',
       branches: ['SV', 'GS'], video: 'lqEc7W1psus', order: 13, orderGS: 2, orderSV: 2,
       sections: [
-        { label: 'définition', ar: 'بترجّع كل صورة لسابقها. موجودة إذا كانت الـfonction مستمرّة وmonotone على intervalle.', f: '' },
+        { label: 'définition', ar: 'بترجّع كل صورة لسابقها. موجودة إذا كانت الـfonction continue وmonotone على intervalle.', f: '' },
         { label: 'graphe', ar: 'رسمها هو رسم الـfonction معكوس بالنسبة للـdroite y = x.', f: 'y = x' },
-        { label: 'dérivée', ar: 'الـdérivée تبعها هي 1 على dérivée الـfonction الأصلية عند النقطة المقابلة.', f: '(f⁻¹)′(y) = 1 / f′(x) ، y = f(x)' },
+        { label: 'dérivée', ar: 'الـdérivée تبعها هي 1 على dérivée الـfonction primitive عند النقطة المقابلة.', f: '(f⁻¹)′(y) = 1 / f′(x) ، y = f(x)' },
         { label: 'méthode', ar: 'منشتغل على intervalle تكون فيه الـfonction monotone، ومنبدّل x و y بالـéquation.', f: '' }
       ],
       formulas: [
@@ -1406,7 +1412,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       { label: 'condition initiale', ar: 'إذا انعطانا valeur الـfonction عند نقطة (y(x₀) = y₀) منعوّض ومنطلع الثابت C، فبيصير عنا solution وحيدة.', f: 'y(x₀) = y₀' }
     ],
     formulas: [
-      { e: "y′ = a y ⇒ y = C e^{ax}", n: 'الـsolution العام بلا طرف ثاني' },
+      { e: "y′ = a y ⇒ y = C e^{ax}", n: 'الـsolution générale بلا طرف ثاني' },
       { e: "y′ = a y + b ⇒ y = C e^{ax} − b/a", n: 'مع طرف ثابت' },
       { e: 'y = C e^{A(x)}', n: 'الـsolution لمّا يكون المعامل تابع' }
     ]
@@ -1418,7 +1424,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     sections: [
       { label: 'forme', ar: 'الـéquation بتربط الـfonction بمشتقتيها الأولى والتانية بمعاملات ثابتة: y″ + a y′ + b y = 0.', f: "y″ + a y′ + b y = 0" },
       { label: 'équation caractéristique', ar: 'منكتب الـéquation caractéristique r² + a r + b = 0، وracinesها بتحدّد شكل الـsolution.', f: 'r² + a r + b = 0' },
-      { label: 'discriminant', ar: 'إذا كان الـdiscriminant موجب: racines حقيقيتين وتركيبة أسّية. إذا صفر: racine مزدوجة. إذا سالب: racines عقديتين متلازمتين وبيطلع الـsolution بـcos و sin.', f: 'Δ = a² − 4b' }
+      { label: 'discriminant', ar: 'إذا كان الـdiscriminant positif: racines حقيقيتين وتركيبة أسّية. إذا صفر: racine مزدوجة. إذا سالب: racines عقديتين متلازمتين وبيطلع الـsolution بـcos و sin.', f: 'Δ = a² − 4b' }
     ],
     formulas: [
       { e: 'Δ > 0 ⇒ y = C₁e^{r₁x} + C₂e^{r₂x}', n: 'racines (مزدوجة) حقيقيين' },
@@ -1432,7 +1438,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     branches: ['GS'], video: '', order: 16, orderGS: 16, families: [],
     sections: [
       { label: 'définition', ar: 'الـfonctions réciproques تبع sin و cos و tan، معرّفة على مجالات محدّدة كرمال تكون injectives.', f: 'y = arcsin x، arccos x، arctan x' },
-      { label: 'domaines', ar: 'الـarcsin والـarccos معرّفين بين −1 و 1، والـarctan معرّف على كل الـnombres الحقيقية.', f: 'arcsin, arccos : [−1, 1]' },
+      { label: 'domaines', ar: 'الـarcsin والـarccos معرّفين بين −1 و 1، والـarctan معرّف على كل الـnombres réels.', f: 'arcsin, arccos : [−1, 1]' },
       { label: 'dérivée', ar: 'dérivée الـarctan هي 1/(1 + x²)، وdérivée الـarcsin هي 1/√(1 − x²).', f: '(arctan x)′ = 1/(1 + x²)' }
     ],
     formulas: [
@@ -1462,7 +1468,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     sections: [
       { label: 'parallélisme', ar: 'droiteين متوازيين إذا شعاعيهم الموجّهين مترابطين خطياً. planين متوازيين إذا شعاعيهم الناظميين مترابطين خطياً.', f: 'u₁ = k u₂' },
       { label: 'orthogonalité', ar: 'droiteين متعامدين إذا الـproduit scalaire لشعاعيهم صفر، وكذلك الـplanين إذا الـproduit scalaire لشعاعيهم الناظميين صفر.', f: 'u · v = 0' },
-      { label: 'distance', ar: 'المسافة بين نقطة و plan بتتحسب بقيمة الـéquation الديكارتية مقسومة على طول الشعاع الناظمي.', f: 'd = |a x₀ + b y₀ + c z₀ + d| / sqrt(a² + b² + c²)' }
+      { label: 'distance', ar: 'المسافة بين نقطة و plan بتتحسب بقيمة الـéquation cartésienne مقسومة على طول الشعاع الناظمي.', f: 'd = |a x₀ + b y₀ + c z₀ + d| / sqrt(a² + b² + c²)' }
     ],
     formulas: [
       { e: 'u · v = x x′ + y y′ + z z′', n: 'الـproduit scalaire' },
@@ -1561,7 +1567,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       answer: ans,
       traps: [
         { v: a + '*e^x', why: 'اشتقّيت الجزء الأوّل بس. الـrègle (uv)′ = u′v + uv′.' },
-        { v: '(' + a + 'x' + sgn(b) + ')*e^x', why: 'هيدي f نفسها، مش الـdérivée تبعها: نسيت الـterme التاني uv′.' }
+        { v: '(' + a + 'x' + sgn(b) + ')*e^x', why: 'هيدي f نفسها، مش الـdérivée تبعها: نسيت الـdeuxième terme uv′.' }
       ],
       steps: [
         'هون الـproduit: u = ' + a + 'x' + sgn(b) + ' و v = e^x.',
@@ -1584,7 +1590,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       answer: (num / a).toString(),
       traps: [
         { v: String(num), why: 'نسيت القسمة على ' + a + ': الـexposant هو ' + a + 'x' + sgn(b) + '، لازم تعزل x.' },
-        { v: String(-num / a), why: 'الـsigne مقلوب: ' + a + 'x = ' + num + '، يعني x = ' + (num / a) + '.' }
+        { v: String(-num / a), why: 'الـsigne انقلب: ' + a + 'x = ' + num + '، يعني x = ' + (num / a) + '.' }
       ],
       steps: [
         'fonction e^x وحدة لواحد لواحد، فـ e^A = e^B يعني A = B.',
@@ -1618,7 +1624,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       answer: '(' + a + '/3)*x^3 + (' + b + '/2)*x^2 + (' + c + ')*x',
       allowC: true,
       traps: [
-        { v: '(' + a + ')*x^3 + (' + b + ')*x^2 + (' + c + ')*x', why: 'نسيت القسمة على الـexposant الجديد: ∫xⁿ = xⁿ⁺¹/(n+1).' },
+        { v: '(' + a + ')*x^3 + (' + b + ')*x^2 + (' + c + ')*x', why: 'نسيت القسمة على الـnouvel exposant: ∫xⁿ = xⁿ⁺¹/(n+1).' },
         { v: '(' + a + ')*x + (' + b + ')*x^0 + (' + c + ')*x^-1', why: 'هيدي اشتقاق، مش intégrale: dérivée بتنزّل exposant، intégrale بترفعها.' }
       ],
       steps: [
@@ -1685,8 +1691,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       traps: [],
       steps: [
         'الـprimitive: F(x) = ' + a + 'x³/3' + sgn(b) + 'x.',
-        'منعوّض الـborne الأعلى: F(' + hi + ') = ' + (a * Math.pow(hi, 3) / 3 + b * hi).toFixed(3) + '.',
-        'منعوّض الـborne الأدنى: F(' + lo + ') = ' + (a * Math.pow(lo, 3) / 3 + b * lo).toFixed(3) + '.',
+        'منعوّض الـborne supérieure: F(' + hi + ') = ' + (a * Math.pow(hi, 3) / 3 + b * hi).toFixed(3) + '.',
+        'منعوّض الـborne inférieure: F(' + lo + ') = ' + (a * Math.pow(lo, 3) / 3 + b * lo).toFixed(3) + '.',
         'منطرح: F(' + hi + ') − F(' + lo + ') = ' + val.toFixed(3) + '.',
         'الجواب عدد، لأنّ الـintégrale définie.'
       ]
@@ -1703,7 +1709,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       allowC: true,
       traps: [
         { v: a + '*x^2/2*e^x', why: 'كاملت x²/2 وخلّيت e^x متل ما هي، ولازم الـintégration par parties.' },
-        { v: a + '*x*e^x', why: 'نسيت الـterme التاني: ∫u′v = uv − ∫uv′.' }
+        { v: a + '*x*e^x', why: 'نسيت الـdeuxième terme: ∫u′v = uv − ∫uv′.' }
       ],
       steps: [
         'بالـintégration par parties: ∫u′v = uv − ∫uv′.',
@@ -1873,7 +1879,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         'منستعمل probabilités totales: P(R) = P(B₁)P(R|B₁) + P(B₂)P(R|B₂).',
         'P(B₁) = ' + p1[0] + '/' + p1[1] + ' و P(B₂) = ' + (p1[1] - p1[0]) + '/' + p1[1] + '.',
         'terme الأول: ' + (p1[0] / p1[1]) + ' × ' + (c1[0] / c1[1]) + ' = ' + (Math.round((p1[0] / p1[1]) * (c1[0] / c1[1]) * 1000) / 1000) + '.',
-        'الـterme التاني: ' + (Math.round((1 - p1[0] / p1[1]) * 1000) / 1000) + ' × ' + (c2[0] / c2[1]) + ' = ' + (Math.round((1 - p1[0] / p1[1]) * (c2[0] / c2[1]) * 1000) / 1000) + '.',
+        'الـdeuxième terme: ' + (Math.round((1 - p1[0] / p1[1]) * 1000) / 1000) + ' × ' + (c2[0] / c2[1]) + ' = ' + (Math.round((1 - p1[0] / p1[1]) * (c2[0] / c2[1]) * 1000) / 1000) + '.',
         'المجموع = ' + (Math.round(val * 1000) / 1000) + '.'
       ]
     };
@@ -2024,7 +2030,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   GEN.charDelta = function () {
     var a = nz2(-5, 5), b = nz2(-6, 6), d = a * a - 4 * b;
-    var shape = d > 0 ? 'racines حقيقيتين، فالـsolution تركيبة أسّية C₁e^{r₁x} + C₂e^{r₂x}'
+    var shape = d > 0 ? 'racines حقيقيتين، فالـsolution مزيج من exponentielles C₁e^{r₁x} + C₂e^{r₂x}'
       : (d === 0 ? 'جذر مزدوج r = −a/2، فالـsolution (C₁ + C₂x)e^{rx}'
                  : 'racines (مزدوجة) عقديين متلازمين، فالـsolution بـcos و sin مضروبين بـ e^{αx}');
     return {
@@ -2224,7 +2230,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
             expect: ['45'],
             praise: 'برافو، 45°، لأنّ a = b.',
             hint: 'tan(θ) = 1/1 = 1. شو الزاوية اللي tan تبعه 1؟',
-            mistake: [{ when: ['90'], say: 'شوف هون: 90° بتكون لو الـnombre تخييلي صرف (a = 0). هون a = b.' }]
+            mistake: [{ when: ['90'], say: 'شوف هون: 90° بتكون لو الـnombre imaginaire pur (a = 0). هون a = b.' }]
           }
         ],
         solution: ['a = 1، b = 1', 'a² + b² = 2', '|z| = sqrt(2) ≈ 1.41', 'tan(θ) = 1، يعني θ = 45°']
@@ -2435,8 +2441,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       (back ? '<button class="back-btn" onclick="location.hash=\'#/\'">‹ ' + t('back') + '</button>' : '<div class="mark">∫</div>') +
       '<div class="brand">' + t('brand') + '<small>' + t('brandSub') + '</small></div>' +
       '<div class="spacer"></div><div class="chip">' + C.branches[state.branch].short + ' · ' + C.branches[state.branch].name + '</div>' +
-      '<button class="themebtn tutor-top" onclick="APP.openTutor()" aria-label="اسأل المدرّس" title="اسأل المدرّس">💬</button>' +
-      '<button class="themebtn" onclick="APP.toggleTheme()" aria-label="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '" title="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '">' + (isDark() ? '☀' : '☾') + '</button>' +
+      '<button class="themebtn tutor-top" onclick="APP.openTutor()" aria-label="اسأل المدرّس" title="اسأل المدرّس"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 11.6a8.3 8.3 0 0 1-8.9 8.3 9 9 0 0 1-3.2-.6L3 21l1.7-4.6a8.1 8.1 0 0 1-1.2-4.2A8.3 8.3 0 0 1 12.4 3a8.3 8.3 0 0 1 8.6 8.6z\"/></svg></button>' +
+      '<button class="themebtn" onclick="APP.toggleTheme()" aria-label="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '" title="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '">' + (isDark() ? '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9\"/></svg>' : '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z\"/></svg>') + '</button>' +
       '</div></div>';
   }
 
