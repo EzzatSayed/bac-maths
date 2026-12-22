@@ -434,10 +434,28 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 
 .board-open{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
 
+/* المدرّس المبرمج */
+.sx .sx-prog{display:flex;gap:5px;margin:10px 0 14px}
+.sx .sx-prog i{height:4px;flex:1;border-radius:99px;background:rgba(246,243,234,.18)}
+.sx .sx-prog i.on{background:var(--c-accent)}
+.sx .sx-log{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
+.sx .sx-line{border-radius:12px;padding:10px 13px;font-size:14.5px;line-height:1.75;background:rgba(246,243,234,.08);color:#f6f3ea}
+.sx .sx-line .who{display:block;font-size:11.5px;letter-spacing:.4px;opacity:.65;margin-bottom:4px}
+.sx .sx-line.ok{background:rgba(120,200,140,.16)}
+.sx .sx-line.bad{background:rgba(231,180,90,.16)}
+.sx .sx-line.me{background:rgba(246,243,234,.14);font-weight:600}
+.sx .sx-ask{font-size:15.5px;line-height:1.8;color:#f6f3ea;margin:0 0 10px}
+.sx .sx-done{background:rgba(120,200,140,.16);border-radius:12px;padding:11px 13px;font-size:14.5px;margin:0 0 12px;color:#f6f3ea}
+.sx .sx-sol{margin:0 0 12px;padding-inline-start:20px;color:#f6f3ea;font-size:14.5px;line-height:1.9}
+.sx .sx-sol li{margin-bottom:4px}
+
+.novid{background:var(--c-surface-sunken);border:1px dashed var(--c-line);border-radius:14px;padding:16px;font-size:14.5px;line-height:1.8;color:var(--c-ink-soft)}
+
 </style>
 </head>
 <body class="rtl">
 <div id="app"></div>
+
 
 
 
@@ -1157,6 +1175,22 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     GS: { name: 'علوم عامة', fr: 'Sciences générales', short: 'GS' }
   };
 
+  CHAPTERS.push({
+    id: 'cx1', name: 'الأعداد العقدية: module و argument', fr: "Module et Argument d'un Nombre Complexe",
+    branches: ['GS'], video: '', order: 14, families: [],
+    sections: [
+      { label: 'forme algébrique', ar: 'العدد العقدي بينكتب على شكل z = a + bi، حيث a هو الـ partie réelle و b هو الـ partie imaginaire، و i² = −1.', f: 'z = a + bi' },
+      { label: 'module', ar: 'الـ module هو المسافة من المبدأ للصورة، وبيتساوى جذر a² + b²، وهو دايماً موجب أو صفر.', f: '|z| = sqrt(a^2 + b^2)' },
+      { label: 'argument', ar: 'الـ argument هو الزاوية بين محور الأفاصيل والشعاع، وبيجي من tan(θ) = b/a مع الانتباه للربع اللي فيه العدد.', f: 'tan(θ) = b/a' },
+      { label: 'conjugué', ar: 'الـ conjugué بيقلب إشارة الجزء التخييلي، وضربه بالعدد الأصلي بيعطي مربّع الـ module.', f: 'z̄ = a − bi، z·z̄ = |z|²' }
+    ],
+    formulas: [
+      { e: '|z| = sqrt(a^2 + b^2)', n: 'الـ module من الشكل الجبري' },
+      { e: 'tan(θ) = b/a', n: 'الـ argument، مع تصحيح الربع' },
+      { e: 'z = |z|(cos θ + i sin θ)', n: 'الشكل المثلثي' }
+    ]
+  });
+
   CHAPTERS.forEach(function (c) {
     if (!c.tier) c.tier = 'free';
     // ثلاث مجموعات لغات لكل فصل: ar / fr / en (en تتعبّى لاحقاً)
@@ -1787,6 +1821,124 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 
   global.TUTOR = { ask: ask, askImage: askImage, status: function () { return lastStatus; }, context: context, enabled: enabled, progress: P, model: MODEL, setUrl: function (u) { TUTOR_URL = u; } };
 })(window);
+/* المدرّس المبرمج: كل تمرين إلو سكربت خطوات مكتوب ومدقوق — بلا موديل وبلا اختراع نص.
+   الشكل: { id, prompt, steps: [{ ask, expect: [..], hint, mistake: [{when:[..], say}], praise }], solution: [..] } */
+(function (global) {
+  'use strict';
+
+  // ── GS · Module et Argument d'un Nombre Complexe ──────────────────────
+  var CX1 = {
+    chapterId: 'cx1',
+    exercises: [
+      {
+        id: 'cx1-mod-9-12i',
+        title: 'module و argument للعدد z = 9 + 12i',
+        prompt: 'z = 9 + 12i. يلا نبلّش: احسب a² + b².',
+        steps: [
+          {
+            ask: 'يلا نبلّش. بـ z = 9 + 12i، احسب a² + b².',
+            expect: ['225'],
+            praise: 'برافو! 81 + 144 = 225.',
+            hint: 'شوف هون: a = 9 و b = 12. ريّع الطرفين وبعدها اجمع.',
+            mistake: [
+              { when: ['21', '9+12'], say: 'قربت، بس هيدا a + b مش a² + b². جرّب تربّع كل واحد قبل الجمع.' },
+              { when: ['93', '105', '117'], say: 'شوف هون: 9² = 81 و 12² = 144. اجمعهم.' }
+            ]
+          },
+          {
+            ask: 'مضبوط. هلق شو الـ module |z|؟',
+            expect: ['15'],
+            praise: 'برافو، |z| = sqrt(225) = 15.',
+            hint: 'الـ module هو جذر a² + b²، يعني جذر 225.',
+            mistake: [
+              { when: ['225'], say: '225 هو a² + b²، ناقصك الجذر. خد sqrt تبعه.' },
+              { when: ['7.5', '7,5'], say: 'شوف هون: ما منقسم على 2. مناخد جذر 225.' }
+            ]
+          },
+          {
+            ask: 'تمام. وشو الـ argument بالدرجات؟ (قرّب لخانة وحدة)',
+            expect: ['53.1', '53,1', '53', '53.13'],
+            praise: 'برافو. arg(z) = 53.1° تقريباً، لأنّ tan(θ) = 12/9.',
+            hint: 'arg(z) بيجي من tan(θ) = b/a = 12/9. حسب الزاوية بالآلة.',
+            mistake: [
+              { when: ['36.9', '36,9', '37'], say: 'شوف هون: قلبت النسبة. tan(θ) = b/a = 12/9 مش 9/12.' },
+              { when: ['0.93', '0,93'], say: 'هاد بالـ radian. أنا طالب بالدرجات: حوالي 53.1.' }
+            ]
+          }
+        ],
+        solution: [
+          'a = 9، b = 12',
+          'a² + b² = 81 + 144 = 225',
+          '|z| = sqrt(225) = 15',
+          'tan(θ) = b/a = 12/9، يعني θ ≈ 53.1° (0.927 rad)'
+        ]
+      },
+      {
+        id: 'cx1-mod-1-i',
+        title: 'module و argument للعدد z = 1 + i',
+        prompt: 'z = 1 + i. احسب a² + b².',
+        steps: [
+          {
+            ask: 'z = 1 + i. احسب a² + b².',
+            expect: ['2'],
+            praise: 'برافو، 1 + 1 = 2.',
+            hint: 'a = 1 و b = 1. كل واحد مربّع بيضل 1.',
+            mistake: [{ when: ['1'], say: 'شوف هون: بدّك تربّع الاتنين وتجمعهم، مش واحد بس.' }]
+          },
+          {
+            ask: 'وشو الـ module؟',
+            expect: ['1.41', '1,41', '1.414', 'sqrt2', 'sqrt(2)', 'جذر 2'],
+            praise: 'برافو، |z| = sqrt(2) ≈ 1.41.',
+            hint: 'الـ module = جذر 2.',
+            mistake: [{ when: ['2'], say: '2 هو a² + b²، ناقصك الجذر.' }]
+          },
+          {
+            ask: 'وشو الـ argument بالدرجات؟',
+            expect: ['45'],
+            praise: 'برافو، 45°، لأنّ a = b.',
+            hint: 'tan(θ) = 1/1 = 1. شو الزاوية اللي tan تبعه 1؟',
+            mistake: [{ when: ['90'], say: 'شوف هون: 90° بتكون لو العدد تخييلي صرف (a = 0). هون a = b.' }]
+          }
+        ],
+        solution: ['a = 1، b = 1', 'a² + b² = 2', '|z| = sqrt(2) ≈ 1.41', 'tan(θ) = 1، يعني θ = 45°']
+      },
+      {
+        id: 'cx1-mod-neg3-3i',
+        title: 'module و argument للعدد z = -3 + 3i',
+        prompt: 'z = -3 + 3i. احسب a² + b².',
+        steps: [
+          {
+            ask: 'z = -3 + 3i. احسب a² + b².',
+            expect: ['18'],
+            praise: 'برافو، 9 + 9 = 18. المربّع بيمحي الإشارة.',
+            hint: 'a = -3 و b = 3. (-3)² = 9.',
+            mistake: [{ when: ['0'], say: 'شوف هون: -9 + 9 غلط، لأنّ (-3)² = +9 مش -9.' }]
+          },
+          {
+            ask: 'وشو الـ module؟',
+            expect: ['4.24', '4,24', '4.243', '3sqrt2', '3√2', 'جذر 18'],
+            praise: 'برافو، |z| = sqrt(18) = 3sqrt(2) ≈ 4.24.',
+            hint: 'sqrt(18) = 3sqrt(2).',
+            mistake: [{ when: ['18'], say: '18 هو a² + b²، ناقصك الجذر.' }]
+          },
+          {
+            ask: 'وشو الـ argument بالدرجات؟',
+            expect: ['135'],
+            praise: 'برافو، 135°، لأنّ العدد بالربع التاني.',
+            hint: 'العدد بالربع التاني (a سالب، b موجب)، فـ arg = 180° − 45°.',
+            mistake: [
+              { when: ['45'], say: 'شوف هون: 45° للربع الأول. هون a سالب، فمنزيد عالـ 90.' },
+              { when: ['-45'], say: 'الـ argument هون موجب، لأنّ b موجب. ريّع الإشارة.' }
+            ]
+          }
+        ],
+        solution: ['a = -3، b = 3', 'a² + b² = 9 + 9 = 18', '|z| = sqrt(18) = 3sqrt(2) ≈ 4.24', 'الربع التاني: θ = 180° − 45° = 135°']
+      }
+    ]
+  };
+
+  global.SCRIPTED = { byChapter: { cx1: CX1 } };
+})(window);
 /* الواجهة */
 (function () {
   'use strict';
@@ -1989,16 +2141,19 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
   }
 
   function renderChapter(ch) {
-    var inst = instFor(ch);
+    var SCR = (window.SCRIPTED && window.SCRIPTED.byChapter && window.SCRIPTED.byChapter[ch.id]) || null;
+    var inst = SCR ? null : instFor(ch);
     var html = topBar(true) + '<div class="wrap">';
     html += '<div class="crumb"><a href="#/">الفصول</a> / ' + C.branches[state.branch].short + ' / ' + ch.fr + '</div>';
     html += '<h1 class="title">' + ch.name + '</h1><div class="subtitle">' + ch.fr + '</div>';
     html += '<div class="jump"><button class="btn" onclick="APP.jumpPractice()">' + t('jumpPractice') + '</button></div>';
 
     // lesson
-    var playing = state.play[ch.id];
+    var playing = state.play[ch.id] && !!ch.video;
     html += '<div class="card"><h3>' + t('lesson') + '</h3>';
-    if (playing) {
+    if (!ch.video) {
+      html += '<div class="novid">الدرس المرئي لهالفصل بينضاف قريباً. الملخّص والصيغ والتمارين جاهزين تحت.</div>';
+    } else if (playing) {
       html += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + ch.video + '?rel=0&autoplay=1" title="' + ch.fr + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
     } else {
       html += '<button class="video" onclick="APP.play(\'' + ch.id + '\')" aria-label="شغّل الدرس"><span class="play"><span class="btn-play">▶</span><span>' + t('play') + '</span></span></button>';
@@ -2021,6 +2176,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     html += '</div></div>';
 
     // practice
+    if (SCR) { html += scriptedCard(ch, SCR); } else {
     html += '<div class="board"><div class="qhead"><span class="tag">تمرين مولّد</span><span class="n" id="qcount"></span></div>' +
       '<p class="qtext" id="qtext">' + mathify(inst.prompt) + '</p>';
     if (inst.kind === 'choice') {
@@ -2042,6 +2198,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
       '<button class="btn board-open" onclick="APP.openBoard()">✏️ ' + t('boardOpen') + '</button>' +
       '<div style="margin-top:8px;display:flex;gap:7px"><button class="btn ghost" style="flex:1" onclick="APP.next()">' + t('newQuestion') + '</button>' +
       '<button class="btn ghost" style="flex:1" onclick="APP.showSteps()">' + t('showSolution') + '</button></div></div>';
+    }
 
     // tutor
     var chat = state.chat[ch.id] || [];
@@ -2066,6 +2223,101 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     if (m.steps && m.steps.length) html += '<ol>' + m.steps.map(function (s) { return '<li>' + mathify(s) + '</li>'; }).join('') + '</ol>';
     return html + '</div>';
   }
+
+  // ── المدرّس المبرمج: سكربت خطوات مكتوب مسبقاً، بلا موديل ──────────────
+  function sxNorm(v) {
+    return String(v == null ? '' : v)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[,\u060C]/g, '.')
+      .replace(/\s+/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .toLowerCase();
+  }
+  function sxMatch(val, expect) {
+    var v = sxNorm(val);
+    if (!v) return false;
+    for (var i = 0; i < expect.length; i++) {
+      var e = sxNorm(expect[i]);
+      if (v === e) return true;
+      var num = parseFloat(v), en = parseFloat(e);
+      if (!isNaN(num) && !isNaN(en) && Math.abs(num - en) < 0.02) return true;
+    }
+    return false;
+  }
+  function sxState(ch, SCR) {
+    if (!state.sx) state.sx = {};
+    var s = state.sx[ch.id];
+    if (!s) s = state.sx[ch.id] = { i: 0, step: 0, done: false, sol: false, log: [] };
+    return s;
+  }
+  function scriptedCard(ch, SCR) {
+    var s = sxState(ch, SCR);
+    var ex = SCR.exercises[s.i];
+    var st = ex.steps[Math.min(s.step, ex.steps.length - 1)];
+    var html = '<div class="board sx" id="sxcard">' +
+      '<div class="qhead"><span class="tag">تمرين مبرمج</span><span class="n">' + (s.i + 1) + ' / ' + SCR.exercises.length + '</span></div>' +
+      '<p class="qtext">' + mathify(ex.title) + '</p>' +
+      '<div class="sx-prog">' + ex.steps.map(function (_, k) {
+        return '<i class="' + (k < s.step ? 'on' : '') + '"></i>';
+      }).join('') + '</div>';
+    if (s.log.length) {
+      html += '<div class="sx-log">' + s.log.map(function (l) {
+        return '<div class="sx-line ' + l.t + '"><span class="who">' + t('tutor') + '</span>' + mathify(l.x) + '</div>';
+      }).join('') + '</div>';
+    }
+    if (!s.done) {
+      html += '<div class="sx-ask">' + mathify(st.ask) + '</div>' +
+        '<div class="answer-row"><input id="sxans" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب جوابك" onkeydown="if(event.key===\'Enter\')APP.sxCheck()">' +
+        '<button class="btn" onclick="APP.sxCheck()">' + t('correct') + '</button></div>' +
+        '<div class="err" id="sxerr"></div>';
+    } else {
+      html += '<div class="sx-done">خلصنا هالتمرين. جاهز لللي بعدو؟</div>';
+    }
+    if (s.sol) {
+      html += '<ol class="sx-sol">' + ex.solution.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol>';
+    }
+    html += '<button class="btn board-open" onclick="APP.sxSolution()">' + t('showSolution') + '</button>' +
+      '<div style="margin-top:8px;display:flex;gap:7px">' +
+      '<button class="btn ghost" style="flex:1" onclick="APP.sxNext()">' + t('newQuestion') + '</button>' +
+      '<button class="btn ghost" style="flex:1" onclick="APP.openBoard()">✏️ ' + t('boardOpen') + '</button></div></div>';
+    return html;
+  }
+  APP.sxCheck = function () {
+    var ch = currentChapter(); if (!ch) return;
+    var SCR = window.SCRIPTED.byChapter[ch.id]; if (!SCR) return;
+    var s = sxState(ch, SCR); if (s.done) return;
+    var ex = SCR.exercises[s.i], st = ex.steps[s.step];
+    var el = document.getElementById('sxans');
+    var v = el ? el.value : '';
+    if (!sxNorm(v)) return;
+    s.log.push({ t: 'me', x: String(v) });
+    if (sxMatch(v, st.expect)) {
+      s.log.push({ t: 'ok', x: st.praise });
+      s.step++;
+      if (s.step >= ex.steps.length) { s.done = true; s.log.push({ t: 'ok', x: 'خلصنا التمرين كامل — برافو!' }); }
+    } else {
+      var said = null;
+      (st.mistake || []).forEach(function (m) { if (!said && sxMatch(v, m.when)) said = m.say; });
+      s.log.push({ t: 'bad', x: said || st.hint });
+    }
+    renderChapter(ch);
+    var c = document.getElementById('sxcard');
+    if (c) { var h = document.querySelector('header'); var off = (h ? h.getBoundingClientRect().height : 64) + 12; window.scrollTo({ top: c.getBoundingClientRect().top + (window.pageYOffset || 0) - off, behavior: 'smooth' }); }
+  };
+  APP.sxSolution = function () {
+    var ch = currentChapter(); if (!ch) return;
+    var s = sxState(ch, window.SCRIPTED.byChapter[ch.id]);
+    s.sol = !s.sol; renderChapter(ch);
+  };
+  APP.sxNext = function () {
+    var ch = currentChapter(); if (!ch) return;
+    var SCR = window.SCRIPTED.byChapter[ch.id];
+    var s = sxState(ch, SCR);
+    s.i = (s.i + 1) % SCR.exercises.length;
+    s.step = 0; s.done = false; s.sol = false; s.log = [];
+    renderChapter(ch);
+  };
 
   // ---------- checking ----------
   function parseSafe(s) { try { return E.parse(s); } catch (e) { return null; } }
