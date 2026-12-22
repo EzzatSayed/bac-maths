@@ -432,6 +432,8 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 .bread b{font-size:12.5px;font-weight:700;color:var(--ch);margin-bottom:6px;letter-spacing:.2px}
 .bread code{font-size:17px;font-weight:600;color:var(--c-ink)}
 
+.board-open{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700}
+
 </style>
 </head>
 <body class="rtl">
@@ -469,7 +471,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
       tutorHello: 'أهلين. أنا معك بهالفصل. بتقدر تسألني عن أي شي بالدرس، أو تحكيلي وين وقفت وبقلك من وين تكمّل.',
       tutorOnSection: 'إنت واقف على قسم',
       tutorDown: 'المدرّس مش متاح هلق — المحرّك لسا بيصحّح و بيشرح خطوة خطوة. جرّب تسألني بعد شوي.',
-      board: 'اللوح', boardHint: 'اكتب الحل بإيدك متل ما بتكتبه عالورقة، وبعدها اضغط صحّح حلّي.',
+      board: 'اللوح', boardOpen: 'اكتب حلّك بإيدك عاللوح', boardHint: 'اكتب الحل بإيدك متل ما بتكتبه عالورقة، وبعدها اضغط صحّح حلّي.',
       pen: 'قلم', eraser: 'ممحاة', undo: 'تراجع', clear: 'مسح', checkMyWork: 'صحّح حلّي',
       boardEmpty: 'اللوح فاضي. اكتب خطواتك الأول.',
       boardAsk: 'هيدي حلّي مكتوب بخط إيدي عاللوح. جاوبني بهالترتيب وبلا زيادة: سطر أول بيبلّش بـ«قراءة:» وبعده بالحرف شو شايف مكتوب عاللوح. سطر تاني بيبلّش بـ«تصحيح:» وبعده التصحيح عاللي كتبته انت بالقراءة بس، مش عالتمرين. إذا السطر صحيح: قول بجملة وحدة قصيرة إنه صح وليش، بلا مدح زايد، وإذا في تمرين بالفصل قول شو بيفيده هالجواب. إذا في غلطة: سمّيها بالاسم بجملة، وبعدها الخطوة الصح. إذا القراءة غير واضحة اكتب «قراءة: غير واضح» وما تكتب تصحيح.',
@@ -1990,7 +1992,8 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
         }).join('') + '</div>';
     }
     html += '<div class="feedback" id="fb"></div><div class="steps" id="steps"></div>' +
-      '<div style="margin-top:12px;display:flex;gap:7px"><button class="btn ghost" style="flex:1" onclick="APP.next()">' + t('newQuestion') + '</button>' +
+      '<button class="btn board-open" onclick="APP.openBoard()">✏️ ' + t('boardOpen') + '</button>' +
+      '<div style="margin-top:8px;display:flex;gap:7px"><button class="btn ghost" style="flex:1" onclick="APP.next()">' + t('newQuestion') + '</button>' +
       '<button class="btn ghost" style="flex:1" onclick="APP.showSteps()">' + t('showSolution') + '</button></div></div>';
 
     // tutor
@@ -2238,7 +2241,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
       if (l) l.onclick = function () { closeBoard(); var v = document.getElementById('video'); if (v) v.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     });
   }
-  var BOARD_ON = /(\?|&)board=1/.test(location.search);
+  var BOARD_ON = false; // اللوح صار زر عادي بكرت التمرين
   function ensureBoardFab() {
     if (!BOARD_ON) return;
     var b = document.getElementById('boardFab');
@@ -2346,7 +2349,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     if (af && af.id === 'ans') hide = true;
     if (hide) b.classList.add('hide'); else b.classList.remove('hide');
   }
-  APP.jumpPractice = function () { var b = document.querySelector('.board'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  APP.jumpPractice = function () { var b = document.querySelector('.board'); if (!b) return; var hdr = document.querySelector('header'); var off = (hdr ? hdr.getBoundingClientRect().height : 64) + 14; var y = b.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off; window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' }); };
   APP.openTutor = openTutor; APP.closeTutor = closeTutor; APP.sendTutorPanel = sendTutorPanel;
 
   window.APP = APP;
