@@ -1999,6 +1999,7 @@ body{--ch:var(--c-board);--ch-soft:rgba(10,58,44,.06);--ch-line:rgba(10,58,44,.2
     else renderHome();
     window.scrollTo(0, 0);
     document.body.setAttribute('data-ch', ch ? ch.id : '');
+    ensureBoardFab();
   }
   // ── اللوح: بيكتب بإيده، والمدرّس بيصحّح وبيسمّي الغلطة ────────────────
   var BOARD = { strokes: [], cur: null, tool: 'pen', on: false };
@@ -2074,7 +2075,9 @@ body{--ch:var(--c-board);--ch-soft:rgba(10,58,44,.06);--ch-line:rgba(10,58,44,.2
       if (l) l.onclick = function () { closeBoard(); var v = document.getElementById('video'); if (v) v.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     });
   }
+  var BOARD_ON = /(\?|&)board=1/.test(location.search);
   function ensureBoardFab() {
+    if (!BOARD_ON) return;
     var b = document.getElementById('boardFab');
     if (!currentChapter()) { if (b) b.remove(); return; }
     if (!b) {
