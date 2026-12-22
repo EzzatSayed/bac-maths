@@ -2570,7 +2570,173 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ]
   };
 
-  global.SCRIPTED = { byChapter: { 'cplx-mod': CX1, 'cont': CONT, 'recip': RECIP, 'der2': DER2 } };
+
+  // ── SV+GS · Fonction logarithme népérien ─────────────────────────────
+  var LN = {
+    chapterId: 'ln',
+    exercises: [
+      {
+        id: 'ln-2x-4',
+        title: 'الـdomaine والـdérivée وéquation تبع f(x) = ln(2x + 4)',
+        prompt: 'f(x) = ln(2x + 4). منبلّش بالـdomaine de définition.',
+        steps: [
+          {
+            ask: 'شو الـdomaine de définition؟ (اكتب شرط x)',
+            expect: ['x>-2', 'x>−2', 'x > -2', 'x > −2', '-2'],
+            praise: 'برافو: لازم 2x + 4 > 0، يعني x > −2.',
+            hint: 'الـlogarithme معرّف بس على الـnombres réels positifs: 2x + 4 > 0.',
+            mistake: [
+              { when: ['x>2', 'x>−2 ', 'x<-2', 'x<−2'], say: 'شوف هون: 2x + 4 > 0 يعني 2x > −4، فـ x > −2.' },
+              { when: ['x>0'], say: 'الشرط مش x > 0، الشرط هو الداخل: 2x + 4 > 0.' }
+            ]
+          },
+          {
+            ask: 'احسب f′(x).',
+            expect: ['1/(x+2)', '2/(2x+4)'],
+            praise: 'برافو: f′(x) = 2/(2x + 4) = 1/(x + 2).',
+            hint: '(ln u)′ = u′/u مع u = 2x + 4 و u′ = 2.',
+            mistake: [
+              { when: ['1/(2x+4)', '1/(2x + 4)'], say: 'نسيت الـdérivée تبع الداخل: u′ = 2، فالبسط 2 مش 1.' },
+              { when: ['2x+4', '2/(2x+4)^2'], say: 'هاد مش الـdérivée تبع logarithme. القاعدة: u′/u.' }
+            ]
+          },
+          {
+            ask: 'احسب f(0). (اكتب بالشكل ln)',
+            expect: ['ln4', 'ln 4', 'ln(4)', '1.386', '1,386'],
+            praise: 'برافو: f(0) = ln(4) ≈ 1.386.',
+            hint: 'عوّض x = 0: ln(0 + 4) = ln 4.',
+            mistake: [{ when: ['0', '4'], say: 'الـlogarithme تبع 4 هو ln 4 ≈ 1.386، مش 4 ولا 0.' }]
+          },
+          {
+            ask: 'حلّ الـéquation f(x) = 0.',
+            expect: ['-1.5', '−1.5', '-3/2', '−3/2'],
+            praise: 'برافو: ln(2x + 4) = 0 يعني 2x + 4 = 1، فـ x = −3/2.',
+            hint: 'ln(A) = 0 يعني A = 1، يعني 2x + 4 = 1.',
+            mistake: [
+              { when: ['-2', '−2'], say: 'x = −2 هو حدّ الـdomaine (الداخل بيصير صفر)، وما بينتمي للـdomaine.' },
+              { when: ['0'], say: 'ln(4) ≠ 0. منحلّ 2x + 4 = 1، فـ x = −1.5.' }
+            ]
+          }
+        ],
+        solution: [
+          'الـdomaine: 2x + 4 > 0 يعني x > −2، أي ]−2 ; +∞[',
+          'f′(x) = 2/(2x + 4) = 1/(x + 2)',
+          'f(0) = ln 4 ≈ 1.386',
+          'f(x) = 0 يعني 2x + 4 = 1، فـ x = −3/2 (وهي بالـdomaine)'
+        ]
+      }
+    ]
+  };
+
+  // ── SV+GS · Fonction exponentielle ───────────────────────────────────
+  var EXP = {
+    chapterId: 'exp',
+    exercises: [
+      {
+        id: 'exp-2x-1',
+        title: 'f(x) = e^(2x − 1): القيمة والـdérivée والـéquation',
+        prompt: 'f(x) = e^(2x − 1). منبلّش بالقيمة عند الصفر.',
+        steps: [
+          {
+            ask: 'احسب f(0). (اكتب بالشكل e)',
+            expect: ['1/e', 'e^-1', 'e^(−1)', 'e^(-1)', '0.368', '0,368'],
+            praise: 'برافو: f(0) = e^(−1) = 1/e ≈ 0.368.',
+            hint: 'عوّض x = 0: e^(0 − 1) = e^(−1).',
+            mistake: [
+              { when: ['1', 'e'], say: 'e^(−1) مش 1 ولا e. الـexposant هو −1، فالجواب 1/e.' },
+              { when: ['0'], say: 'e^(−1) ≈ 0.368، مش صفر. الـexponentielle ما بتوصل للصفر.' }
+            ]
+          },
+          {
+            ask: 'احسب f′(x).',
+            expect: ['2e^(2x-1)', '2e^(2x−1)', '2e^(2x - 1)'],
+            praise: 'برافو: f′(x) = 2 e^(2x − 1).',
+            hint: '(e^u)′ = u′ e^u مع u = 2x − 1 و u′ = 2.',
+            mistake: [
+              { when: ['e^(2x-1)', 'e^(2x−1)'], say: 'نسيت الـdérivée تبع الداخل: u′ = 2، فيبقى مضروب بـ2.' },
+              { when: ['2e^(2x)', '2xe^(2x-1)'], say: 'الداخل هو 2x − 1 كامل، والـdérivée تبعو 2 (مش 2x).' }
+            ]
+          },
+          {
+            ask: 'شو إشارة f′(x) على ℝ؟ (موجبة / سالبة)',
+            expect: ['موجبة', 'موجب', 'positive'],
+            praise: 'برافو: e^(2x−1) > 0 دايماً، فـ f′(x) > 0 و f متزايدة تماماً.',
+            hint: 'الـexponentielle موجبة دايماً، و2 موجب.',
+            mistake: [{ when: ['سالبة', 'سالب'], say: 'الـexponentielle ما بتكون سالبة أبداً، فـ f′ موجبة دايماً.' }]
+          },
+          {
+            ask: 'حلّ الـéquation f(x) = 1.',
+            expect: ['0.5', '0,5', '1/2'],
+            praise: 'برافو: e^(2x−1) = 1 يعني 2x − 1 = 0، فـ x = 1/2.',
+            hint: 'e^A = 1 يعني A = 0، يعني 2x − 1 = 0.',
+            mistake: [
+              { when: ['0'], say: 'e^0 = 1، بس هون الـexposant هو 2x − 1. منحلّ 2x − 1 = 0، فـ x = 0.5.' },
+              { when: ['1', '2'], say: 'منحلّ 2x − 1 = 0: 2x = 1، فـ x = 1/2.' }
+            ]
+          }
+        ],
+        solution: [
+          'f(0) = e^(−1) = 1/e ≈ 0.368',
+          'f′(x) = 2 e^(2x − 1)',
+          'f′(x) > 0 على ℝ، فـ f متزايدة تماماً',
+          'f(x) = 1 يعني 2x − 1 = 0، فـ x = 1/2'
+        ]
+      }
+    ]
+  };
+
+  // ── SV+GS · Probabilité conditionnelle ───────────────────────────────
+  var PROB = {
+    chapterId: 'prob',
+    exercises: [
+      {
+        id: 'prob-cond-04-05',
+        title: 'P(A|B) والاستقلال مع P(A) = 0.4 و P(B) = 0.5',
+        prompt: 'عندك P(A) = 0.4، P(B) = 0.5، P(A∩B) = 0.2.',
+        steps: [
+          {
+            ask: 'احسب P(A|B).',
+            expect: ['0.4', '0,4', '2/5'],
+            praise: 'برافو: P(A|B) = P(A∩B)/P(B) = 0.2/0.5 = 0.4.',
+            hint: 'الـrègle: P(A|B) = P(A∩B) / P(B).',
+            mistake: [
+              { when: ['0.5', '0,5'], say: 'شوف هون: منقسم على P(B) = 0.5، فـ 0.2/0.5 = 0.4.' },
+              { when: ['0.2', '0,2'], say: '0.2 هو P(A∩B)، وناقصك القسمة على P(B).' }
+            ]
+          },
+          {
+            ask: 'احسب P(A) × P(B).',
+            expect: ['0.2', '0,2', '1/5'],
+            praise: 'برافو: 0.4 × 0.5 = 0.2.',
+            hint: 'اضرب 0.4 بـ 0.5.',
+            mistake: [{ when: ['0.9', '0,9'], say: 'هاد جمع مش ضرب: 0.4 × 0.5 = 0.2.' }]
+          },
+          {
+            ask: 'بما إنّ P(A∩B) = 0.2 و P(A)×P(B) = 0.2، شو بتستنتج؟ (مستقلّين / غير مستقلّين)',
+            expect: ['مستقلين', 'مستقلّين', 'indépendants'],
+            praise: 'برافو: P(A∩B) = P(A)×P(B)، فالحدثين مستقلّين.',
+            hint: 'إذا تساوى P(A∩B) مع P(A)×P(B)، فالحدثين مستقلّين.',
+            mistake: [{ when: ['غير مستقلين', 'غير مستقلّين'], say: 'التساوي تحقّق: 0.2 = 0.2، فالتانين مستقلّين.' }]
+          },
+          {
+            ask: 'وبما إنّهن مستقلّين، شو قيمة P(A|B)؟ (لاحظ إنّها نفس P(A))',
+            expect: ['0.4', '0,4', '2/5'],
+            praise: 'برافو: بالاستقلال P(A|B) = P(A) = 0.4.',
+            hint: 'إذا كانوا مستقلّين، P(A|B) = P(A).',
+            mistake: [{ when: ['0.2', '0,2'], say: '0.2 هو التقاطع. بالاستقلال P(A|B) = P(A) = 0.4.' }]
+          }
+        ],
+        solution: [
+          'P(A|B) = P(A∩B)/P(B) = 0.2/0.5 = 0.4',
+          'P(A) × P(B) = 0.4 × 0.5 = 0.2',
+          'P(A∩B) = P(A)×P(B)، فالحدثين مستقلّين',
+          'وبالاستقلال P(A|B) = P(A) = 0.4'
+        ]
+      }
+    ]
+  };
+
+  global.SCRIPTED = { byChapter: { 'cplx-mod': CX1, 'cont': CONT, 'recip': RECIP, 'der2': DER2, 'ln': LN, 'exp': EXP, 'prob': PROB } };
 })(window);
 /* الواجهة */
 (function () {
