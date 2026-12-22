@@ -454,10 +454,27 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 
 .sx .qhead .n{direction:ltr;unicode-bidi:isolate}
 
+/* جدول التغطية */
+.cov .cov-sum{display:flex;gap:8px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+.cov .cov-tot{font-size:13px;color:var(--c-ink-soft)}
+.cov .chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.cov .chip.done{background:rgba(47,125,92,.14);color:#1f5c43}
+.cov .chip.partial{background:rgba(231,180,90,.20);color:#7a5410}
+.cov .chip.missing{background:rgba(180,60,60,.12);color:#8a2b2b}
+.cov .cov-h{font-size:15px;margin:22px 0 8px;color:var(--c-ink-soft);letter-spacing:.3px}
+.cov .cov-list{display:flex;flex-direction:column;gap:6px}
+.cov .cov-row{display:flex;align-items:center;gap:12px;background:var(--c-surface);border:1px solid var(--c-line);border-radius:12px;padding:11px 13px}
+.cov .cov-row.missing{opacity:.75;border-style:dashed}
+.cov .cov-n{font-family:var(--mono);font-size:12px;color:var(--c-ink-soft);min-width:18px}
+.cov .cov-t{flex:1;display:flex;flex-direction:column;gap:2px}
+.cov .cov-t b{font-size:14.5px;font-weight:700}
+.cov .cov-t em{font-size:12.5px;font-style:normal;color:var(--c-ink-soft)}
+
 </style>
 </head>
 <body class="rtl">
 <div id="app"></div>
+
 
 
 
@@ -903,7 +920,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
   var CHAPTERS = [
     {
       id: 'ln', name: 'اللوغاريتم النيبيري', fr: 'Fonction logarithme népérien',
-      branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', order: 4,
+      branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', order: 4, orderGS: 5, orderSV: 4,
       sections: [
         { label: 'définition', ar: 'هي الدالة العكسية للدالة الأسّية. معرّفة بس على الأعداد الموجبة، وبتعطي قيم من الـ −∞ للـ +∞.', f: '' },
         { label: 'propriétés', ar: 'الجداء بيصير جمع، والقسمة بيصير فرق، والقوّة بتنزل مضروبة قدّام. وقيمة الواحد صفر، وقيمة الأساس واحد.', f: 'ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n·ln a' },
@@ -921,7 +938,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'exp', name: 'الدالة الأسّية', fr: 'Fonction exponentielle',
-      branches: ['SV', 'GS'], video: 'NIpIW_PYQNs', order: 5,
+      branches: ['SV', 'GS'], video: 'NIpIW_PYQNs', order: 5, orderGS: 6, orderSV: 5,
       sections: [
         { label: 'définition', ar: 'معرّفة على كل الأعداد، وموجبة دايماً، وما بتوصل للصفر. وقيمتها عند الصفر واحد.', f: 'e⁰ = 1' },
         { label: 'dérivée', ar: 'مشتقّتها هي مشتقّة الداخل مضروبة بالدالة نفسها. لهيك هي مشتقّة حالها.', f: '(e^u)′ = u′·e^u' },
@@ -939,7 +956,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'int', name: 'التكامل', fr: 'Les intégrales',
-      branches: ['SV', 'GS'], video: '_FM8Ao2_HnQ', order: 6,
+      branches: ['SV', 'GS'], video: '_FM8Ao2_HnQ', order: 6, orderGS: 10, orderSV: 9,
       sections: [
         { label: 'définition', ar: 'هي العملية العكسية للاشتقاق. إذا كانت مشتقّة الدالة هي f، منقول للدالة إنها دالّة أصلية تبع f.', f: 'F′ = f' },
         { label: 'les bases', ar: 'القوّة بترتفع أسّها واحد وبتنقسم على الأسّ الجديد. والواحد على x بيعطي لوغاريتم القيمة المطلقة. والأسّية بتبقى حالها.', f: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C ، n ≠ −1 ; ∫dx/x = ln|x| + C ; ∫e^x dx = e^x + C' },
@@ -957,7 +974,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'tech', name: 'تقنيات التكامل', fr: 'Méthodes d’intégration',
-      branches: ['SV', 'GS'], video: "_4Rg6fImH6s", order: 7,
+      branches: ['SV', 'GS'], video: "_4Rg6fImH6s", order: 7, orderGS: 12, orderSV: 10,
       sections: [
         { label: 'idée', ar: 'لمّا التكامل ما بيكون مباشر، منستعمل تغيير متغيّر، أو التكامل بالأجزاء.', f: '' },
         { label: 'u′/u', ar: 'كل تكامل فوقو مشتقّة الداخل وتحتو الداخل نفسو، نتيجتو لوغاريتم القيمة المطلقة للداخل.', f: '∫u′/u dx = ln|u| + C' },
@@ -974,7 +991,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'app', name: 'تطبيقات التكامل', fr: 'Applications du calcul intégral',
-      branches: ['SV'], video: '7_KQLY-DfWE', order: 8,
+      branches: ['SV'], video: '7_KQLY-DfWE', order: 8, orderGS: 13, orderSV: 11,
       sections: [
         { label: 'aire', ar: 'المساحة بين الرسم ومحور الفواصل بين حدّين هي تكامل القيمة المطلقة. ولمّا الرسم فوق المحور، منشيل القيمة المطلقة.', f: 'A = ∫ₐᵇ |f(x)| dx' },
         { label: 'entre deux courbes', ar: 'المساحة بين رسمين هي تكامل الفرق بينهن، مع الأعلى ناقص الأدنى.', f: 'A = ∫ₐᵇ (f − g) dx' },
@@ -989,7 +1006,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'prob', name: 'الاحتمالات الشرطية', fr: 'Probabilité conditionnelle',
-      branches: ['SV', 'GS'], video: 'F6CV4X7mdIM', order: 9,
+      branches: ['SV', 'GS'], video: 'F6CV4X7mdIM', order: 9, orderGS: 8, orderSV: 7,
       sections: [
         { label: 'définition', ar: 'هو احتمال الحدث A بشرط إنّ B صار. منحسبو احتمال التقاطع مقسوم على احتمال الشرط.', f: 'P(A|B) = P(A∩B) / P(B) ، P(B) > 0' },
         { label: 'produit', ar: 'ومن هون: احتمال التقاطع هو احتمال الشرط مضروب بالاحتمال الشرطي.', f: 'P(A∩B) = P(B)·P(A|B)' },
@@ -1006,7 +1023,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'va', name: 'المتغيّر العشوائي', fr: 'Variable aléatoire',
-      branches: ['SV'], video: '-DLS9aBXmZk', order: 10,
+      branches: ['SV'], video: '-DLS9aBXmZk', order: 10, orderGS: 9.2, orderSV: 8.2,
       sections: [
         { label: 'définition', ar: 'بيربط كل نتيجة برقم، وقانون الاحتمال بيعطي لكل قيمة احتمالها.', f: 'P(X = xᵢ) = pᵢ' },
         { label: 'espérance', ar: 'هو المعدّل على المدى الطويل: كل قيمة مضروبة باحتمالها، ومجموعهن.', f: 'E(X) = Σ xᵢ·pᵢ' },
@@ -1022,7 +1039,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'cont', name: 'الاستمرار ونظرية القيم المتوسّطة', fr: 'Continuité et TVI',
-      branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11,
+      branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
       sections: [
         { label: 'continuité', ar: 'الدالة مستمرّة بنقطة إذا كانت النهاية عندها هي قيمة الدالة بنفس النقطة. يعني الرسم بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
         { label: 'TVI', ar: 'إذا كانت الدالة مستمرّة على مجال وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل حل وحيد جواتو.', f: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c) = 0' },
@@ -1036,7 +1053,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'der2', name: 'المشتقّة الثانية والتقوّس', fr: 'Dérivée seconde et convexité',
-      branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 12,
+      branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 12, orderGS: 3, orderSV: 3,
       sections: [
         { label: 'définition', ar: 'هي مشتقّة المشتقّة الأولى، وإشارتها بتحكيلنا عن تقوّس الرسم.', f: '' },
         { label: 'convexité', ar: 'إذا كانت موجبة على مجال، الرسم محدّب وفوق مماسّاتو.', f: 'f″ > 0 ⟹ convexe' },
@@ -1051,7 +1068,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'recip', name: 'الدوال العكسية', fr: 'Fonctions réciproques',
-      branches: ['SV'], video: 'lqEc7W1psus', order: 13,
+      branches: ['SV'], video: 'lqEc7W1psus', order: 13, orderGS: 2, orderSV: 2,
       sections: [
         { label: 'définition', ar: 'بترجّع كل صورة لسابقها. موجودة إذا كانت الدالة مستمرّة ورتيبة على مجال.', f: '' },
         { label: 'graphe', ar: 'رسمها هو رسم الدالة معكوس بالنسبة للمستقيم y = x.', f: 'y = x' },
@@ -1065,7 +1082,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'cplx-mod', name: 'الأعداد العقدية: المقياس والعمدة', fr: 'Module et argument d’un nombre complexe',
-      branches: ['GS'], video: 'T8CgDUqpdd0', order: 1,
+      branches: ['GS'], video: 'T8CgDUqpdd0', order: 1, orderGS: 14,
       sections: [
         { label: 'définition', ar: 'العدد العقدي منصوّرو كنقطة بالمستوي: الجزء الحقيقي على محور والجزء التخيّلي على المحور التاني.', f: 'z = a + bi' },
         { label: 'module', ar: 'هو المسافة من المبدأ، ومنحسبو بجذر مجموع مربّع الجزءين. دايماً موجب.', f: '|z| = √(a² + b²)' },
@@ -1080,7 +1097,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'cplx-exp', name: 'الشكل الأسّي للعدد العقدي', fr: 'Forme exponentielle d’un nombre complexe',
-      branches: ['GS'], video: 'OZuM_ZTgmqk', order: 2,
+      branches: ['GS'], video: 'OZuM_ZTgmqk', order: 2, orderGS: 15,
       sections: [
         { label: 'définition', ar: 'منكتب العدد بمقياسو وعمدتو جوّا أسّ تخيّلي. وهالشكل بيخلّي الضرب جمع للعمد.', f: 'z = r·e^{iθ}' },
         { label: 'produit', ar: 'بالضرب بتضرب المقاييس وبتجمع العمد.', f: 'r₁e^{iθ₁}·r₂e^{iθ₂} = r₁r₂e^{i(θ₁+θ₂)}' },
@@ -1096,7 +1113,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     },
     {
       id: 'cplx-geo', name: 'الأعداد العقدية والهندسة', fr: 'Les complexes en géométrie',
-      branches: ['GS'], video: '2fOn5sdzB9g', order: 3,
+      branches: ['GS'], video: '2fOn5sdzB9g', order: 3, orderGS: 16,
       sections: [
         { label: 'définition', ar: 'كل نقطة بالمستوي إلها عدد عقدي بيمثّلها، والمسافات والزوايا بتنقرا منّو.', f: '' },
         { label: 'distance', ar: 'الفرق بين عددين بيعطي المسافة بين نقطتين، والمسافة الثابتة عن نقطة بتعطي دائرة.', f: '|z_B − z_A| = AB ; |z − z_A| = r' },
@@ -1178,21 +1195,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     GS: { name: 'علوم عامة', fr: 'Sciences générales', short: 'GS' }
   };
 
-  CHAPTERS.push({
-    id: 'cx1', name: 'الأعداد العقدية: module و argument', fr: "Module et Argument d'un Nombre Complexe",
-    branches: ['GS'], video: '', order: 14, families: [],
-    sections: [
-      { label: 'forme algébrique', ar: 'العدد العقدي بينكتب على شكل z = a + bi، حيث a هو الـ partie réelle و b هو الـ partie imaginaire، و i² = −1.', f: 'z = a + bi' },
-      { label: 'module', ar: 'الـ module هو المسافة من المبدأ للصورة، وبيتساوى جذر a² + b²، وهو دايماً موجب أو صفر.', f: '|z| = sqrt(a^2 + b^2)' },
-      { label: 'argument', ar: 'الـ argument هو الزاوية بين محور الأفاصيل والشعاع، وبيجي من tan(θ) = b/a مع الانتباه للربع اللي فيه العدد.', f: 'tan(θ) = b/a' },
-      { label: 'conjugué', ar: 'الـ conjugué بيقلب إشارة الجزء التخييلي، وضربه بالعدد الأصلي بيعطي مربّع الـ module.', f: 'z̄ = a − bi، z·z̄ = |z|²' }
-    ],
-    formulas: [
-      { e: '|z| = sqrt(a^2 + b^2)', n: 'الـ module من الشكل الجبري' },
-      { e: 'tan(θ) = b/a', n: 'الـ argument، مع تصحيح الربع' },
-      { e: 'z = |z|(cos θ + i sin θ)', n: 'الشكل المثلثي' }
-    ]
-  });
+
 
   CHAPTERS.forEach(function (c) {
     if (!c.tier) c.tier = 'free';
@@ -1831,7 +1834,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 
   // ── GS · Module et Argument d'un Nombre Complexe ──────────────────────
   var CX1 = {
-    chapterId: 'cx1',
+    chapterId: 'cplx-mod',
     exercises: [
       {
         id: 'cx1-mod-9-12i',
@@ -1940,7 +1943,97 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     ]
   };
 
-  global.SCRIPTED = { byChapter: { cx1: CX1 } };
+  global.SCRIPTED = { byChapter: { 'cplx-mod': CX1 } };
+})(window);
+/* جدول التغطية: قائمة المنهج الرسمي (CRDP 2025-2026) مقابل اللي موجود عالموقع.
+   صفحة داخلية (#/coverage) — مش مربوطة بواجهة الطالب. */
+(function (global) {
+  'use strict';
+
+  var OFFICIAL = {
+    GS: {
+      groups: [
+        { name: 'Statistiques et Analyse', rows: [
+          { fr: 'Fonctions continues sur un intervalle', ids: ['cont', 'tvi'] },
+          { fr: 'Fonctions réciproques', ids: ['recip'] },
+          { fr: 'Calcul différentiel', ids: ['der2', 'convexity'] },
+          { fr: "Dérivées secondes et d'ordre supérieur", ids: ['der2'] },
+          { fr: 'Fonctions logarithmes', ids: ['ln'] },
+          { fr: 'Fonction exponentielle', ids: ['exp'] },
+          { fr: 'Combinaisons', ids: ['comb'] },
+          { fr: 'Probabilité conditionnelle', ids: ['prob'] },
+          { fr: 'Variable aléatoire', ids: ['va', 'esperance', 'variance'] },
+          { fr: 'Intégrale', ids: ['int'] },
+          { fr: "Propriétés de l'intégrale", ids: ['intp'] },
+          { fr: "Techniques d'intégration", ids: ['tech'] },
+          { fr: 'Applications du calcul intégral', ids: ['app'] }
+        ]},
+        { name: 'Géométrie', rows: [
+          { fr: "Module et Argument d'un Nombre Complexe", ids: ['cx1', 'cplx-mod'] },
+          { fr: "Forme Exponentielle d'un Nombre Complexe", ids: ['cplx-exp'] },
+          { fr: 'Les Complexes en Géométrie', ids: ['cplx-geo'] },
+          { fr: 'Homothéties', ids: ['homoth'] },
+          { fr: 'Similitudes Planes Directes', ids: ['simil'] },
+          { fr: 'Formes Complexes', ids: ['formesc'] }
+        ]}
+      ]
+    },
+    SV: {
+      groups: [
+        { name: 'Programme', rows: [
+          { fr: 'Fonctions continues', ids: ['cont', 'tvi'] },
+          { fr: 'Fonctions réciproques', ids: ['recip'] },
+          { fr: "Dérivées secondes et d'ordre supérieur", ids: ['der2'] },
+          { fr: 'Fonctions logarithmes', ids: ['ln'] },
+          { fr: 'Fonctions exponentielles', ids: ['exp'] },
+          { fr: 'Combinaisons', ids: ['comb'] },
+          { fr: 'Probabilité conditionnelle', ids: ['prob'] },
+          { fr: 'Variable aléatoire', ids: ['va', 'esperance', 'variance'] },
+          { fr: 'Intégrales', ids: ['int'] },
+          { fr: "Méthodes d'intégration", ids: ['tech'] },
+          { fr: 'Applications du calcul intégral', ids: ['app'] }
+        ]}
+      ]
+    }
+  };
+
+  function chapterFor(ids) {
+    var chs = (window.CONTENT && window.CONTENT.chapters) || [];
+    for (var i = 0; i < chs.length; i++) if (ids.indexOf(chs[i].id) > -1) return chs[i];
+    return null;
+  }
+  function scriptedFor(id) {
+    return !!(window.SCRIPTED && window.SCRIPTED.byChapter && window.SCRIPTED.byChapter[id]);
+  }
+  function statusOf(row) {
+    var ch = chapterFor(row.ids);
+    if (!ch) return { key: 'missing', label: 'ناقص', ch: null };
+    var hasSec = (ch.sections || []).length > 0;
+    var hasFor = (ch.formulas || []).length > 0;
+    var hasScr = scriptedFor(ch.id);
+    if (hasSec && hasFor && hasScr) return { key: 'done', label: 'كامل', ch: ch };
+    var bits = [];
+    if (!hasSec) bits.push('ملخّص');
+    if (!hasFor) bits.push('صيغ');
+    if (!hasScr) bits.push('تمارين مبرمجة');
+    return { key: 'partial', label: 'جزئي: ناقص ' + bits.join('، '), ch: ch };
+  }
+  function summary(branch) {
+    var rows = [];
+    OFFICIAL[branch].groups.forEach(function (g) { rows = rows.concat(g.rows); });
+    var out = { done: 0, partial: 0, missing: 0, total: rows.length };
+    rows.forEach(function (r) {
+      var s = statusOf(r);
+      out[s.key]++;
+    });
+    return out;
+  }
+
+  global.COVERAGE = {
+    official: OFFICIAL,
+    statusOf: statusOf,
+    summary: summary
+  };
 })(window);
 /* الواجهة */
 (function () {
@@ -2066,7 +2159,11 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 
   var sb = store('bac_branch'); if (sb === 'GS' || sb === 'SV') state.branch = sb;
 
-  function chaptersFor(b) { return C.chapters.filter(function (c) { return c.branches.indexOf(b) >= 0; }).sort(function (x, y) { return x.order - y.order; }); }
+  function orderOf(c, b) {
+    var o = c['order' + b];
+    return (typeof o === 'number') ? o : c.order;
+  }
+  function chaptersFor(b) { return C.chapters.filter(function (c) { return c.branches.indexOf(b) >= 0; }).sort(function (x, y) { return orderOf(x, b) - orderOf(y, b); }); }
   function titleOf(c) { var l = window.I18N.lang; return (c.title && (c.title[l] || c.title.ar)) || c.name; }
   function chapterById(id) { for (var i = 0; i < C.chapters.length; i++) if (C.chapters[i].id === id) return C.chapters[i]; return null; }
   function currentChapter() { var m = (location.hash || '').match(/#\/c\/([a-z0-9-]+)/i); return m ? chapterById(m[1]) : null; }
@@ -2084,6 +2181,37 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
       '<div class="spacer"></div><div class="chip">' + C.branches[state.branch].short + ' · ' + C.branches[state.branch].name + '</div>' +
       '</div></div>';
   }
+
+  // ── جدول التغطية (صفحة داخلية) ─────────────────────────────────────────
+  function renderCoverage() {
+    var b = state.covBranch || 'GS';
+    var COV = window.COVERAGE;
+    var html = topBar(false) + '<div class="wrap cov"><h1 class="title">تغطية المنهج</h1>' +
+      '<div class="subtitle">مقابل قائمة CRDP الرسمية للعام 2025-2026 — صفحة داخلية</div>';
+    html += '<div class="branchbar">';
+    ['GS', 'SV'].forEach(function (x) {
+      html += '<button class="' + (b === x ? 'on' : '') + '" onclick="APP.covBranch(\'' + x + '\')">' + x + '</button>';
+    });
+    html += '</div>';
+    var sm = COV.summary(b);
+    html += '<div class="cov-sum"><span class="chip done">كامل ' + sm.done + '</span><span class="chip partial">جزئي ' + sm.partial + '</span><span class="chip missing">ناقص ' + sm.missing + '</span><span class="cov-tot">من ' + sm.total + ' فصل</span></div>';
+    COV.official[b].groups.forEach(function (g) {
+      html += '<h2 class="cov-h">' + g.name + '</h2><div class="cov-list">';
+      g.rows.forEach(function (r, i) {
+        var st = COV.statusOf(r);
+        html += '<div class="cov-row ' + st.key + '">' +
+          '<span class="cov-n"><bdi dir="ltr">' + (i + 1) + '</bdi></span>' +
+          '<span class="cov-t"><b>' + r.fr + '</b>' + (st.ch ? '<em>' + st.ch.name + '</em>' : '') + '</span>' +
+          '<span class="chip ' + st.key + '">' + st.label + '</span></div>';
+      });
+      html += '</div>';
+    });
+    html += '<div class="foot">هاد الجدول داخلي — ما بيطلع للطالب.</div></div>';
+    document.getElementById('app').innerHTML = html;
+    window.scrollTo(0, 0);
+    document.body.setAttribute('data-ch', '');
+  }
+  APP.covBranch = function (x) { state.covBranch = x; renderCoverage(); };
 
   function renderHome() {
     var list = chaptersFor(state.branch), p = progress();
@@ -2144,6 +2272,10 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
   }
 
   function renderChapter(ch) {
+    if (ch.branches && ch.branches.length && ch.branches.indexOf(state.branch) === -1) {
+      state.branch = ch.branches[0];
+      store('bac_branch', state.branch);
+    }
     var SCR = (window.SCRIPTED && window.SCRIPTED.byChapter && window.SCRIPTED.byChapter[ch.id]) || null;
     var inst = SCR ? null : instFor(ch);
     var html = topBar(true) + '<div class="wrap">';
@@ -2450,6 +2582,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
   }
 
   function render() {
+    if (location.hash.indexOf('#/coverage') === 0) { renderCoverage(); return; }
     var ch = currentChapter();
     if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (TUTOR) TUTOR.progress.open(ch.id); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); }
     else renderHome();
