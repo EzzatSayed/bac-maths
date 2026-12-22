@@ -246,7 +246,7 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 
 /* اللوح */
 .board-fab{position:fixed;left:14px;bottom:16px;z-index:40;border:0;border-radius:999px;padding:12px 16px;background:#12352b;color:#f6f3ea;font:inherit;font-weight:700;box-shadow:0 8px 22px rgba(18,53,43,.28);cursor:pointer}
-#board{position:fixed;inset:0;z-index:60;background:rgba(18,53,43,.55);display:flex;align-items:stretch;justify-content:center;padding:10px}
+#board{position:fixed;inset:0;z-index:80;background:rgba(18,53,43,.55);display:flex;align-items:stretch;justify-content:center;padding:10px}
 .bwrap{background:#fdfbf5;border-radius:16px;width:100%;max-width:640px;display:flex;flex-direction:column;overflow:hidden}
 .bhead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(18,53,43,.12)}
 .bx{border:0;background:transparent;font-size:18px;cursor:pointer;color:#12352b}
@@ -1790,6 +1790,36 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 /* الواجهة */
 (function () {
   'use strict';
+  // ── طبقة محتوى بعيدة (اختيارية) ────────────────────────────────────────
+  // ?content=<url> أو window.BAC_CONTENT_URL. إذا ما في رابط ما بينعمل شي:
+  // الموقع بيشتغل من النسخة المدمجة متل ما هو، وهاد الضمان إنه ما بيوقف.
+  (function () {
+    var url = '';
+    try { url = new URLSearchParams(location.search).get('content') || window.BAC_CONTENT_URL || ''; }
+    catch (e) { url = window.BAC_CONTENT_URL || ''; }
+    window.BAC_CONTENT_SOURCE = 'embedded';
+    if (!url) return;
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', url, false);
+      x.send(null);
+      if (x.status >= 200 && x.status < 300) {
+        var j = JSON.parse(x.responseText);
+        if (j && j.chapters && j.chapters.length) {
+          j.chapters.forEach(function (c) {
+            if (!c.tier) c.tier = 'free';
+            if (!c.title) c.title = { ar: c.name, fr: c.fr, en: '' };
+          });
+          if (j.meta) window.CONTENT.meta = j.meta;
+          window.CONTENT.chapters = j.chapters;
+          if (j.branches) window.CONTENT.branches = j.branches;
+          if (j.questionBank) window.CONTENT.questionBank = j.questionBank;
+          if (j.generators) window.CONTENT.generators = j.generators;
+          window.BAC_CONTENT_SOURCE = 'remote';
+        }
+      }
+    } catch (e) { /* أي عطل: نضل عالنسخة المدمجة */ }
+  })();
   var E = window.Engine, C = window.CONTENT, GEN = window.GEN, ACCESS = window.ACCESS, t = window.I18N.t, TUTOR = window.TUTOR;
   var app = document.getElementById('app');
   var state = { branch: 'SV', inst: {}, reveal: {}, chat: {}, play: {} };
@@ -2172,6 +2202,7 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
     return { x: (e.clientX - r.left) * (c.width / r.width), y: (e.clientY - r.top) * (c.height / r.height) };
   }
   function openBoard() {
+    try { if (TP && TP.open && typeof closeTutor === 'function') closeTutor(); } catch (e) {}
     var ch = currentChapter(); if (!ch || BOARD.on) return;
     var d = document.createElement('div');
     d.id = 'board';
