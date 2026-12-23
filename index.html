@@ -162,8 +162,8 @@ h1.title{font-size:24px;margin:0 0 3px;letter-spacing:-.4px;line-height:1.3;font
 
 .card{background:var(--c-surface-alt);border:1px solid var(--c-line);border-radius:var(--r);box-shadow:var(--shadow);
   padding:16px 17px;margin-bottom:13px}
-.card h3{margin:0 0 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;letter-spacing:-.1px}
-.card h3:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-accent);flex:0 0 6px}
+.card h3{margin:0 0 14px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:9px;letter-spacing:-.1px}
+.card h3:before{content:"";width:4px;height:17px;border-radius:2px;background:var(--c-accent);flex:0 0 4px}
 
 /* video */
 .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;
@@ -184,7 +184,7 @@ h1.title{font-size:24px;margin:0 0 3px;letter-spacing:-.4px;line-height:1.3;font
 .sum-row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px dashed var(--c-line-soft)}
 .sum-body{min-width:0}
 .sum-row:first-of-type{border-top:0;padding-top:0}
-.sum-label{font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--c-board);direction:ltr;text-align:left;letter-spacing:.2px;padding-top:3px;text-transform:lowercase}
+.sum-label{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--c-board);direction:ltr;text-align:left;letter-spacing:.3px;padding-top:2px;font-weight:700}
 .sum-body p{margin:0;font-size:14px;line-height:1.9}
 .sum-formula{margin-top:9px;background:var(--c-surface-sunken);border:1px solid var(--c-line-soft);border-radius:9px;padding:9px 11px;direction:ltr;text-align:left;overflow-x:auto}
 .sum-formula code{font-family:var(--mono);font-size:12.5px;color:var(--c-ink);white-space:pre-wrap;word-break:break-word}
@@ -295,20 +295,132 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 /* ═══ design pass: كل فصل إله هوية لون، والأساس أخضر و كريمي ═══ */
 /* لون الفصل: نسخة فاتحة مخصّصة للخلفية البيضاء (كلها فوق 4.5:1) */
 body{--ch:var(--c-accent);--ch-soft:var(--accent-soft);--ch-line:var(--accent-edge)}
-[data-ch="eqd1"]{--ch:#8A3A5E;--ch-soft:rgba(138,58,94,.08);--ch-line:rgba(138,58,94,.28)}
-[data-ch="cplx-mod"]{--ch:#0F6E63;--ch-soft:rgba(15,110,99,.08);--ch-line:rgba(15,110,99,.28)}
-[data-ch="cplx-exp"]{--ch:#6B3E9C;--ch-soft:rgba(107,62,156,.08);--ch-line:rgba(107,62,156,.28)}
-[data-ch="cplx-geo"]{--ch:#1B5C8A;--ch-soft:rgba(27,92,138,.08);--ch-line:rgba(27,92,138,.28)}
-[data-ch="ln"]{--ch:#2A6B36;--ch-soft:rgba(42,107,54,.08);--ch-line:rgba(42,107,54,.28)}
-[data-ch="exp"]{--ch:#8A4A10;--ch-soft:rgba(138,74,16,.08);--ch-line:rgba(138,74,16,.28)}
-[data-ch="int"]{--ch:#8A2F52;--ch-soft:rgba(138,47,82,.08);--ch-line:rgba(138,47,82,.28)}
-[data-ch="tech"]{--ch:#4F5B14;--ch-soft:rgba(79,91,20,.08);--ch-line:rgba(79,91,20,.28)}
-[data-ch="app"]{--ch:#14657A;--ch-soft:rgba(20,101,122,.08);--ch-line:rgba(20,101,122,.28)}
-[data-ch="prob"]{--ch:#7A4E22;--ch-soft:rgba(122,78,34,.08);--ch-line:rgba(122,78,34,.28)}
-[data-ch="va"]{--ch:#55367A;--ch-soft:rgba(85,54,122,.08);--ch-line:rgba(85,54,122,.28)}
-[data-ch="cont"]{--ch:#1F6B52;--ch-soft:rgba(31,107,82,.08);--ch-line:rgba(31,107,82,.28)}
-[data-ch="der2"]{--ch:#8A3F1E;--ch-soft:rgba(138,63,30,.08);--ch-line:rgba(138,63,30,.28)}
-[data-ch="recip"]{--ch:#33538A;--ch-soft:rgba(51,83,138,.08);--ch-line:rgba(51,83,138,.28)}
+[data-ch="ln"]{--ch:#852330;--ch-soft:rgba(133,35,48,.10);--ch-line:rgba(133,35,48,.30)}
+[data-ch="exp"]{--ch:#238534;--ch-soft:rgba(35,133,52,.10);--ch-line:rgba(35,133,52,.30)}
+[data-ch="int"]{--ch:#85237D;--ch-soft:rgba(133,35,125,.10);--ch-line:rgba(133,35,125,.30)}
+[data-ch="tech"]{--ch:#7D8523;--ch-soft:rgba(125,133,35,.10);--ch-line:rgba(125,133,35,.30)}
+[data-ch="app"]{--ch:#472385;--ch-soft:rgba(71,35,133,.10);--ch-line:rgba(71,35,133,.30)}
+[data-ch="prob"]{--ch:#854723;--ch-soft:rgba(133,71,35,.10);--ch-line:rgba(133,71,35,.30)}
+[data-ch="va"]{--ch:#238561;--ch-soft:rgba(35,133,97,.10);--ch-line:rgba(35,133,97,.30)}
+[data-ch="cont"]{--ch:#852357;--ch-soft:rgba(133,35,87,.10);--ch-line:rgba(133,35,87,.30)}
+[data-ch="der2"]{--ch:#4C8523;--ch-soft:rgba(76,133,35,.10);--ch-line:rgba(76,133,35,.30)}
+[data-ch="recip"]{--ch:#6D2385;--ch-soft:rgba(109,35,133,.10);--ch-line:rgba(109,35,133,.30)}
+[data-ch="cplx-mod"]{--ch:#856823;--ch-soft:rgba(133,104,35,.10);--ch-line:rgba(133,104,35,.30)}
+[data-ch="cplx-exp"]{--ch:#238585;--ch-soft:rgba(35,133,133,.10);--ch-line:rgba(35,133,133,.30)}
+[data-ch="cplx-geo"]{--ch:#852330;--ch-soft:rgba(133,35,48,.10);--ch-line:rgba(133,35,48,.30)}
+[data-ch="calcul-diff"]{--ch:#238534;--ch-soft:rgba(35,133,52,.10);--ch-line:rgba(35,133,52,.30)}
+[data-ch="ln"]{--ch:#994826;--ch-soft:rgba(153,72,38,.10);--ch-line:rgba(153,72,38,.30)}
+[data-ch="exp"]{--ch:#15543A;--ch-soft:rgba(21,84,58,.10);--ch-line:rgba(21,84,58,.30)}
+[data-ch="int"]{--ch:#9C2BAB;--ch-soft:rgba(156,43,171,.10);--ch-line:rgba(156,43,171,.30)}
+[data-ch="tech"]{--ch:#434E13;--ch-soft:rgba(67,78,19,.10);--ch-line:rgba(67,78,19,.30)}
+[data-ch="app"]{--ch:#266399;--ch-soft:rgba(38,99,153,.10);--ch-line:rgba(38,99,153,.30)}
+[data-ch="prob"]{--ch:#87223A;--ch-soft:rgba(135,34,58,.10);--ch-line:rgba(135,34,58,.30)}
+[data-ch="va"]{--ch:#1C6F20;--ch-soft:rgba(28,111,32,.10);--ch-line:rgba(28,111,32,.30)}
+[data-ch="cont"]{--ch:#562BAB;--ch-soft:rgba(86,43,171,.10);--ch-line:rgba(86,43,171,.30)}
+[data-ch="der2"]{--ch:#7C5A1F;--ch-soft:rgba(124,90,31,.10);--ch-line:rgba(124,90,31,.30)}
+[data-ch="recip"]{--ch:#14524D;--ch-soft:rgba(20,82,77,.10);--ch-line:rgba(20,82,77,.30)}
+[data-ch="cplx-mod"]{--ch:#A62A8B;--ch-soft:rgba(166,42,139,.10);--ch-line:rgba(166,42,139,.30)}
+[data-ch="cplx-exp"]{--ch:#325214;--ch-soft:rgba(50,82,20,.10);--ch-line:rgba(50,82,20,.30)}
+[data-ch="cplx-geo"]{--ch:#3754CD;--ch-soft:rgba(55,84,205,.10);--ch-line:rgba(55,84,205,.30)}
+[data-ch="calcul-diff"]{--ch:#832A21;--ch-soft:rgba(131,42,33,.10);--ch-line:rgba(131,42,33,.30)}
+[data-ch="ln"]{--ch:#B42D2D;--ch-soft:rgba(180,45,45,.10);--ch-line:rgba(180,45,45,.30)}
+[data-ch="exp"]{--ch:#0E3A3A;--ch-soft:rgba(14,58,58,.10);--ch-line:rgba(14,58,58,.30)}
+[data-ch="int"]{--ch:#4E4ED3;--ch-soft:rgba(78,78,211,.10);--ch-line:rgba(78,78,211,.30)}
+[data-ch="tech"]{--ch:#5A6619;--ch-soft:rgba(90,102,25,.10);--ch-line:rgba(90,102,25,.30)}
+[data-ch="app"]{--ch:#421E77;--ch-soft:rgba(66,30,119,.10);--ch-line:rgba(66,30,119,.30)}
+[data-ch="prob"]{--ch:#2961A4;--ch-soft:rgba(41,97,164,.10);--ch-line:rgba(41,97,164,.30)}
+[data-ch="va"]{--ch:#611835;--ch-soft:rgba(97,24,53,.10);--ch-line:rgba(97,24,53,.30)}
+[data-ch="cont"]{--ch:#1B6D44;--ch-soft:rgba(27,109,68,.10);--ch-line:rgba(27,109,68,.30)}
+[data-ch="der2"]{--ch:#912FBC;--ch-soft:rgba(145,47,188,.10);--ch-line:rgba(145,47,188,.30)}
+[data-ch="recip"]{--ch:#1E3A0F;--ch-soft:rgba(30,58,15,.10);--ch-line:rgba(30,58,15,.30)}
+[data-ch="cplx-mod"]{--ch:#875422;--ch-soft:rgba(135,84,34,.10);--ch-line:rgba(135,84,34,.30)}
+[data-ch="cplx-exp"]{--ch:#17345E;--ch-soft:rgba(23,52,94,.10);--ch-line:rgba(23,52,94,.30)}
+[data-ch="cplx-geo"]{--ch:#492D12;--ch-soft:rgba(73,45,18,.10);--ch-line:rgba(73,45,18,.30)}
+[data-ch="calcul-diff"]{--ch:#20677F;--ch-soft:rgba(32,103,127,.10);--ch-line:rgba(32,103,127,.30)}
+[data-ch="eqd1"]{--ch:#812068;--ch-soft:rgba(129,32,104,.10);--ch-line:rgba(129,32,104,.30)}
+[data-ch="eqd2"]{--ch:#155418;--ch-soft:rgba(21,84,24,.10);--ch-line:rgba(21,84,24,.30)}
+[data-ch="trigrecip"]{--ch:#3257C8;--ch-soft:rgba(50,87,200,.10);--ch-line:rgba(50,87,200,.30)}
+[data-ch="plans"]{--ch:#A2289C;--ch-soft:rgba(162,40,156,.10);--ch-line:rgba(162,40,156,.30)}
+[data-ch="parall"]{--ch:#531862;--ch-soft:rgba(83,24,98,.10);--ch-line:rgba(83,24,98,.30)}
+[data-ch="es-stat2var"]{--ch:#B42D2D;--ch-soft:rgba(180,45,45,.10);--ch-line:rgba(180,45,45,.30)}
+[data-ch="es-rationnelles"]{--ch:#0E3A3A;--ch-soft:rgba(14,58,58,.10);--ch-line:rgba(14,58,58,.30)}
+[data-ch="es-derivation"]{--ch:#4E4ED3;--ch-soft:rgba(78,78,211,.10);--ch-line:rgba(78,78,211,.30)}
+[data-ch="es-eco"]{--ch:#5A6619;--ch-soft:rgba(90,102,25,.10);--ch-line:rgba(90,102,25,.30)}
+[data-ch="es-ln"]{--ch:#421E77;--ch-soft:rgba(66,30,119,.10);--ch-line:rgba(66,30,119,.30)}
+[data-ch="es-exp-puiss"]{--ch:#2961A4;--ch-soft:rgba(41,97,164,.10);--ch-line:rgba(41,97,164,.30)}
+[data-ch="es-denombrement"]{--ch:#611835;--ch-soft:rgba(97,24,53,.10);--ch-line:rgba(97,24,53,.30)}
+[data-theme="dark"][data-ch="ln"]{--ch:#F1BDBD;--ch-soft:rgba(241,189,189,.16);--ch-line:rgba(241,189,189,.44)}
+[data-theme="dark"][data-ch="exp"]{--ch:#62DCDC;--ch-soft:rgba(98,220,220,.16);--ch-line:rgba(98,220,220,.44)}
+[data-theme="dark"][data-ch="int"]{--ch:#C7C7F3;--ch-soft:rgba(199,199,243,.16);--ch-line:rgba(199,199,243,.44)}
+[data-theme="dark"][data-ch="tech"]{--ch:#BFD540;--ch-soft:rgba(191,213,64,.16);--ch-line:rgba(191,213,64,.44)}
+[data-theme="dark"][data-ch="app"]{--ch:#D5C2F2;--ch-soft:rgba(213,194,242,.16);--ch-line:rgba(213,194,242,.44)}
+[data-theme="dark"][data-ch="prob"]{--ch:#B1CDEE;--ch-soft:rgba(177,205,238,.16);--ch-line:rgba(177,205,238,.44)}
+[data-theme="dark"][data-ch="va"]{--ch:#F0BCD1;--ch-soft:rgba(240,188,209,.16);--ch-line:rgba(240,188,209,.44)}
+[data-theme="dark"][data-ch="cont"]{--ch:#70E0A8;--ch-soft:rgba(112,224,168,.16);--ch-line:rgba(112,224,168,.44)}
+[data-theme="dark"][data-ch="der2"]{--ch:#E1BDF1;--ch-soft:rgba(225,189,241,.16);--ch-line:rgba(225,189,241,.44)}
+[data-theme="dark"][data-ch="recip"]{--ch:#90DD66;--ch-soft:rgba(144,221,102,.16);--ch-line:rgba(144,221,102,.44)}
+[data-theme="dark"][data-ch="cplx-mod"]{--ch:#EAC49E;--ch-soft:rgba(234,196,158,.16);--ch-line:rgba(234,196,158,.44)}
+[data-theme="dark"][data-ch="cplx-exp"]{--ch:#B4CCEF;--ch-soft:rgba(180,204,239,.16);--ch-line:rgba(180,204,239,.44)}
+[data-theme="dark"][data-ch="cplx-geo"]{--ch:#EAC49E;--ch-soft:rgba(234,196,158,.16);--ch-line:rgba(234,196,158,.44)}
+[data-theme="dark"][data-ch="calcul-diff"]{--ch:#96D3E8;--ch-soft:rgba(150,211,232,.16);--ch-line:rgba(150,211,232,.44)}
+[data-theme="dark"][data-ch="eqd1"]{--ch:#F0BAE2;--ch-soft:rgba(240,186,226,.16);--ch-line:rgba(240,186,226,.44)}
+[data-theme="dark"][data-ch="eqd2"]{--ch:#75E17A;--ch-soft:rgba(117,225,122,.16);--ch-line:rgba(117,225,122,.44)}
+[data-theme="dark"][data-ch="trigrecip"]{--ch:#BDC9F0;--ch-soft:rgba(189,201,240,.16);--ch-line:rgba(189,201,240,.44)}
+[data-theme="dark"][data-ch="plans"]{--ch:#EFB8ED;--ch-soft:rgba(239,184,237,.16);--ch-line:rgba(239,184,237,.44)}
+[data-theme="dark"][data-ch="parall"]{--ch:#E6BCF0;--ch-soft:rgba(230,188,240,.16);--ch-line:rgba(230,188,240,.44)}
+[data-theme="dark"][data-ch="es-stat2var"]{--ch:#F1BDBD;--ch-soft:rgba(241,189,189,.16);--ch-line:rgba(241,189,189,.44)}
+[data-theme="dark"][data-ch="es-rationnelles"]{--ch:#62DCDC;--ch-soft:rgba(98,220,220,.16);--ch-line:rgba(98,220,220,.44)}
+[data-theme="dark"][data-ch="es-derivation"]{--ch:#C7C7F3;--ch-soft:rgba(199,199,243,.16);--ch-line:rgba(199,199,243,.44)}
+[data-theme="dark"][data-ch="es-eco"]{--ch:#BFD540;--ch-soft:rgba(191,213,64,.16);--ch-line:rgba(191,213,64,.44)}
+[data-theme="dark"][data-ch="es-ln"]{--ch:#D5C2F2;--ch-soft:rgba(213,194,242,.16);--ch-line:rgba(213,194,242,.44)}
+[data-theme="dark"][data-ch="es-exp-puiss"]{--ch:#B1CDEE;--ch-soft:rgba(177,205,238,.16);--ch-line:rgba(177,205,238,.44)}
+[data-theme="dark"][data-ch="es-denombrement"]{--ch:#F0BCD1;--ch-soft:rgba(240,188,209,.16);--ch-line:rgba(240,188,209,.44)}
+[data-ch="cplx-mod"]{--ch:#856823;--ch-soft:rgba(133,104,35,.10);--ch-line:rgba(133,104,35,.30)}
+[data-ch="cplx-exp"]{--ch:#238585;--ch-soft:rgba(35,133,133,.10);--ch-line:rgba(35,133,133,.30)}
+[data-ch="cplx-geo"]{--ch:#852330;--ch-soft:rgba(133,35,48,.10);--ch-line:rgba(133,35,48,.30)}
+[data-ch="calcul-diff"]{--ch:#238534;--ch-soft:rgba(35,133,52,.10);--ch-line:rgba(35,133,52,.30)}
+[data-ch="ln"]{--ch:#994826;--ch-soft:rgba(153,72,38,.10);--ch-line:rgba(153,72,38,.30)}
+[data-ch="exp"]{--ch:#15543A;--ch-soft:rgba(21,84,58,.10);--ch-line:rgba(21,84,58,.30)}
+[data-ch="int"]{--ch:#9C2BAB;--ch-soft:rgba(156,43,171,.10);--ch-line:rgba(156,43,171,.30)}
+[data-ch="tech"]{--ch:#434E13;--ch-soft:rgba(67,78,19,.10);--ch-line:rgba(67,78,19,.30)}
+[data-ch="app"]{--ch:#266399;--ch-soft:rgba(38,99,153,.10);--ch-line:rgba(38,99,153,.30)}
+[data-ch="prob"]{--ch:#87223A;--ch-soft:rgba(135,34,58,.10);--ch-line:rgba(135,34,58,.30)}
+[data-ch="va"]{--ch:#1C6F20;--ch-soft:rgba(28,111,32,.10);--ch-line:rgba(28,111,32,.30)}
+[data-ch="cont"]{--ch:#562BAB;--ch-soft:rgba(86,43,171,.10);--ch-line:rgba(86,43,171,.30)}
+[data-ch="der2"]{--ch:#7C5A1F;--ch-soft:rgba(124,90,31,.10);--ch-line:rgba(124,90,31,.30)}
+[data-ch="recip"]{--ch:#14524D;--ch-soft:rgba(20,82,77,.10);--ch-line:rgba(20,82,77,.30)}
+[data-ch="cplx-mod"]{--ch:#A62A8B;--ch-soft:rgba(166,42,139,.10);--ch-line:rgba(166,42,139,.30)}
+[data-ch="cplx-exp"]{--ch:#325214;--ch-soft:rgba(50,82,20,.10);--ch-line:rgba(50,82,20,.30)}
+[data-ch="cplx-geo"]{--ch:#3754CD;--ch-soft:rgba(55,84,205,.10);--ch-line:rgba(55,84,205,.30)}
+[data-ch="calcul-diff"]{--ch:#832A21;--ch-soft:rgba(131,42,33,.10);--ch-line:rgba(131,42,33,.30)}
+[data-ch="eqd1"]{--ch:#1B6D3B;--ch-soft:rgba(27,109,59,.10);--ch-line:rgba(27,109,59,.30)}
+[data-ch="eqd2"]{--ch:#6E2492;--ch-soft:rgba(110,36,146,.10);--ch-line:rgba(110,36,146,.30)}
+[data-ch="trigrecip"]{--ch:#656219;--ch-soft:rgba(101,98,25,.10);--ch-line:rgba(101,98,25,.30)}
+[data-ch="plans"]{--ch:#184E62;--ch-soft:rgba(24,78,98,.10);--ch-line:rgba(24,78,98,.30)}
+[data-ch="parall"]{--ch:#AD2B66;--ch-soft:rgba(173,43,102,.10);--ch-line:rgba(173,43,102,.30)}
+[data-ch="es-stat2var"]{--ch:#1F5415;--ch-soft:rgba(31,84,21,.10);--ch-line:rgba(31,84,21,.30)}
+[data-ch="es-rationnelles"]{--ch:#5C49D2;--ch-soft:rgba(92,73,210,.10);--ch-line:rgba(92,73,210,.30)}
+[data-ch="es-derivation"]{--ch:#6C3D1B;--ch-soft:rgba(108,61,27,.10);--ch-line:rgba(108,61,27,.30)}
+[data-ch="es-eco"]{--ch:#1B6D56;--ch-soft:rgba(27,109,86,.10);--ch-line:rgba(27,109,86,.30)}
+[data-ch="es-ln"]{--ch:#7C1F7B;--ch-soft:rgba(124,31,123,.10);--ch-line:rgba(124,31,123,.30)}
+[data-ch="es-exp-puiss"]{--ch:#50681A;--ch-soft:rgba(80,104,26,.10);--ch-line:rgba(80,104,26,.30)}
+[data-ch="es-denombrement"]{--ch:#214983;--ch-soft:rgba(33,73,131,.10);--ch-line:rgba(33,73,131,.30)}
+[data-ch="cplx-mod"]{--ch:#856823;--ch-soft:rgba(133,104,35,.10);--ch-line:rgba(133,104,35,.30)}
+[data-ch="cplx-exp"]{--ch:#238585;--ch-soft:rgba(35,133,133,.10);--ch-line:rgba(35,133,133,.30)}
+[data-ch="cplx-geo"]{--ch:#852330;--ch-soft:rgba(133,35,48,.10);--ch-line:rgba(133,35,48,.30)}
+[data-ch="calcul-diff"]{--ch:#238534;--ch-soft:rgba(35,133,52,.10);--ch-line:rgba(35,133,52,.30)}
+[data-ch="eqd1"]{--ch:#85237D;--ch-soft:rgba(133,35,125,.10);--ch-line:rgba(133,35,125,.30)}
+[data-ch="eqd2"]{--ch:#7D8523;--ch-soft:rgba(125,133,35,.10);--ch-line:rgba(125,133,35,.30)}
+[data-ch="trigrecip"]{--ch:#472385;--ch-soft:rgba(71,35,133,.10);--ch-line:rgba(71,35,133,.30)}
+[data-ch="plans"]{--ch:#854723;--ch-soft:rgba(133,71,35,.10);--ch-line:rgba(133,71,35,.30)}
+[data-ch="parall"]{--ch:#238561;--ch-soft:rgba(35,133,97,.10);--ch-line:rgba(35,133,97,.30)}
+[data-ch="es-stat2var"]{--ch:#852357;--ch-soft:rgba(133,35,87,.10);--ch-line:rgba(133,35,87,.30)}
+[data-ch="es-rationnelles"]{--ch:#4C8523;--ch-soft:rgba(76,133,35,.10);--ch-line:rgba(76,133,35,.30)}
+[data-ch="es-derivation"]{--ch:#6D2385;--ch-soft:rgba(109,35,133,.10);--ch-line:rgba(109,35,133,.30)}
+[data-ch="es-eco"]{--ch:#856823;--ch-soft:rgba(133,104,35,.10);--ch-line:rgba(133,104,35,.30)}
+[data-ch="es-ln"]{--ch:#238585;--ch-soft:rgba(35,133,133,.10);--ch-line:rgba(35,133,133,.30)}
+[data-ch="es-exp-puiss"]{--ch:#852330;--ch-soft:rgba(133,35,48,.10);--ch-line:rgba(133,35,48,.30)}
+[data-ch="es-denombrement"]{--ch:#238534;--ch-soft:rgba(35,133,52,.10);--ch-line:rgba(35,133,52,.30)}
 /* الشريط العلوي */
 .top{border-bottom-color:var(--ch-line)}
 /* بطاقات الفصول */
@@ -320,12 +432,12 @@ body{--ch:var(--c-accent);--ch-soft:var(--accent-soft);--ch-line:var(--accent-ed
 .ch:hover .go{color:var(--ch)}
 /* عنوان الفصل */
 .wrap>.title{position:relative;padding-top:18px}
-.wrap>.title:before{content:"";position:absolute;top:0;inset-inline-start:0;width:54px;height:4px;border-radius:4px;background:var(--ch)}
+.wrap>.title:before{content:"";position:absolute;top:0;inset-inline-start:0;width:82px;height:5px;border-radius:4px;background:var(--ch)}
 .crumb a{color:var(--ch);border-bottom-color:var(--ch-line)}
 /* البطاقات و الملخّص */
 .card{border-radius:var(--r)}
 .card h3:before,.tutor h3:before{background:var(--ch)}
-.sum-label{color:var(--ch);font-weight:600}
+.sum-label{color:var(--ch);font-weight:800}
 .sum-formula{background:var(--ch-soft);border-color:var(--ch-line)}
 .sum-row+.sum-row{border-top:1px solid var(--c-line-soft)}
 .formula{border-inline-start:3px solid var(--ch-line)}
@@ -362,7 +474,7 @@ body{--ch:var(--c-accent);--ch-soft:var(--accent-soft);--ch-line:var(--accent-ed
 .formula span{color:var(--c-ink-soft)}
 .msg.bot .name{color:var(--c-on-dark-soft)}
 /* القسم و الفاصل */
-.sec h2{display:flex;align-items:center;gap:8px}
+.sec h2{display:flex;align-items:center;gap:9px;font-weight:800}
 .sec h2:before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ch);display:inline-block}
 .sec .line{background:var(--ch-line)}
 /* شريط التقدّم */
@@ -425,7 +537,7 @@ body{--ch:var(--c-accent);--ch-soft:var(--accent-soft);--ch-line:var(--accent-ed
 
 /* ═══ UI/UX: مقياس خط واحد، إيقاع مسافات واحد، أهداف لمس مريحة ═══ */
 :root{
-  --fs-xs:11.5px; --fs-sm:12.5px; --fs-md:14px; --fs-lg:16px; --fs-xl:20px; --fs-2xl:24px;
+  --fs-xs:12px; --fs-sm:13px; --fs-md:15px; --fs-lg:17.5px; --fs-xl:20px; --fs-2xl:24px;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
   --tap:46px;
 }
@@ -535,19 +647,6 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
   --shadow-lift:0 2px 6px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.45);
 }
 /* ألوان الفصول: نسخة أفتح مخصّصة للخلفية الغامقة (كلها فوق 6.7:1) */
-[data-theme="dark"][data-ch="cplx-mod"]{--ch:#5FD3BE;--ch-soft:rgba(95,211,190,.14);--ch-line:rgba(95,211,190,.38)}
-[data-theme="dark"][data-ch="cplx-exp"]{--ch:#C79BE8;--ch-soft:rgba(199,155,232,.14);--ch-line:rgba(199,155,232,.38)}
-[data-theme="dark"][data-ch="cplx-geo"]{--ch:#6FB6F2;--ch-soft:rgba(111,182,242,.14);--ch-line:rgba(111,182,242,.38)}
-[data-theme="dark"][data-ch="ln"]{--ch:#7FD08C;--ch-soft:rgba(127,208,140,.14);--ch-line:rgba(127,208,140,.38)}
-[data-theme="dark"][data-ch="exp"]{--ch:#F0A868;--ch-soft:rgba(240,168,104,.14);--ch-line:rgba(240,168,104,.38)}
-[data-theme="dark"][data-ch="int"]{--ch:#EE8FB4;--ch-soft:rgba(238,143,180,.14);--ch-line:rgba(238,143,180,.38)}
-[data-theme="dark"][data-ch="tech"]{--ch:#C3D46A;--ch-soft:rgba(195,212,106,.14);--ch-line:rgba(195,212,106,.38)}
-[data-theme="dark"][data-ch="app"]{--ch:#5FCBE0;--ch-soft:rgba(95,203,224,.14);--ch-line:rgba(95,203,224,.38)}
-[data-theme="dark"][data-ch="prob"]{--ch:#D9A97A;--ch-soft:rgba(217,169,122,.14);--ch-line:rgba(217,169,122,.38)}
-[data-theme="dark"][data-ch="va"]{--ch:#B79BE8;--ch-soft:rgba(183,155,232,.14);--ch-line:rgba(183,155,232,.38)}
-[data-theme="dark"][data-ch="cont"]{--ch:#63D0A8;--ch-soft:rgba(99,208,168,.14);--ch-line:rgba(99,208,168,.38)}
-[data-theme="dark"][data-ch="der2"]{--ch:#F0916A;--ch-soft:rgba(240,145,106,.14);--ch-line:rgba(240,145,106,.38)}
-[data-theme="dark"][data-ch="recip"]{--ch:#7FA8F0;--ch-soft:rgba(127,168,240,.14);--ch-line:rgba(127,168,240,.38)}
 [data-theme="dark"] body{--ch-soft:rgba(77,141,255,.14);--ch-line:rgba(77,141,255,.36)}
 
 /* الأسطح اللي كانت كريمية/بيضاء */
@@ -654,11 +753,6 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
   --line-strong:rgba(244,246,251,.16);
   --shadow-tint:rgba(0,0,0,.45);
 }
-[data-theme="dark"][data-ch="eqd1"]{--ch:#E79BB8;--ch-soft:rgba(231,155,184,.14);--ch-line:rgba(231,155,184,.38)}
-[data-theme="dark"][data-ch="eqd2"]{--ch:#9E93E8;--ch-soft:rgba(158,147,232,.14);--ch-line:rgba(158,147,232,.38)}
-[data-theme="dark"][data-ch="trigrecip"]{--ch:#63C7D8;--ch-soft:rgba(99,199,216,.14);--ch-line:rgba(99,199,216,.38)}
-[data-theme="dark"][data-ch="plans"]{--ch:#D8B87A;--ch-soft:rgba(216,184,122,.14);--ch-line:rgba(216,184,122,.38)}
-[data-theme="dark"][data-ch="parall"]{--ch:#8FD8A0;--ch-soft:rgba(143,216,160,.14);--ch-line:rgba(143,216,160,.38)}
 
 /* ══════════════════════════════════════════════════════════════════════
    الوضع الفاتح: الأسطح اللي كانت غامقة بطبعها
