@@ -525,6 +525,16 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
 .sx .sx-done{background:rgba(120,200,140,.16);border-radius:12px;padding:11px 13px;font-size:14.5px;margin:0 0 12px;color:var(--on-fill)}
 .sx .sx-sol{margin:0 0 12px;padding-inline-start:20px;color:var(--on-fill);font-size:14.5px;line-height:1.9}
 .sx .sx-sol li{margin-bottom:4px}
+/* خطوات الحل: الرقم ببلوك لحاله أول السطر، والسطر الرياضي LTR */
+.stp{display:flex;flex-direction:column;gap:7px;margin:10px 0 0;padding:0}
+.stp-row{display:flex;gap:9px;align-items:flex-start;direction:ltr}
+.stp-row.ltr{direction:ltr}
+.stp-n{flex:0 0 16px;text-align:center;font-weight:700;opacity:.6;font-variant-numeric:tabular-nums;line-height:1.9}
+.stp-x{flex:1 1 auto;min-width:0;line-height:1.9;font-size:var(--fs-md)}
+.stp-row.ltr .stp-x{text-align:left}
+.stp.sx .stp-x{color:var(--on-fill);font-size:14.5px}
+.stp.wex .stp-x{font-size:var(--fs-md)}
+[data-theme="dark"] .stp.sx .stp-x{color:var(--c-ink)}
 
 .novid{background:var(--c-surface-sunken);border:1px dashed var(--c-line);border-radius:14px;padding:16px;font-size:14.5px;line-height:1.8;color:var(--c-ink-soft)}
 
@@ -786,7 +796,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       chapters: 'Chapitres', done: 'terminé', back: 'Chapitres',
       lesson: 'Leçon', play: 'Voir la vidéo', openYoutube: 'Ouvrir sur YouTube ↗', fromChannel: 'Chaîne Maths Bila3o2da — Bac',
       summary: 'Résumé', formulas: 'Formules',
-      exercise: 'Exercice', exerciseSet: 'Exercices', correct: 'Corriger', newQuestion: 'Nouvel exercice', showSolution: 'Voir la solution', nextStep: 'Étape suivante',
+      exercise: 'Exercice', exerciseSet: 'Exercices', correct: 'تصحيح', newQuestion: 'تمرين جديد', showSolution: 'شوف الحل', nextStep: 'Étape suivante',
       solutionTitle: 'Solution détaillée',
       tutor: 'Tuteur', tutorSub: 'اكتب جوابك أو سؤالك — المحرّك بيحسب، والمدرّس بيشرح الغلطة بالاسم.',
       tutorEmpty: 'أهلين. جرّب التمرين فوق، وإذا بدك اكتبلي شو عملت وأنا بقلك وين الغلط بالضبط.',
@@ -801,7 +811,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       tutorHello: 'أهلين. أنا معك بهالفصل. بتقدر تسألني عن أي شي بالدرس، أو تحكيلي وين وقفت وبقلك من وين تكمّل.',
       tutorOnSection: 'إنت واقف على قسم',
       tutorDown: 'المدرّس مش متاح هلق — المحرّك لسا بيصحّح و بيشرح خطوة خطوة. جرّب تسألني بعد شوي.',
-      board: 'Tableau', boardOpen: 'Écrire ma solution à la main', boardHint: 'اكتب الحل بإيدك متل ما بتكتبه عالورقة، وبعدها اضغط صحّح حلّي.',
+      board: 'Tableau', boardOpen: 'اكتب حلي عالورق', boardHint: 'اكتب الحل بإيدك متل ما بتكتبه عالورقة، وبعدها اضغط صحّح حلّي.',
       pen: 'Stylo', eraser: 'Gomme', undo: 'Annuler', clear: 'Effacer', checkMyWork: 'Corriger ma solution',
       boardEmpty: "Le tableau est vide. Écrivez d'abord vos étapes.",
       boardAsk: 'هيدي حلّي مكتوب بخط إيدي عاللوح. جاوبني بهالترتيب وبلا زيادة: سطر أول بيبلّش بـ«قراءة:» وبعده بالحرف شو شايف مكتوب عاللوح. سطر تاني بيبلّش بـ«تصحيح:» وبعده التصحيح عاللي كتبته انت بالقراءة بس، مش عالتمرين. إذا السطر صحيح: قول بجملة وحدة قصيرة إنه صح وليش، بلا مدح زايد، وإذا في تمرين بالفصل قول شو بيفيده هالجواب. إذا في غلطة: سمّيها بالاسم بجملة، وبعدها الخطوة الصح. إذا القراءة غير واضحة اكتب «قراءة: غير واضح» وما تكتب تصحيح. وإذا اللي مكتوب مش جملة رياضية كاملة (ناقصها «=» أو ناقصها طرف)، قول بصراحة «ناقصة» واطلب منّي أكمّلها، وما تعتبرها صح أبداً.',
@@ -3635,7 +3645,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
           else i++;
           continue;
         }
-        out.push(p);
+        out.push('<bdi dir="rtl">' + p + '</bdi>');
         continue;
       }
       if (!HASMATH.test(p)) { out.push(p); continue; }
@@ -3644,6 +3654,15 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       out.push(lead + '<bdi dir="ltr">' + t2 + '</bdi>' + tail);
     }
     return out.join('');
+  }
+  // خطوات الحل: رقم الخطوة ببلوك لحاله أول السطر، والرياضيات معزولة LTR
+  function stepList(items, cls) {
+    return '<div class="stp ' + (cls || '') + '">' + (items || []).map(function (x, i) {
+      var ar = ARABIC.test(String(x));
+      return '<div class="stp-row' + (ar ? '' : ' ltr') + '">' +
+        '<span class="stp-n">' + (i + 1) + '</span>' +
+        '<span class="stp-x">' + mathify(x) + '</span></div>';
+    }).join('') + '</div>';
   }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }
 
@@ -3798,12 +3817,12 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (SCR && SCR.exercises && SCR.exercises.length) {
       var ex0 = SCR.exercises[0];
       html += '<p class="qtext">' + mathify(ex0.title) + '</p>' +
-        '<ol class="wex-sol">' + ex0.solution.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol>';
+        stepList(ex0.solution, 'wex');
     } else {
       var wex = newQuestion(ch);
       if (wex) {
         html += '<p class="qtext">' + promptify(wex.prompt) + '</p>' +
-          '<ol class="wex-sol">' + (wex.steps || []).map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol>';
+          stepList(wex.steps, 'wex');
       } else {
         html += '<div class="novid"><span class="chip soon">' + t('soon') + '</span><p>' + t('noExercises') + '</p></div>';
       }
@@ -3943,7 +3962,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       html += '<div class="sx-done">خلصنا هالتمرين. جاهز لللي بعدو؟</div>';
     }
     if (s.sol) {
-      html += '<ol class="sx-sol">' + ex.solution.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol>';
+      html += stepList(ex.solution, 'sx');
     }
     html += '<button class="btn board-open" onclick="APP.sxSolution()">' + t('showSolution') + '</button>' +
       '<div style="margin-top:8px;display:flex;gap:7px">' +
@@ -4056,8 +4075,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (!box) return;
     if (!n) { box.className = 'steps'; box.innerHTML = ''; return; }
     box.className = 'steps show';
-    box.innerHTML = '<div class="tiny" style="margin-bottom:7px;color:rgba(246,243,234,.6)">' + t('solutionTitle') + '</div><ol>' +
-      inst.steps.slice(0, n).map(function (s) { return '<li>' + mathify(s) + '</li>'; }).join('') + '</ol>' +
+    box.innerHTML = '<div class="tiny" style="margin-bottom:7px;color:rgba(246,243,234,.6)">' + t('solutionTitle') + '</div>' +
+      stepList(inst.steps.slice(0, n), 'steps') +
       (n < inst.steps.length ? '<button class="btn ghost more" onclick="APP.moreStep()">' + t('nextStep') + '</button>' : '');
   }
   APP.showSteps = function () { var ch = currentChapter(); if (!ch) return; var inst = instFor(ch); state.reveal[ch.id] = inst.steps.length; paintSteps(inst); };
