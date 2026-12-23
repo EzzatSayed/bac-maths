@@ -1299,10 +1299,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'cont', name: 'Continuité et TVI', fr: 'الاستمرار ونظرية القيم المتوسّطة',
       branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
       sections: [
-        { label: 'continuité', ar: 'fonction continue بنقطة إذا كانت limite عندها هي valeur تبع fonction بنفس النقطة. يعني courbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
-        { label: 'TVI', ar: 'إذا كانت fonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c) = 0' },
-        { label: 'unicité', ar: 'solution unique إذا كانت fonction monotone على intervalle، ومنبرهن monotonie بجدول التغيّرات.', f: '' },
-        { label: 'méthode', ar: 'منحسب valeur عند الطرفين، منشوف الإشارة، منستعمل النظرية، بعدين منضيّق intervalle بالحساب.', f: '' }
+        { label: 'continuité', fr: "f est continue en x₀ quand sa limite en ce point est sa valeur : la courbe ne se coupe pas.", ar: 'fonction continue بنقطة إذا كانت limite عندها هي valeur تبع fonction بنفس النقطة. يعني courbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
+        { label: 'TVI', fr: "Sur un intervalle, si f est continue et prend des valeurs de signes contraires aux bornes, l'équation f(x) = 0 a au moins une solution.", ar: 'إذا كانت fonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c) = 0' },
+        { label: 'unicité', fr: "La solution est unique si f est monotone sur l'intervalle ; la monotonie se lit dans le tableau de variations.", ar: 'solution unique إذا كانت fonction monotone على intervalle، ومنبرهن monotonie بجدول التغيّرات.', f: '' },
+        { label: 'méthode', fr: "Calculer les valeurs aux bornes, regarder le signe, appliquer le théorème, puis resserrer l'intervalle par le calcul.", ar: 'منحسب valeur عند الطرفين، منشوف الإشارة، منستعمل النظرية، بعدين منضيّق intervalle بالحساب.', f: '' }
       ],
       formulas: [
         { e: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c)=0', n: 'TVI' }
@@ -1313,10 +1313,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'der2', name: 'Dérivée seconde et convexité', fr: 'المشتقّة الثانية والتقوّس',
       branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 12, orderGS: 3, orderSV: 3,
       sections: [
-        { label: 'définition', ar: 'هي dérivée première، وإشارتها بتحكيلنا عن تحدّب courbe.', f: '' },
-        { label: 'convexité', ar: 'إذا كانت موجبة على intervalle، courbe convexe وفوق مماسّاتها.', f: 'f″ > 0 ⟹ convexe' },
-        { label: 'concavité', ar: 'وإذا كانت سالبة، courbe concave وتحت مماسّاتها.', f: 'f″ < 0 ⟹ concave' },
-        { label: 'point d’inflexion', ar: 'هي النقطة اللي بتغيّر عندها الإشارة، يعني courbe بتقلب تحدّبها.', f: 'f″ = 0 مع تغيير الإشارة' }
+        { label: 'définition', fr: "La dérivée seconde est la dérivée de f′ ; son signe renseigne sur la courbure de la courbe.", ar: 'هي dérivée première، وإشارتها بتحكيلنا عن تحدّب courbe.', f: '' },
+        { label: 'convexité', fr: "Si f″ > 0 sur un intervalle, la courbe est convexe et au-dessus de ses tangentes.", ar: 'إذا كانت موجبة على intervalle، courbe convexe وفوق مماسّاتها.', f: 'f″ > 0 ⟹ convexe' },
+        { label: 'concavité', fr: "Si f″ < 0, la courbe est concave et au-dessous de ses tangentes.", ar: 'وإذا كانت سالبة، courbe concave وتحت مماسّاتها.', f: 'f″ < 0 ⟹ concave' },
+        { label: 'point d’inflexion', fr: "C'est le point où f″ change de signe : la courbe change de courbure.", ar: 'هي النقطة اللي بتغيّر عندها الإشارة، يعني courbe بتقلب تحدّبها.', f: 'f″ = 0 مع تغيير الإشارة' }
       ],
       formulas: [
         { e: 'f″ > 0 ⟹ convexe', n: 'signe' },
@@ -1328,10 +1328,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'recip', name: 'Fonctions réciproques', fr: 'الدوال العكسية',
       branches: ['SV', 'GS'], video: 'lqEc7W1psus', order: 13, orderGS: 2, orderSV: 2,
       sections: [
-        { label: 'définition', ar: 'بترجّع كل صورة لسابقها. موجودة إذا كانت fonction continue وmonotone على intervalle.', f: '' },
-        { label: 'graphe', ar: 'رسمها هو graphe تبع fonction réciproque بالنسبة إلى droite y = x.', f: 'y = x' },
-        { label: 'dérivée', ar: 'dérivée تبعها هي 1 على dérivée تبع fonction primitive عند النقطة المقابلة.', f: '(f⁻¹)′(y) = 1 / f′(x) ، y = f(x)' },
-        { label: 'méthode', ar: 'منشتغل على intervalle تكون فيه fonction monotone، ومنبدّل x و y في équation.', f: '' }
+        { label: 'définition', fr: "Elle renvoie chaque image à son antécédent ; elle existe si f est continue et monotone sur l'intervalle.", ar: 'بترجّع كل صورة لسابقها. موجودة إذا كانت fonction continue وmonotone على intervalle.', f: '' },
+        { label: 'graphe', fr: "Les deux courbes sont symétriques par rapport à la droite y = x.", ar: 'رسمها هو graphe تبع fonction réciproque بالنسبة إلى droite y = x.', f: 'y = x' },
+        { label: 'dérivée', fr: "La dérivée de la réciproque est l'inverse de la dérivée de f au point correspondant.", ar: 'dérivée تبعها هي 1 على dérivée تبع fonction primitive عند النقطة المقابلة.', f: '(f⁻¹)′(y) = 1 / f′(x) ، y = f(x)' },
+        { label: 'méthode', fr: "On travaille sur un intervalle où f est monotone, et on échange x et y dans l'équation.", ar: 'منشتغل على intervalle تكون فيه fonction monotone، ومنبدّل x و y في équation.', f: '' }
       ],
       formulas: [
         { e: '(f⁻¹)′(y) = 1/f′(x)', n: 'dérivée' }
@@ -1342,10 +1342,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'cplx-mod', name: 'Module et argument d’un nombre complexe', fr: 'الأعداد العقدية: المقياس والعمدة',
       branches: ['GS'], video: 'T8CgDUqpdd0', order: 1, orderGS: 17,
       sections: [
-        { label: 'définition', ar: 'nombre complexe منصوّرو كنقطة في plan: الجزء الحقيقي على محور والجزء التخيّلي على المحور التاني.', f: 'z = a + bi' },
-        { label: 'module', ar: 'هو المسافة من المبدأ، ومنحسبو بجذر مجموع مربّع الجزءين. دايماً موجب.', f: '|z| = √(a² + b²)' },
-        { label: 'argument', ar: 'هي الزاوية، ومنحسبها cos وsin، ولازم ننتبه للربع.', f: 'cos θ = a/|z| ; sin θ = b/|z|' },
-        { label: 'forme trigonométrique', ar: 'ومنكتبو على شكل module مضروب بـ(cos θ + i sin θ)، وهيدا بيفتح باب produit وquotient.', f: 'z = |z|(cos θ + i sin θ)' }
+        { label: 'définition', fr: "Un complexe se lit comme un point du plan : partie réelle sur un axe, partie imaginaire sur l'autre.", ar: 'nombre complexe منصوّرو كنقطة في plan: الجزء الحقيقي على محور والجزء التخيّلي على المحور التاني.', f: 'z = a + bi' },
+        { label: 'module', fr: "Distance à l'origine, racine de la somme des carrés ; toujours positif.", ar: 'هو المسافة من المبدأ، ومنحسبو بجذر مجموع مربّع الجزءين. دايماً موجب.', f: '|z| = √(a² + b²)' },
+        { label: 'argument', fr: "L'angle, donné par cosinus et sinus ; attention au quadrant.", ar: 'هي الزاوية، ومنحسبها cos وsin، ولازم ننتبه للربع.', f: 'cos θ = a/|z| ; sin θ = b/|z|' },
+        { label: 'forme trigonométrique', fr: "On écrit z comme module fois (cos θ + i sin θ) : c'est ce qui rend produit et quotient lisibles.", ar: 'ومنكتبو على شكل module مضروب بـ(cos θ + i sin θ)، وهيدا بيفتح باب produit وquotient.', f: 'z = |z|(cos θ + i sin θ)' }
       ],
       formulas: [
         { e: '|z| = √(a²+b²)', n: 'module' },
@@ -1357,10 +1357,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'cplx-exp', name: 'Forme exponentielle d’un nombre complexe', fr: 'الشكل الأسّي للعدد العقدي',
       branches: ['GS'], video: 'OZuM_ZTgmqk', order: 2, orderGS: 18,
       sections: [
-        { label: 'définition', ar: 'منكتب nombre على شكل module و argument جوّا أسّ تخيّلي. وهالشكل بيخلّي produit جمع arguments.', f: 'z = r·e^{iθ}' },
-        { label: 'produit', ar: 'produit بتضرب modules وبتجمع arguments.', f: 'r₁e^{iθ₁}·r₂e^{iθ₂} = r₁r₂e^{i(θ₁+θ₂)}' },
-        { label: 'puissance', ar: 'وpuissance بيرتفع module للأسّ وبيضرب argument بالأسّ، وهيدي formule de Moivre.', f: '(re^{iθ})ⁿ = rⁿe^{inθ}' },
-        { label: 'cas particuliers', ar: 'قيم مشهورة لازم تعرفها عن ظهر قلب.', f: 'e^{iπ} = −1 ; e^{iπ/2} = i ; e^{−iπ/2} = −i' }
+        { label: 'définition', fr: "On écrit le complexe avec son module et son argument dans une exponentielle imaginaire ; le produit devient une somme d'arguments.", ar: 'منكتب nombre على شكل module و argument جوّا أسّ تخيّلي. وهالشكل بيخلّي produit جمع arguments.', f: 'z = r·e^{iθ}' },
+        { label: 'produit', fr: "On multiplie les modules et on additionne les arguments.", ar: 'produit بتضرب modules وبتجمع arguments.', f: 'r₁e^{iθ₁}·r₂e^{iθ₂} = r₁r₂e^{i(θ₁+θ₂)}' },
+        { label: 'puissance', fr: "Le module passe à la puissance, l'argument est multiplié : formule de Moivre.", ar: 'وpuissance بيرتفع module للأسّ وبيضرب argument بالأسّ، وهيدي formule de Moivre.', f: '(re^{iθ})ⁿ = rⁿe^{inθ}' },
+        { label: 'cas particuliers', fr: "Valeurs à connaître par cœur.", ar: 'قيم مشهورة لازم تعرفها عن ظهر قلب.', f: 'e^{iπ} = −1 ; e^{iπ/2} = i ; e^{−iπ/2} = −i' }
       ],
       formulas: [
         { e: 'z = re^{iθ}', n: 'forme exponentielle' },
@@ -1373,14 +1373,14 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'cplx-geo', name: 'Les complexes en géométrie', fr: 'الأعداد العقدية والهندسة',
       branches: ['GS'], video: '2fOn5sdzB9g', order: 3, orderGS: 19,
       sections: [
-        { label: 'définition', ar: 'كل نقطة في plan إلها nombre complexe بيمثّلها، والمسافات والزوايا بتنقرا منّو.', f: '' },
-        { label: 'distance', ar: 'الفرق بين عددين بيعطي المسافة بين نقطتين، والمسافة الثابتة عن نقطة بتعطي cercle.', f: '|z_B − z_A| = AB ; |z − z_A| = r' },
-        { label: 'angle', ar: 'وقسمة فرقين بيعطي زاوية موجّهة.', f: 'arg((z_C−z_A)/(z_B−z_A)) = زاوية BAC' },
-        { label: 'transformations', ar: 'الجمع إزاحة، وproduit بعدد حقيقي تكبير أو تحجيم، وproduit بأسّ تخيّلي دوران.', f: 'z ↦ z + b ; z ↦ kz ; z ↦ e^{iθ}z' }
+        { label: 'définition', fr: "Chaque point du plan a son affixe ; distances et angles se lisent sur les complexes.", ar: 'كل نقطة في plan إلها nombre complexe بيمثّلها، والمسافات والزوايا بتنقرا منّو.', f: '' },
+        { label: 'distance', fr: "La différence de deux affixes donne la distance entre les points ; une distance constante à un point donne un cercle.", ar: 'الفرق بين عددين بيعطي المسافة بين نقطتين، والمسافة الثابتة عن نقطة بتعطي cercle.', f: '|z_B − z_A| = AB ; |z − z_A| = r' },
+        { label: 'angle', fr: "Le quotient de deux différences donne un angle orienté.", ar: 'وقسمة فرقين بيعطي زاوية موجّهة.', f: 'arg((z_C−z_A)/(z_B−z_A)) = angle BAC' },
+        { label: 'transformations', fr: "L'addition est une translation, le produit par un réel une homothétie, le produit par une exponentielle imaginaire une rotation.", ar: 'الجمع إزاحة، وproduit بعدد حقيقي تكبير أو تحجيم، وproduit بأسّ تخيّلي دوران.', f: 'z ↦ z + b ; z ↦ kz ; z ↦ e^{iθ}z' }
       ],
       formulas: [
         { e: '|z_B − z_A| = AB', n: 'distance' },
-        { e: 'arg((z_C−z_A)/(z_B−z_A)) = angle', n: 'angle' }
+        { e: 'arg((z_C−z_A)/(z_B−z_A)) = angle BAC', n: 'angle' }
       ],
       families: [{ g: 'complexGeo', n: 2 }]
     }
@@ -1460,14 +1460,14 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     id: 'eqd1', name: 'Équations différentielles du premier ordre', fr: 'المعادلات التفاضلية من الرتبة الأولى',
     branches: ['SV', 'GS'], video: '', order: 12, orderGS: 14, orderSV: 12, families: [{ g: 'diff1Particular', n: 2 }],
     sections: [
-      { label: 'définition', ar: 'équation différentielle من الرتبة الأولى بتربط fonction بمشتقتها الأولى. الشكل العام y′ = a y + b حيث a و b أعداد ثابتة.', f: "y′ = a y + b" },
-      { label: 'solution', ar: 'solution générale بينكتب مجموع solution particulière وثابت مضروب exponentielle: solutions كلها بتفرق عن بعضها بثابت واحد، وبيعيّنوها condition initiale.', f: 'y = C e^{ax} − b/a' },
-      { label: 'condition initiale', ar: 'إذا انعطانا valeur تبع fonction عند نقطة (y(x₀) = y₀) منعوّض ومنطلع constante C، فبيصير عنا solution وحيدة.', f: 'y(x₀) = y₀' }
+      { label: 'définition', fr: "Équation qui relie une fonction à sa dérivée première. Forme générale y′ = a y + b, avec a et b constants.", ar: 'équation différentielle من الرتبة الأولى بتربط fonction بمشتقتها الأولى. الشكل العام y′ = a y + b حيث a و b أعداد ثابتة.', f: "y′ = a y + b" },
+      { label: 'solution', fr: "La solution générale est la somme d'une solution particulière et d'une constante fois l'exponentielle ; deux solutions diffèrent par une seule constante, fixée par la condition initiale.", ar: 'solution générale بينكتب مجموع solution particulière وثابت مضروب exponentielle: solutions كلها بتفرق عن بعضها بثابت واحد، وبيعيّنوها condition initiale.', f: 'y = C e^{ax} − b/a' },
+      { label: 'condition initiale', fr: "Si on donne la valeur de la fonction en un point, on remplace et on trouve C : la solution devient unique.", ar: 'إذا انعطانا valeur تبع fonction عند نقطة (y(x₀) = y₀) منعوّض ومنطلع constante C، فبيصير عنا solution وحيدة.', f: 'y(x₀) = y₀' }
     ],
     formulas: [
-      { e: "y′ = a y ⇒ y = C e^{ax}", n: 'solution générale بلا طرف ثاني' },
-      { e: "y′ = a y + b ⇒ y = C e^{ax} − b/a", n: 'مع طرف ثابت' },
-      { e: 'y = C e^{A(x)}', n: 'solution لمّا يكون المعامل تابع' }
+      { e: "y′ = a y ⇒ y = C e^{ax}", n: 'solution générale sans second membre' },
+      { e: "y′ = a y + b ⇒ y = C e^{ax} − b/a", n: 'avec second membre constant' },
+      { e: 'y = C e^{A(x)}', n: 'coefficient variable' }
     ]
   });
 
@@ -1475,14 +1475,14 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     id: 'eqd2', name: 'Équations différentielles linéaires du 2d ordre à coefficients constants', fr: 'المعادلات التفاضلية الخطية من الرتبة التانية',
     branches: ['SV', 'GS'], video: '', order: 13, orderGS: 15, orderSV: 13, families: [{ g: 'charDelta', n: 2 }],
     sections: [
-      { label: 'forme', ar: 'équation بتربط fonction بمشتقتيها الأولى والتانية بمعاملات ثابتة: y″ + a y′ + b y = 0.', f: "y″ + a y′ + b y = 0" },
-      { label: 'équation caractéristique', ar: 'منكتب équation caractéristique r² + a r + b = 0، وجذورها بتحدّد شكل solution.', f: 'r² + a r + b = 0' },
-      { label: 'discriminant', ar: 'إذا كان discriminant positif: جذور حقيقية وتركيبة أسّية. إذا صفر: جذر مزدوج. إذا سالب: جذور عقدية متلازمتين وبيطلع solution بـcos و sin.', f: 'Δ = a² − 4b' }
+      { label: 'forme', fr: "Équation qui relie une fonction à ses deux premières dérivées, à coefficients constants.", ar: 'équation بتربط fonction بمشتقتيها الأولى والتانية بمعاملات ثابتة: y″ + a y′ + b y = 0.', f: "y″ + a y′ + b y = 0" },
+      { label: 'équation caractéristique', fr: "On écrit l'équation caractéristique r² + a r + b = 0 ; ses racines donnent la forme de la solution.", ar: 'منكتب équation caractéristique r² + a r + b = 0، وجذورها بتحدّد شكل solution.', f: 'r² + a r + b = 0' },
+      { label: 'discriminant', fr: "Δ > 0 : deux racines réelles, solution en exponentielles. Δ = 0 : racine double. Δ < 0 : deux racines complexes conjuguées, solution en cos et sin.", ar: 'إذا كان discriminant positif: جذور حقيقية وتركيبة أسّية. إذا صفر: جذر مزدوج. إذا سالب: جذور عقدية متلازمتين وبيطلع solution بـcos و sin.', f: 'Δ = a² − 4b' }
     ],
     formulas: [
-      { e: 'Δ > 0 ⇒ y = C₁e^{r₁x} + C₂e^{r₂x}', n: 'racines (مزدوجة) حقيقيين' },
-      { e: 'Δ = 0 ⇒ y = (C₁ + C₂x)e^{rx}', n: 'جذر مزدوج' },
-      { e: 'Δ < 0 ⇒ y = e^{αx}(C₁cos βx + C₂sin βx)', n: 'racines (مزدوجة) عقديين' }
+      { e: 'Δ > 0 ⇒ y = C₁e^{r₁x} + C₂e^{r₂x}', n: 'deux racines réelles' },
+      { e: 'Δ = 0 ⇒ y = (C₁ + C₂x)e^{rx}', n: 'racine double' },
+      { e: 'Δ < 0 ⇒ y = e^{αx}(C₁cos βx + C₂sin βx)', n: 'racines complexes conjuguées' }
     ]
   });
 
@@ -1490,14 +1490,14 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     id: 'trigrecip', name: 'Fonctions trigonométriques réciproques', fr: 'الدوال المثلثية العكسية',
     branches: ['GS'], video: '', order: 16, orderGS: 16, families: [{ g: 'arctanDerive', n: 2 }, { g: 'arcsinDerive', n: 1 }],
     sections: [
-      { label: 'définition', ar: 'fonctions réciproques تبع sin و cos و tan، معرّفة على مجالات محدّدة كرمال تكون injectives.', f: 'y = arcsin x، arccos x، arctan x' },
-      { label: 'domaines', ar: 'arcsin وarccos معرّفين بين −1 و 1، وarctan معرّف على كل nombres réels.', f: 'arcsin, arccos : [−1, 1]' },
-      { label: 'dérivée', ar: 'dérivée arctan هي 1/(1 + x²)، وdérivée arcsin هي 1/√(1 − x²).', f: '(arctan x)′ = 1/(1 + x²)' }
+      { label: 'définition', fr: "Fonctions réciproques de sin, cos et tan, définies sur des intervalles choisis pour qu'elles soient injectives.", ar: 'fonctions réciproques تبع sin و cos و tan، معرّفة على مجالات محدّدة كرمال تكون injectives.', f: 'y = arcsin x، arccos x، arctan x' },
+      { label: 'domaines', fr: "arcsin et arccos sont définies sur [−1 ; 1], arctan sur ℝ tout entier.", ar: 'arcsin وarccos معرّفين بين −1 و 1، وarctan معرّف على كل nombres réels.', f: 'arcsin, arccos : [−1, 1]' },
+      { label: 'dérivée', fr: "La dérivée de arctan est 1/(1 + x²), celle de arcsin est 1/√(1 − x²).", ar: 'dérivée arctan هي 1/(1 + x²)، وdérivée arcsin هي 1/√(1 − x²).', f: '(arctan x)′ = 1/(1 + x²)' }
     ],
     formulas: [
       { e: '(arctan x)′ = 1/(1 + x²)', n: 'dérivée' },
       { e: '(arcsin x)′ = 1/sqrt(1 − x²)', n: 'dérivée' },
-      { e: 'lim arctan x = ±π/2', n: 'الغايات عند ±∞' }
+      { e: 'lim arctan x = ±π/2', n: 'limites en ±∞' }
     ]
   });
 
@@ -1505,13 +1505,13 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     id: 'plans', name: 'Plans et Droites', fr: 'المستويات والمستقيمات في الفضاء',
     branches: ['GS'], video: '', order: 23, orderGS: 20, families: [{ g: 'planeEquation', n: 2 }],
     sections: [
-      { label: 'plan', ar: 'plan بينعطى بنقطة وشعاع ناظمي، ومعادلتوه الديكارتية بتجي من produit scalaire.', f: 'a x + b y + c z + d = 0' },
-      { label: 'droite', ar: 'droite بينعطى بنقطة وشعاع موازي، وتمثيلو الوسيطي بيحدّد كل نقطو.', f: 'M = A + t·u' },
-      { label: 'positions relatives', ar: 'droite و plan: متوازيين، أو متقاطعين بنقطة وحدة، أو droite محتواة في plan. plans: متوازيين أو متقاطعين بـdroite.', f: '' }
+      { label: 'plan', fr: "Un plan est donné par un point et un vecteur normal ; son équation cartésienne vient du produit scalaire.", ar: 'plan بينعطى بنقطة وشعاع ناظمي، ومعادلتوه الديكارتية بتجي من produit scalaire.', f: 'a x + b y + c z + d = 0' },
+      { label: 'droite', fr: "Une droite est donnée par un point et un vecteur directeur ; sa représentation paramétrique donne tous ses points.", ar: 'droite بينعطى بنقطة وشعاع موازي، وتمثيلو الوسيطي بيحدّد كل نقطو.', f: 'M = A + t·u' },
+      { label: 'positions relatives', fr: "Droite et plan : parallèles, sécants en un point, ou droite contenue dans le plan. Deux plans : parallèles ou sécants selon une droite.", ar: 'droite و plan: متوازيين، أو متقاطعين بنقطة وحدة، أو droite محتواة في plan. plans: متوازيين أو متقاطعين بـdroite.', f: '' }
     ],
     formulas: [
-      { e: 'n · AM = 0', n: 'شرط الانتماء لمستوي' },
-      { e: '(x, y, z) = (x₀, y₀, z₀) + t(a, b, c)', n: 'تمثيل وسيطي لمستقيم' }
+      { e: 'n · AM = 0', n: "condition d'appartenance au plan" },
+      { e: '(x, y, z) = (x₀, y₀, z₀) + t(a, b, c)', n: 'représentation paramétrique' }
     ]
   });
 
@@ -1519,13 +1519,13 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     id: 'parall', name: 'Parallélisme et orthogonalité', fr: 'التوازي والتعامد',
     branches: ['GS'], video: '', order: 24, orderGS: 21, families: [{ g: 'scalarProduct', n: 2 }, { g: 'planePosition', n: 1 }],
     sections: [
-      { label: 'parallélisme', ar: 'droites متوازيين إذا شعاعيهم الموجّهين مترابطين خطياً. plans متوازيين إذا شعاعيهم الناظميين مترابطين خطياً.', f: 'u₁ = k u₂' },
-      { label: 'orthogonalité', ar: 'droites متعامدين إذا produit scalaire لشعاعيهم صفر، وكذلك plans إذا produit scalaire لشعاعيهم الناظميين صفر.', f: 'u · v = 0' },
-      { label: 'distance', ar: 'المسافة بين نقطة و plan بتتحسب بقيمة équation cartésienne مقسومة على طول الشعاع الناظمي.', f: 'd = |a x₀ + b y₀ + c z₀ + d| / sqrt(a² + b² + c²)' }
+      { label: 'parallélisme', fr: "Deux droites sont parallèles si leurs vecteurs directeurs sont colinéaires ; deux plans si leurs vecteurs normaux le sont.", ar: 'droites متوازيين إذا شعاعيهم الموجّهين مترابطين خطياً. plans متوازيين إذا شعاعيهم الناظميين مترابطين خطياً.', f: 'u₁ = k u₂' },
+      { label: 'orthogonalité', fr: "Deux droites sont orthogonales si le produit scalaire de leurs vecteurs directeurs est nul, et deux plans si celui de leurs normaux est nul.", ar: 'droites متعامدين إذا produit scalaire لشعاعيهم صفر، وكذلك plans إذا produit scalaire لشعاعيهم الناظميين صفر.', f: 'u · v = 0' },
+      { label: 'distance', fr: "La distance d'un point à un plan se calcule avec l'équation cartésienne divisée par la norme du vecteur normal.", ar: 'المسافة بين نقطة و plan بتتحسب بقيمة équation cartésienne مقسومة على طول الشعاع الناظمي.', f: 'd = |a x₀ + b y₀ + c z₀ + d| / sqrt(a² + b² + c²)' }
     ],
     formulas: [
       { e: 'u · v = x x′ + y y′ + z z′', n: 'produit scalaire' },
-      { e: 'd(M, P) = |n·AM| / |n|', n: 'المسافة نقطة-مستوي' }
+      { e: 'd(M, P) = |n·AM| / |n|', n: 'distance point-plan' }
     ]
   });
 
@@ -1550,11 +1550,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-stat2var', name: 'Séries statistiques à deux variables', fr: 'السلاسل الإحصائية ذات المتغيّرين',
       branches: ['ES'], video: 'IEOAkCEoaVU', order: 1, orderES: 1,
       sections: [
-        { label: 'nuage de points', ar: 'كل زوج (xᵢ ; yᵢ) بينرسم كنقطة في معلم متعامد، ومجموع هالنقاط اسمه nuage de points.', f: '' },
-        { label: 'point moyen', ar: 'نقطة إحداثياتها معدّل x ومعدّل y، وهي بتنتمي دايماً لمستقيم الانحدار.', f: 'x̄ = (Σxᵢ)/n ; ȳ = (Σyᵢ)/n' },
-        { label: 'covariance', ar: 'بتقيس اتجاه العلاقة: موجبة إذا المتغيّرين زادوا سوا، وسالبة إذا واحد زاد والتاني نقص.', f: 'cov(x,y) = (Σxᵢyᵢ)/n − x̄·ȳ' },
-        { label: 'corrélation', ar: 'معامل بين −1 و 1؛ كل ما قرب من ±1 كانت العلاقة الخطية أقوى، وإذا قرب من الصفر ما في علاقة خطية.', f: 'r = cov(x,y)/(σx·σy)' },
-        { label: 'ajustement', ar: 'المستقيم الأقل مربعات بيمرق من نقطة المتوسط، وميله بيجي من covariance مقسومة على تباين x.', f: 'a = cov(x,y)/V(x) ; b = ȳ − a·x̄' }
+        { label: 'nuage de points', fr: "Chaque couple (xᵢ ; yᵢ) se place comme un point dans un repère orthogonal ; l'ensemble s'appelle le nuage de points.", ar: 'كل زوج (xᵢ ; yᵢ) بينرسم كنقطة في معلم متعامد، ومجموع هالنقاط اسمه nuage de points.', f: '' },
+        { label: 'point moyen', fr: "Point dont les coordonnées sont la moyenne des x et la moyenne des y ; il appartient toujours à la droite d'ajustement.", ar: 'نقطة إحداثياتها معدّل x ومعدّل y، وهي بتنتمي دايماً لمستقيم الانحدار.', f: 'x̄ = (Σxᵢ)/n ; ȳ = (Σyᵢ)/n' },
+        { label: 'covariance', fr: "Elle mesure le sens de la relation : positive si les deux variables augmentent ensemble, négative si l'une monte quand l'autre descend.", ar: 'بتقيس اتجاه العلاقة: موجبة إذا المتغيّرين زادوا سوا، وسالبة إذا واحد زاد والتاني نقص.', f: 'cov(x,y) = (Σxᵢyᵢ)/n − x̄·ȳ' },
+        { label: 'corrélation', fr: "Coefficient entre −1 et 1 ; plus il est proche de ±1, plus la relation linéaire est forte ; proche de 0, il n'y a pas de relation linéaire.", ar: 'معامل بين −1 و 1؛ كل ما قرب من ±1 كانت العلاقة الخطية أقوى، وإذا قرب من الصفر ما في علاقة خطية.', f: 'r = cov(x,y)/(σx·σy)' },
+        { label: 'ajustement', fr: "La droite des moindres carrés passe par le point moyen ; sa pente est la covariance divisée par la variance de x.", ar: 'المستقيم الأقل مربعات بيمرق من نقطة المتوسط، وميله بيجي من covariance مقسومة على تباين x.', f: 'a = cov(x,y)/V(x) ; b = ȳ − a·x̄' }
       ],
       formulas: [
         { e: 'x̄ = (Σxᵢ)/n', n: 'معدّل' },
@@ -1568,10 +1568,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-rationnelles', name: 'Fonctions rationnelles', fr: 'الدوال الكسرية',
       branches: ['ES'], video: '10nLov1p9vg', order: 2, orderES: 2,
       sections: [
-        { label: 'domaine de définition', ar: 'الكسر معرّف إذا المقام ما بينعدم: cx + d ≠ 0، يعني x ≠ −d/c.', f: 'f(x) = (ax + b)/(cx + d)' },
-        { label: 'asymptotes', ar: 'عند القيمة اللي بتصفّر المقام في asymptote عمودية، وعند ±∞ في asymptote أفقية.', f: 'x = −d/c ; y = a/c' },
-        { label: 'dérivée', ar: 'مشتقة الكسر بتجي من قاعدة القسمة، والبسط بيطلع عدد ثابت.', f: 'f′(x) = (ad − bc)/(cx + d)²' },
-        { label: 'variations', ar: 'إشارة المشتقة ثابتة لأنّ البسط ثابت، فالدالة إما متزايدة دايماً أو متناقصة دايماً على كل مجال من مجالها.', f: '' }
+        { label: 'domaine de définition', fr: "Le quotient est défini quand le dénominateur ne s'annule pas : cx + d ≠ 0, donc x ≠ −d/c.", ar: 'الكسر معرّف إذا المقام ما بينعدم: cx + d ≠ 0، يعني x ≠ −d/c.', f: 'f(x) = (ax + b)/(cx + d)' },
+        { label: 'asymptotes', fr: "Asymptote verticale à la valeur qui annule le dénominateur, asymptote horizontale en ±∞.", ar: 'عند القيمة اللي بتصفّر المقام في asymptote عمودية، وعند ±∞ في asymptote أفقية.', f: 'x = −d/c ; y = a/c' },
+        { label: 'dérivée', fr: "La dérivée vient de la règle du quotient ; le numérateur devient une constante.", ar: 'مشتقة الكسر بتجي من قاعدة القسمة، والبسط بيطلع عدد ثابت.', f: 'f′(x) = (ad − bc)/(cx + d)²' },
+        { label: 'variations', fr: "Le signe de la dérivée est constant puisque le numérateur l'est : la fonction est toujours croissante ou toujours décroissante sur chaque intervalle de son domaine.", ar: 'إشارة المشتقة ثابتة لأنّ البسط ثابت، فالدالة إما متزايدة دايماً أو متناقصة دايماً على كل مجال من مجالها.', f: '' }
       ],
       formulas: [
         { e: 'f′(x) = (ad − bc)/(cx + d)²', n: 'dérivée' },
@@ -1584,10 +1584,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-derivation', name: 'Dérivation', fr: 'الاشتقاق',
       branches: ['ES'], video: 'qdl7YevMM4U', order: 3, orderES: 3,
       sections: [
-        { label: 'dérivées usuelles', ar: 'مشتقة xⁿ هي n·xⁿ⁻¹، ومشتقة 1/x هي −1/x²، ومشتقة √x هي 1/(2√x).', f: '(xⁿ)′ = n·xⁿ⁻¹ ; (1/x)′ = −1/x²' },
-        { label: 'opérations', ar: 'الجمع بيمشي حدّ حدّ، والضرب بقاعدة (u v)′ = u′ v + u v′، والقسمة بقاعدة (u/v)′ = (u′v − uv′)/v².', f: "(uv)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v²" },
-        { label: 'tangente', ar: 'معادلة المماس عند a هي y = f′(a)(x − a) + f(a)، وميلها هو المشتقة عند a.', f: 'y = f′(a)(x − a) + f(a)' },
-        { label: 'variations', ar: 'إذا كانت المشتقة موجبة على مجال فالدالة متزايدة عليه، وإذا كانت سالبة فمتناقصة، وإذا انعدمت وتبدّلت الإشارة في قيمة حدية.', f: '' }
+        { label: 'dérivées usuelles', fr: "La dérivée de xⁿ est n·xⁿ⁻¹, celle de 1/x est −1/x², celle de √x est 1/(2√x).", ar: 'مشتقة xⁿ هي n·xⁿ⁻¹، ومشتقة 1/x هي −1/x²، ومشتقة √x هي 1/(2√x).', f: '(xⁿ)′ = n·xⁿ⁻¹ ; (1/x)′ = −1/x²' },
+        { label: 'opérations', fr: "La somme se dérive terme à terme, le produit par (uv)′ = u′v + uv′, le quotient par (u/v)′ = (u′v − uv′)/v².", ar: 'الجمع بيمشي حدّ حدّ، والضرب بقاعدة (u v)′ = u′ v + u v′، والقسمة بقاعدة (u/v)′ = (u′v − uv′)/v².', f: "(uv)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v²" },
+        { label: 'tangente', fr: "L'équation de la tangente en a est y = f′(a)(x − a) + f(a) ; sa pente est la dérivée en a.", ar: 'معادلة المماس عند a هي y = f′(a)(x − a) + f(a)، وميلها هو المشتقة عند a.', f: 'y = f′(a)(x − a) + f(a)' },
+        { label: 'variations', fr: "Dérivée positive : la fonction croît ; négative : elle décroît ; nulle avec changement de signe : extremum.", ar: 'إذا كانت المشتقة موجبة على مجال فالدالة متزايدة عليه، وإذا كانت سالبة فمتناقصة، وإذا انعدمت وتبدّلت الإشارة في قيمة حدية.', f: '' }
       ],
       formulas: [
         { e: '(xⁿ)′ = n·xⁿ⁻¹', n: 'puissance' },
@@ -1600,10 +1600,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-eco', name: "Fonctions de l'économie et des sciences sociales", fr: 'دوال الاقتصاد والعلوم الاجتماعية',
       branches: ['ES'], video: 'czw1pYp4ENs', order: 4, orderES: 4,
       sections: [
-        { label: 'coût total et coût moyen', ar: 'التكلفة الكلية C(x) تبع إنتاج x وحدة، والتكلفة المتوسطة هي التكلفة الكلية مقسومة على عدد الوحدات.', f: 'CM(x) = C(x)/x' },
-        { label: 'coût marginal', ar: 'التكلفة الحدية هي مشتقة التكلفة الكلية، وبتقيس تكلفة الوحدة الإضافية.', f: 'Cm(x) = C′(x)' },
-        { label: 'recette et profit', ar: 'الإيراد R(x) = سعر الوحدة × الكمية، والربح هو الإيراد ناقص التكلفة.', f: 'B(x) = R(x) − C(x)' },
-        { label: 'optimisation', ar: 'الربح بيوصل لأقصاه عند القيمة اللي بتنعدم عندها مشتقته وبتتبدّل إشارتها من موجب لسالب.', f: 'B′(x) = 0' }
+        { label: 'coût total et coût moyen', fr: "Le coût total C(x) pour x unités produites ; le coût moyen est le coût total divisé par le nombre d'unités.", ar: 'التكلفة الكلية C(x) تبع إنتاج x وحدة، والتكلفة المتوسطة هي التكلفة الكلية مقسومة على عدد الوحدات.', f: 'CM(x) = C(x)/x' },
+        { label: 'coût marginal', fr: "Le coût marginal est la dérivée du coût total : il mesure le coût de l'unité supplémentaire.", ar: 'التكلفة الحدية هي مشتقة التكلفة الكلية، وبتقيس تكلفة الوحدة الإضافية.', f: 'Cm(x) = C′(x)' },
+        { label: 'recette et profit', fr: "La recette R(x) est le prix unitaire fois la quantité ; le bénéfice est la recette moins le coût.", ar: 'الإيراد R(x) = سعر الوحدة × الكمية، والربح هو الإيراد ناقص التكلفة.', f: 'B(x) = R(x) − C(x)' },
+        { label: 'optimisation', fr: "Le bénéfice est maximal à la valeur qui annule sa dérivée en passant du positif au négatif.", ar: 'الربح بيوصل لأقصاه عند القيمة اللي بتنعدم عندها مشتقته وبتتبدّل إشارتها من موجب لسالب.', f: 'B′(x) = 0' }
       ],
       formulas: [
         { e: 'Cm(x) = C′(x)', n: 'coût marginal' },
@@ -1617,10 +1617,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-ln', name: 'Fonction logarithme', fr: 'الدالة اللوغاريتمية',
       branches: ['ES'], video: 'e7EOAGbzn6s', order: 5, orderES: 5,
       sections: [
-        { label: 'définition', ar: 'logarithme معرّف بس على الأعداد الموجبة، وهو الدالة العكسية لـ exponentielle.', f: 'ln x = y ⟺ x = e^y' },
-        { label: 'propriétés', ar: 'بيحوّل الضرب لجمع والقسمة لفرق والأسّ لضرب قدّام، وln 1 = 0 و ln e = 1.', f: 'ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n·ln a' },
-        { label: 'équations', ar: 'لحلّ معادلة فيها logarithme منحوّلها لأسّ: ln A = c يعني A = e^c، مع الانتباه لشرط A > 0.', f: 'ln A = c ⟹ A = e^c' },
-        { label: 'dérivée', ar: 'مشتقة logarithme تبع دالة داخلية هي مشتقة الداخل مقسومة على الداخل.', f: '(ln u)′ = u′/u' }
+        { label: 'définition', fr: "Le logarithme n'est défini que sur les réels strictement positifs ; c'est la réciproque de l'exponentielle.", ar: 'logarithme معرّف بس على الأعداد الموجبة، وهو الدالة العكسية لـ exponentielle.', f: 'ln x = y ⟺ x = e^y' },
+        { label: 'propriétés', fr: "Il transforme le produit en somme, le quotient en différence et la puissance en facteur ; ln 1 = 0 et ln e = 1.", ar: 'بيحوّل الضرب لجمع والقسمة لفرق والأسّ لضرب قدّام، وln 1 = 0 و ln e = 1.', f: 'ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n·ln a' },
+        { label: 'équations', fr: "Pour résoudre une équation en ln, on passe à l'exponentielle : ln A = c donne A = e^c, avec la condition A > 0.", ar: 'لحلّ معادلة فيها logarithme منحوّلها لأسّ: ln A = c يعني A = e^c، مع الانتباه لشرط A > 0.', f: 'ln A = c ⟹ A = e^c' },
+        { label: 'dérivée', fr: "La dérivée de ln u est la dérivée de l'intérieur divisée par l'intérieur.", ar: 'مشتقة logarithme تبع دالة داخلية هي مشتقة الداخل مقسومة على الداخل.', f: '(ln u)′ = u′/u' }
       ],
       formulas: [
         { e: 'ln(ab) = ln a + ln b', n: 'produit' },
@@ -1634,10 +1634,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-exp-puiss', name: 'Fonctions exponentielles et puissances', fr: 'الدوال الأسّية والقوى',
       branches: ['ES'], video: '6oeYFZC0vjE', order: 6, orderES: 6,
       sections: [
-        { label: 'définition', ar: 'الدالة الأسّية e^x معرّفة على كل الأعداد وموجبة دايماً، وقيمتها عند الصفر واحد.', f: 'e^0 = 1' },
-        { label: 'puissances', ar: 'كل قوة a^x بتتكتب بدلالة الأسّية: a^x = e^{x·ln a}، بشرط a > 0.', f: 'a^x = e^{x·ln a}' },
-        { label: 'propriétés', ar: 'الضرب بيجمع الأسس، والقسمة بتطرحها، وأسّ الأسّ بيضرب فيها.', f: 'e^{a+b} = e^a·e^b ; e^{a−b} = e^a/e^b ; (e^a)^n = e^{na}' },
-        { label: 'dérivée', ar: 'مشتقة الأسّية تبع دالة داخلية هي المشتقة مضروبة بالدالة نفسها، ومشتقة a^x هي ln a مضروب بـ a^x.', f: '(e^u)′ = u′·e^u ; (a^x)′ = ln a · a^x' }
+        { label: 'définition', fr: "La fonction exponentielle est définie sur ℝ, toujours positive, et vaut 1 en 0.", ar: 'الدالة الأسّية e^x معرّفة على كل الأعداد وموجبة دايماً، وقيمتها عند الصفر واحد.', f: 'e^0 = 1' },
+        { label: 'puissances', fr: "Toute puissance aˣ s'écrit avec l'exponentielle : aˣ = e^{x·ln a}, avec a > 0.", ar: 'كل قوة a^x بتتكتب بدلالة الأسّية: a^x = e^{x·ln a}، بشرط a > 0.', f: 'a^x = e^{x·ln a}' },
+        { label: 'propriétés', fr: "Le produit additionne les exposants, le quotient les soustrait, une puissance d'exposant multiplie.", ar: 'الضرب بيجمع الأسس، والقسمة بتطرحها، وأسّ الأسّ بيضرب فيها.', f: 'e^{a+b} = e^a·e^b ; e^{a−b} = e^a/e^b ; (e^a)^n = e^{na}' },
+        { label: 'dérivée', fr: "La dérivée de e^u est u′·e^u, et celle de aˣ est ln a · aˣ.", ar: 'مشتقة الأسّية تبع دالة داخلية هي المشتقة مضروبة بالدالة نفسها، ومشتقة a^x هي ln a مضروب بـ a^x.', f: '(e^u)′ = u′·e^u ; (a^x)′ = ln a · a^x' }
       ],
       formulas: [
         { e: 'e^{a+b} = e^a·e^b', n: 'produit' },
@@ -1651,10 +1651,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-denombrement', name: 'Dénombrement', fr: 'العدّ والترتيب',
       branches: ['ES'], video: 'axlEU8cFuHY', order: 7, orderES: 7,
       sections: [
-        { label: 'principe multiplicatif', ar: 'إذا كان في اختيار أول بـ n طريقة واختيار تاني بـ m طريقة، فمجموع الطرق للسوا سوا هو n × m.', f: '' },
-        { label: 'arrangements', ar: 'الترتيب بيهمّ: عدد الطرق لاختيار p عنصر من n عنصر بالترتيب.', f: 'A(n,p) = n!/(n−p)!' },
-        { label: 'combinaisons', ar: 'الترتيب ما بيهمّ: عدد المجموعات الجزئية اللي فيها p عنصر من n.', f: 'C(n,p) = n!/(p!(n−p)!)' },
-        { label: 'binôme', ar: 'نشر (a + b)ⁿ بيجي من معاملات نيوتن، وكل حدّ فيه معامل C(n,k).', f: '(a+b)ⁿ = Σ C(n,k)·aᵏ·bⁿ⁻ᵏ' }
+        { label: 'principe multiplicatif', fr: "Si un premier choix offre n possibilités et un second m possibilités, l'ensemble des deux offre n × m possibilités.", ar: 'إذا كان في اختيار أول بـ n طريقة واختيار تاني بـ m طريقة، فمجموع الطرق للسوا سوا هو n × m.', f: '' },
+        { label: 'arrangements', fr: "L'ordre compte : nombre de façons de choisir p éléments parmi n en les ordonnant.", ar: 'الترتيب بيهمّ: عدد الطرق لاختيار p عنصر من n عنصر بالترتيب.', f: 'A(n,p) = n!/(n−p)!' },
+        { label: 'combinaisons', fr: "L'ordre ne compte pas : nombre de sous-ensembles de p éléments parmi n.", ar: 'الترتيب ما بيهمّ: عدد المجموعات الجزئية اللي فيها p عنصر من n.', f: 'C(n,p) = n!/(p!(n−p)!)' },
+        { label: 'binôme', fr: "Le développement de (a + b)ⁿ vient des coefficients du binôme ; chaque terme porte un coefficient C(n,k).", ar: 'نشر (a + b)ⁿ بيجي من معاملات نيوتن، وكل حدّ فيه معامل C(n,k).', f: '(a+b)ⁿ = Σ C(n,k)·aᵏ·bⁿ⁻ᵏ' }
       ],
       formulas: [
         { e: 'A(n,p) = n!/(n−p)!', n: 'arrangements' },
