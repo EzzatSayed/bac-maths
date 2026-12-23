@@ -755,6 +755,9 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 /* النص الفرنسي بالملخّص: من اليسار لليمين متل ما بينقرا */
 .sum-body p.fr{text-align:left;direction:ltr}
 
+.chip.soon{background:var(--fill-2);border:1px solid var(--ch-line);color:var(--c-ink);display:inline-block;margin-bottom:8px}
+.novid p{margin:0}
+
 </style>
 </head>
 <body class="rtl">
@@ -792,6 +795,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       objectives: 'Objectifs', objectivesIntro: 'بهالدرس بتتعلّم:',
       workedExample: 'Exemple corrigé', prevLesson: 'Leçon précédente', nextLesson: 'Leçon suivante',
       noVideo: 'الدرس المرئي لهالفصل بينضاف قريباً. الملخّص والصيغ والتمارين جاهزين تحت.',
+    soon: 'Bientôt',
       tutorAsk: 'Demander au tuteur', tutorPlaceholder: 'Écrivez votre question…',
       tutorHello: 'أهلين. أنا معك بهالفصل. بتقدر تسألني عن أي شي بالدرس، أو تحكيلي وين وقفت وبقلك من وين تكمّل.',
       tutorOnSection: 'إنت واقف على قسم',
@@ -1310,7 +1314,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     },
     {
       id: 'va', name: 'Variable aléatoire', fr: 'المتغيّر العشوائي',
-      branches: ['SV', 'GS'], video: '-DLS9aBXmZk', order: 10, orderGS: 9.2, orderSV: 8.2,
+      branches: ['SV', 'GS'], video: '-DLS9aBXmZk', videoGS: 'ItI6ar3pWbE', videoSV: '-DLS9aBXmZk', order: 10, orderGS: 9.2, orderSV: 8.2,
       sections: [
         { label: 'définition', fr: "Une variable aléatoire associe un nombre à chaque issue ; sa loi donne la probabilité de chaque valeur.", ar: 'بيربط كل نتيجة برقم، وقانون probabilité بيعطي لكل valeur احتمالها.', f: 'P(X = xᵢ) = pᵢ' },
         { label: 'espérance', fr: "Moyenne à long terme : chaque valeur multipliée par sa probabilité, puis la somme.", ar: 'هو المعدّل على المدى الطويل: كل valeur مضروبة بـاحتمالها، ومجموعهن.', f: 'E(X) = Σ xᵢ·pᵢ' },
@@ -3655,20 +3659,21 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '</ul></div>';
 
     // lesson
-    var playing = state.play[ch.id] && !!ch.video;
+    var vid = (state.branch && ch['video' + state.branch]) || ch.video;
+    var playing = state.play[ch.id] && !!vid;
     html += '<div class="card"><h3>' + t('lesson') + '</h3>';
-    if (!ch.video) {
-      html += '<div class="novid">' + t('noVideo') + '</div>';
+    if (!vid) {
+      html += '<div class="novid"><span class="chip soon">' + t('soon') + '</span><p>' + t('noVideo') + '</p></div>';
     } else if (playing) {
-      html += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + ch.video + '?rel=0&autoplay=1" title="' + ch.name + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+      html += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&autoplay=1" title="' + ch.name + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
     } else {
       html += '<button class="video" onclick="APP.play(\'' + ch.id + '\')" aria-label="' + t('play') + '">' +
-        '<img class="poster" src="https://i.ytimg.com/vi/' + ch.video + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+        '<img class="poster" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
         '</button>';
     }
     html += '<div class="video-meta">' +
-      (ch.video ? ((playing ? '' : '<button class="playbtn" onclick="APP.play(\'' + ch.id + '\')">▶ ' + t('play') + '</button>') +
-        '<span>من قناة Maths بلا عقدة — Bac</span><a href="https://www.youtube.com/watch?v=' + ch.video + '" target="_blank" rel="noopener">' + t('openYoutube') + '</a>') : '') +
+      (vid ? ((playing ? '' : '<button class="playbtn" onclick="APP.play(\'' + ch.id + '\')">▶ ' + t('play') + '</button>') +
+        '<span>من قناة Maths بلا عقدة — Bac</span><a href="https://www.youtube.com/watch?v=' + vid + '" target="_blank" rel="noopener">' + t('openYoutube') + '</a>') : '') +
       '</div></div>';
 
     // worked example — same slot in every lesson
