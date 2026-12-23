@@ -795,6 +795,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       objectives: 'Objectifs', objectivesIntro: 'بهالدرس بتتعلّم:',
       workedExample: 'Exemple corrigé', prevLesson: 'Leçon précédente', nextLesson: 'Leçon suivante',
       noVideo: 'الدرس المرئي لهالفصل بينضاف قريباً. الملخّص والصيغ والتمارين جاهزين تحت.',
+      noExercises: 'تمارين هالفصل بينضافوا مع الدرس المرئي. الملخّص والصيغ جاهزين فوق.',
     soon: 'Bientôt',
       tutorAsk: 'Demander au tuteur', tutorPlaceholder: 'Écrivez votre question…',
       tutorHello: 'أهلين. أنا معك بهالفصل. بتقدر تسألني عن أي شي بالدرس، أو تحكيلي وين وقفت وبقلك من وين تكمّل.',
@@ -1210,7 +1211,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   var CHAPTERS = [
     {
-      id: 'ln', name: 'Fonction logarithme népérien', fr: 'اللوغاريتم النيبيري',
+      id: 'ln', name: 'Fonctions logarithmes', fr: 'اللوغاريتم النيبيري',
       branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', order: 4, orderGS: 5, orderSV: 4,
       sections: [
         { label: 'définition', ar: "Réciproque de la fonction exponentielle, définie sur ]0 ; +∞[ : ln x = y ⟺ x = e^y.", f: '' },
@@ -1228,7 +1229,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       families: [{ g: 'deriveLnU', n: 2 }, { g: 'solveLn', n: 1 }, { g: 'limitLn', n: 1 }]
     },
     {
-      id: 'exp', name: 'Fonction exponentielle', fr: 'الدالة الأسّية',
+      id: 'exp', name: 'Fonction exponentielle', nameSV: 'Fonctions exponentielles', fr: 'الدالة الأسّية',
       branches: ['SV', 'GS'], video: 'NIpIW_PYQNs', order: 5, orderGS: 6, orderSV: 5,
       sections: [
         { label: 'définition', fr: "Fonction définie sur ℝ, strictement positive et jamais nulle ; sa valeur en 0 est 1.", ar: 'معرّفة على كل nombres، وموجبة دايماً، وما بتوصل للصفر. وقيمتها عند الصفر واحد.', f: 'e⁰ = 1' },
@@ -1246,7 +1247,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       families: [{ g: 'deriveExpU', n: 2 }, { g: 'solveExp', n: 1 }, { g: 'limitExp', n: 1 }]
     },
     {
-      id: 'int', name: 'Les intégrales', fr: 'التكامل',
+      id: 'int', name: 'Intégrale', nameSV: 'Intégrales', fr: 'التكامل',
       branches: ['SV', 'GS'], video: '_FM8Ao2_HnQ', order: 6, orderGS: 10, orderSV: 9,
       sections: [
         { label: 'définition', fr: "Une primitive F de f vérifie F′ = f : l'intégrale est l'opération réciproque de la dérivation.", ar: 'هي العملية réciproque تبع dérivation. إذا كانت dérivée تبع fonction هي f، منقول إنّ fonction هي primitive تبع f.', f: 'F′ = f' },
@@ -1264,7 +1265,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       families: [{ g: 'integralPoly', n: 2 }, { g: 'integralLn', n: 1 }, { g: 'defIntegral', n: 1 }]
     },
     {
-      id: 'tech', name: 'Méthodes d’intégration', fr: 'تقنيات التكامل',
+      id: 'tech', name: 'Techniques d’intégration', nameSV: 'Méthodes d’intégration', fr: 'تقنيات التكامل',
       branches: ['SV', 'GS'], video: "_4Rg6fImH6s", videoGS: 'B1xKzRs5IKg', videoSV: '_4Rg6fImH6s', order: 7, orderGS: 12, orderSV: 10,
       sections: [
         { label: 'idée', fr: "Quand l'intégrale n'est pas immédiate, on passe par un changement de variable ou une intégration par parties.", ar: 'لمّا intégrale ما بيكون مباشر، منستعمل changement de variable، أو intégration par parties.', f: '' },
@@ -1329,7 +1330,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       families: [{ g: 'esperance', n: 2 }, { g: 'variance', n: 1 }]
     },
     {
-      id: 'cont', name: 'Continuité et TVI', fr: 'الاستمرار ونظرية القيم المتوسّطة',
+      id: 'cont', name: 'Fonctions continues sur un intervalle', nameSV: 'Fonctions continues', fr: 'الاستمرار ونظرية القيم المتوسّطة',
       branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', videoGS: 'bmzJMRh-iOc', videoSV: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
       sections: [
         { label: 'continuité', fr: "f est continue en x₀ quand sa limite en ce point est sa valeur : la courbe ne se coupe pas.", ar: 'fonction continue بنقطة إذا كانت limite عندها هي valeur تبع fonction بنفس النقطة. يعني courbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
@@ -1343,7 +1344,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       families: [{ g: 'tvi', n: 2 }, { g: 'derivePoly', n: 1 }]
     },
     {
-      id: 'der2', name: 'Dérivée seconde et convexité', fr: 'المشتقّة الثانية والتقوّس',
+      id: 'der2', name: 'Dérivées secondes et d’ordre supérieur', fr: 'المشتقّة الثانية والتقوّس',
       branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', videoGS: 'pLj3LumlhDY', videoSV: 'IbIvvpH5h_w', order: 12, orderGS: 3, orderSV: 3,
       sections: [
         { label: 'définition', fr: "La dérivée seconde est la dérivée de f′ ; son signe renseigne sur la courbure de la courbe.", ar: 'هي dérivée première، وإشارتها بتحكيلنا عن تحدّب courbe.', f: '' },
@@ -1586,7 +1587,120 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     c.title = { ar: c.name, fr: c.fr, en: '' };
   });
 
-  global.CONTENT = { meta: META, chapters: CHAPTERS, branches: BRANCHES, questionBank: QUESTION_BANK, generators: GENERATORS };
+  // ── الفصول الخمسة اللي كانت ناقصة من لائحة CRDP 2025-2026 ───────────────────
+  CHAPTERS.push({
+    id: 'comb', name: 'Combinaisons', fr: 'التوافيق',
+    branches: ['SV', 'GS'], video: '', order: 7, orderGS: 7, orderSV: 6, families: [{ g: 'combinaison', n: 2 }],
+    sections: [
+      { label: 'définition', fr: "Une combinaison de p éléments parmi n est un sous-ensemble de p éléments choisis sans ordre et sans répétition : C(n,p) = n! / (p!(n − p)!).", ar: 'combinaison من p عنصر من أصل n هي مجموعة جزئية من p عنصر، بلا ترتيب وبلا تكرار، وعددها C(n,p) = n! / (p!(n − p)!).', f: 'C(n,p) = n! / (p!(n − p)!)' },
+      { label: 'propriétés', fr: "C(n,0) = C(n,n) = 1, et C(n,p) = C(n,n − p) : choisir p éléments revient à laisser de côté les n − p autres.", ar: 'C(n,0) = C(n,n) = 1، و C(n,p) = C(n,n − p): اختيار p عنصر متل ما نخلّي n − p برّا الاختيار.', f: 'C(n,p) = C(n,n − p)' },
+      { label: 'relation de Pascal', fr: "C(n,p) = C(n−1,p−1) + C(n−1,p) : un sous-ensemble contient un élément donné, ou ne le contient pas. C'est la construction du triangle de Pascal.", ar: 'C(n,p) = C(n−1,p−1) + C(n−1,p): كل مجموعة جزئية إما فيها عنصر معيّن أو ما فيها، ومن هون بينتبنى triangle de Pascal.', f: 'C(n,p) = C(n−1,p−1) + C(n−1,p)' },
+      { label: 'formule du binôme', fr: "Dans le développement de (a + b)ⁿ, le coefficient de a^{n−k} b^k est C(n,k).", ar: 'بنشر (a + b)ⁿ، معامل a^{n−k} b^k هو C(n,k).', f: '(a + b)ⁿ = Σ C(n,k) a^{n−k} b^k' },
+      { label: 'méthode', fr: "Si l'ordre compte on compte des arrangements, s'il ne compte pas on compte des combinaisons : on se demande toujours si deux choix formés des mêmes éléments sont le même choix.", ar: 'إذا الترتيب بيفرق منعدّ arrangements، وإذا ما بيفرق منعدّ combinaisons. السؤال دايمًا: اختيارين فيهم نفس العناصر بس بترتيب مختلف، هني نفس الاختيار؟', f: '' }
+    ],
+    formulas: [
+      { e: 'C(n,p) = n! / (p!(n − p)!)', n: 'définition' },
+      { e: 'C(n,p) = C(n,n − p)', n: 'symétrie' },
+      { e: 'C(n,p) = C(n−1,p−1) + C(n−1,p)', n: 'relation de Pascal' },
+      { e: '(a + b)ⁿ = Σ C(n,k) a^{n−k} b^k', n: 'formule du binôme' }
+    ]
+  });
+
+  CHAPTERS.push({
+    id: 'prop-int', name: "Propriétés de l'intégrale", fr: 'خصائص التكامل',
+    branches: ['GS'], video: '', order: 11, orderGS: 11, families: [{ g: 'defIntegral', n: 2 }, { g: 'averageValue', n: 1 }],
+    sections: [
+      { label: 'linéarité', fr: "L'intégrale est linéaire : l'intégrale d'une somme est la somme des intégrales, et une constante multiplicative sort de l'intégrale.", ar: 'التكامل خطّي: تكامل المجموع = مجموع التكاملات، والثابت المضروب بيطلع برّا التكامل.', f: '∫(αf + βg) = α∫f + β∫g' },
+      { label: 'relation de Chasles', fr: "On peut couper l'intervalle : intégrer de a à b puis de b à c donne le même résultat que d'un seul coup de a à c.", ar: 'منقدر نقسّم المجال: التكامل من a لـ b بعدين من b لـ c بيعطي نفس نتيجة التكامل من a لـ c مباشرة.', f: '∫ₐᵇ f + ∫_b^c f = ∫ₐ^c f' },
+      { label: 'positivité et ordre', fr: "Une fonction positive a une intégrale positive ; si f ≤ g sur l'intervalle, l'intégrale de f est inférieure ou égale à celle de g.", ar: 'fonction موجبة تكاملها موجب، وإذا f ≤ g على المجال فتكامل f أصغر أو يساوي تكامل g.', f: 'f ≤ g ⇒ ∫ₐᵇ f ≤ ∫ₐᵇ g' },
+      { label: 'inégalité de la moyenne', fr: "Si m ≤ f ≤ M sur [a ; b], l'intégrale est encadrée entre m(b − a) et M(b − a).", ar: 'إذا m ≤ f ≤ M على [a ; b]، التكامل محصور بين m(b − a) و M(b − a).', f: 'm(b − a) ≤ ∫ₐᵇ f ≤ M(b − a)' },
+      { label: 'valeur moyenne', fr: "La valeur moyenne de f sur [a ; b] est l'intégrale divisée par la longueur de l'intervalle.", ar: 'القيمة المتوسطة تبع f على [a ; b] هي التكامل مقسوم على طول المجال.', f: 'μ = (1/(b − a)) ∫ₐᵇ f' }
+    ],
+    formulas: [
+      { e: '∫(αf + βg) = α∫f + β∫g', n: 'linéarité' },
+      { e: '∫ₐᵇ f + ∫_b^c f = ∫ₐ^c f', n: 'relation de Chasles' },
+      { e: 'f ≤ g ⇒ ∫ₐᵇ f ≤ ∫ₐᵇ g', n: 'ordre' },
+      { e: 'm(b − a) ≤ ∫ₐᵇ f ≤ M(b − a)', n: 'inégalité de la moyenne' },
+      { e: 'μ = (1/(b − a)) ∫ₐᵇ f', n: 'valeur moyenne' }
+    ]
+  });
+
+  CHAPTERS.push({
+    id: 'hom', name: 'Homothéties', fr: 'التحاكي',
+    branches: ['GS'], video: '', order: 17, orderGS: 17, families: [],
+    sections: [
+      { label: 'définition', fr: "L'homothétie de centre Ω et de rapport k (k ≠ 0) associe à tout point M le point M′ tel que le vecteur ΩM′ soit k fois le vecteur ΩM.", ar: 'homothétie بمركز Ω ونسبة k (k ≠ 0) بتربط كل نقطة M بنقطة M′ بحيث الشعاع ΩM′ = k × الشعاع ΩM.', f: 'ΩM′ = k ΩM' },
+      { label: 'propriétés', fr: "Elle conserve l'alignement, les milieux et les angles ; une droite qui ne passe pas par Ω a pour image une droite parallèle, et un cercle de rayon r a pour image un cercle de rayon |k| r.", ar: 'بتحافظ على الاستقامة والمنتصفات والزوايا؛ droite ما بتمرّ بـ Ω صورتها droite موازية، ودائرة نصف قطرها r صورتها دائرة نصف قطرها |k| r.', f: 'r′ = |k| r' },
+      { label: 'point fixe', fr: "Le centre Ω est le seul point fixe : h(Ω) = Ω.", ar: 'المركز Ω هو النقطة الثابتة الوحيدة.', f: 'h(Ω) = Ω' },
+      { label: 'écriture complexe', fr: "Dans le plan complexe, avec ω l'affixe de Ω et k réel, l'image de M d'affixe z a pour affixe z′ = ω + k(z − ω).", ar: 'بمستوى الأعداد العقدية، إذا ω لاحقة Ω و k عدد حقيقي، صورة M ذات اللاحقة z هي z′ = ω + k(z − ω).', f: 'z′ − ω = k(z − ω)' },
+      { label: 'cas particuliers', fr: "k = 1 donne l'identité, k = −1 la symétrie centrale de centre Ω, et |k| est le rapport d'agrandissement ou de réduction des longueurs.", ar: 'k = 1 بيعطي التطابق، k = −1 التناظر المركزي بمركز Ω، و |k| هو معامل التكبير أو التصغير للأطوال.', f: 'k = −1 ⇒ symétrie centrale' }
+    ],
+    formulas: [
+      { e: 'ΩM′ = k ΩM', n: 'définition' },
+      { e: 'z′ − ω = k(z − ω)', n: 'écriture complexe' },
+      { e: 'r′ = |k| r', n: "image d'un cercle" },
+      { e: 'k = −1 ⇒ symétrie centrale de centre Ω', n: 'cas particulier' }
+    ]
+  });
+
+  CHAPTERS.push({
+    id: 'sim', name: 'Similitudes planes directes', fr: 'التشابهات المستوية المباشرة',
+    branches: ['GS'], video: '', order: 18, orderGS: 18, families: [],
+    sections: [
+      { label: 'définition', fr: "Une similitude plane directe multiplie les distances par un même nombre k > 0 et conserve les angles orientés.", ar: 'similitude مستوية مباشرة هي تحويل بيضرب المسافات بمعامل ثابت k > 0 وبيحافظ على الزوايا الموجّهة.', f: 'M′N′ = k · MN' },
+      { label: 'écriture complexe', fr: "Toute similitude directe s'écrit z′ = a z + b avec a et b complexes et a ≠ 0 ; son rapport est |a| et son angle est arg a.", ar: 'كل similitude مباشرة بتنكتب z′ = a z + b حيث a و b عقديان و a ≠ 0؛ نسبتها |a| وزاويتها arg a.', f: 'z′ = a z + b, a ≠ 0' },
+      { label: 'classification', fr: "a = 1 : translation de vecteur b ; a réel non nul différent de 1 : homothétie de rapport a ; |a| = 1 et a ≠ 1 : rotation d'angle arg a ; sinon composée d'une homothétie et d'une rotation de même centre.", ar: 'إذا a = 1 فهي إزاحة شعاعها b؛ إذا a حقيقي غير معدوم ومخالف 1 فهي homothétie نسبتها a؛ إذا |a| = 1 و a ≠ 1 فهي دوران زاويته arg a؛ وإلا فهي تركيب homothétie ودوران بنفس المركز.', f: 'a = 1 ⇒ translation' },
+      { label: 'centre', fr: "Si a ≠ 1, la similitude a un unique point fixe ω, son centre, solution de ω = a ω + b.", ar: 'إذا a ≠ 1، للتشابه نقطة ثابتة وحيدة ω هي مركزه، حلّ ω = a ω + b.', f: 'ω = b / (1 − a)' },
+      { label: 'propriétés', fr: "Une similitude directe transforme une droite en droite et un cercle en cercle ; elle conserve les rapports de distances et les angles orientés.", ar: 'التشابه المباشر بيحوّل droite لـ droite ودائرة لـ دائرة، وبيحافظ على نسب المسافات والزوايا الموجّهة.', f: '' }
+    ],
+    formulas: [
+      { e: 'z′ = a z + b', n: 'écriture complexe' },
+      { e: 'rapport = |a| ; angle = arg a', n: 'rapport et angle' },
+      { e: 'ω = b / (1 − a)', n: 'centre (a ≠ 1)' }
+    ]
+  });
+
+  CHAPTERS.push({
+    id: 'formes', name: 'Formes complexes', fr: 'الأشكال العقدية للتحويلات',
+    branches: ['GS'], video: '', order: 19, orderGS: 19, families: [],
+    sections: [
+      { label: 'translation', fr: "La translation de vecteur d'affixe b s'écrit z′ = z + b : elle ajoute le même nombre complexe à toutes les affixes.", ar: 'الإزاحة اللي شعاعها لاحقته b بتنكتب z′ = z + b: بتزيد نفس العدد العقدي على كل اللواحق.', f: 'z′ = z + b' },
+      { label: 'homothétie et rotation', fr: "Une homothétie de centre ω et de rapport k réel s'écrit z′ − ω = k(z − ω) ; une rotation de centre ω et d'angle θ s'écrit z′ − ω = e^{iθ}(z − ω).", ar: 'homothétie بمركز ω ونسبة حقيقية k بتنكتب z′ − ω = k(z − ω)؛ والدوران بمركز ω وزاوية θ بينكتب z′ − ω = e^{iθ}(z − ω).', f: 'z′ − ω = e^{iθ}(z − ω)' },
+      { label: 'symétrie centrale', fr: "La symétrie centrale de centre ω s'écrit z′ − ω = −(z − ω) : c'est l'homothétie de rapport −1.", ar: 'التناظر المركزي بمركز ω بينكتب z′ − ω = −(z − ω)، وهو homothétie نسبتها −1.', f: 'z′ − ω = −(z − ω)' },
+      { label: 'lire une transformation', fr: "Devant z′ = a z + b on compare avec les formes connues : a = 1 translation, a réel homothétie, |a| = 1 rotation, sinon similitude directe de rapport |a| et d'angle arg a.", ar: 'قدّام z′ = a z + b منقارن مع الأشكال المعروفة: a = 1 إزاحة، a حقيقي homothétie، |a| = 1 دوران، وإلا similitude مباشرة نسبتها |a| وزاويتها arg a.', f: 'z′ = a z + b' },
+      { label: 'méthode', fr: "On écrit ω puis z − ω, on met le coefficient en facteur, et on lit son module et son argument : c'est le rapport et l'angle.", ar: 'منكتب ω بعدين z − ω، منطلّع المعامل عامل مشترك، ومنقرأ module و argument تبعه: هني النسبة والزاوية.', f: '' }
+    ],
+    formulas: [
+      { e: 'z′ = z + b', n: 'translation' },
+      { e: 'z′ − ω = e^{iθ}(z − ω)', n: 'rotation' },
+      { e: 'z′ − ω = k(z − ω)', n: 'homothétie' },
+      { e: 'z′ − ω = −(z − ω)', n: 'symétrie centrale' }
+    ]
+  });
+
+  // ── لائحة CRDP 2025-2026 (وثيقة الامتحانات الرسمية): الترتيب الرسمي لكل فرع.
+  // كل فصل مش عاللائحة بينحفظ بالكود (c.parked) وما بينعرض عالموقع أبداً.
+  var PROGRAMME = {
+    GS: ['cont', 'recip', 'calcul-diff', 'der2', 'ln', 'exp', 'comb', 'prob', 'va', 'int', 'prop-int', 'tech', 'app',
+      'cplx-mod', 'cplx-exp', 'cplx-geo', 'hom', 'sim', 'formes'],
+    SV: ['cont', 'recip', 'der2', 'ln', 'exp', 'comb', 'prob', 'va', 'int', 'tech', 'app']
+  };
+  function applyProgramme(list) {
+    (list || []).forEach(function (c) {
+      var keep = (c.branches || []).filter(function (b) {
+        return b === 'ES' || (PROGRAMME[b] && PROGRAMME[b].indexOf(c.id) > -1);
+      });
+      if (!keep.length) { c.parked = true; return; }
+      c.parked = false;
+      c.branches = keep;
+      if (keep.indexOf('GS') > -1) c.orderGS = PROGRAMME.GS.indexOf(c.id) + 1;
+      if (keep.indexOf('SV') > -1) c.orderSV = PROGRAMME.SV.indexOf(c.id) + 1;
+      c.order = Math.min(c.orderGS || 99, c.orderSV || 99);
+    });
+  }
+  applyProgramme(CHAPTERS);
+
+  global.CONTENT = { meta: META, chapters: CHAPTERS, branches: BRANCHES, questionBank: QUESTION_BANK, generators: GENERATORS, programme: PROGRAMME, applyProgramme: applyProgramme };
 })(window);
 /* محتوى فرع الاجتماع والاقتصاد (ES): الفصول السبعة الرسمية بحسب لائحة CRDP 2025-2026 */
 (function (global) {
@@ -3426,6 +3540,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
           if (j.branches) window.CONTENT.branches = j.branches;
           if (j.questionBank) window.CONTENT.questionBank = j.questionBank;
           if (j.generators) window.CONTENT.generators = j.generators;
+          if (window.CONTENT.applyProgramme) window.CONTENT.applyProgramme(window.CONTENT.chapters);
           window.BAC_CONTENT_SOURCE = 'remote';
         }
       }
@@ -3559,9 +3674,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var o = c['order' + b];
     return (typeof o === 'number') ? o : c.order;
   }
-  function chaptersFor(b) { return C.chapters.filter(function (c) { return c.branches.indexOf(b) >= 0; }).sort(function (x, y) { return orderOf(x, b) - orderOf(y, b); }); }
-  function titleOf(c) { return c.name || (c.title && (c.title.fr || c.title.ar)) || ''; }
-  function chapterById(id) { for (var i = 0; i < C.chapters.length; i++) if (C.chapters[i].id === id) return C.chapters[i]; return null; }
+  function chaptersFor(b) { return C.chapters.filter(function (c) { return !c.parked && c.branches.indexOf(b) >= 0; }).sort(function (x, y) { return orderOf(x, b) - orderOf(y, b); }); }
+  function nameOf(c) { return (c['name' + state.branch]) || c.name || (c.title && (c.title.fr || c.title.ar)) || ''; }
+  function titleOf(c) { return nameOf(c); }
+  function chapterById(id) { for (var i = 0; i < C.chapters.length; i++) if (C.chapters[i].id === id && !C.chapters[i].parked) return C.chapters[i]; return null; }
   function currentChapter() { var m = (location.hash || '').match(/#\/c\/([a-z0-9-]+)/i); return m ? chapterById(m[1]) : null; }
 
   function ring(pct) {
@@ -3592,7 +3708,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '<div class="kicker">' + t('kicker') + '</div>' +
       '<h1>' + t('heroTitle') + '</h1>' +
       '<p>' + t('heroText') + '</p>' +
-      '<button class="cta" onclick="location.hash=\'#/c/' + next.id + '\'">Commencer par « ' + next.name + ' » <span style="opacity:.6">←</span></button>' +
+      '<button class="cta" onclick="location.hash=\'#/c/' + next.id + '\'">Commencer par « ' + nameOf(next) + ' » <span style="opacity:.6">←</span></button>' +
       '<div class="trust"><span><i>✓</i> ' + t('trust1') + '</span><span><i>✓</i> ' + t('trust2') + '</span><span><i>✓</i> ' + t('trust3') + '</span></div>' +
       '</div></div>';
 
@@ -3620,6 +3736,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   }
 
   function newQuestion(ch) {
+    if (!ch.families || !ch.families.length) return null;
     var fam = ch.families[Math.floor(Math.random() * ch.families.length)];
     var fn = GEN[fam.g]; if (!fn) return null;
     var inst = fn(); inst.family = fam.g;
@@ -3648,7 +3765,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var inst = SCR ? null : instFor(ch);
     var html = topBar(true) + '<div class="wrap">';
     html += '<div class="crumb"><a href="#/">' + t('chapters') + '</a> / ' + C.branches[state.branch].short + ' / ' + ch.name + '</div>';
-    html += '<h1 class="title">' + ch.name + '</h1>';
+    html += '<h1 class="title">' + nameOf(ch) + '</h1>';
     html += '<div class="jump"><button class="btn" onclick="APP.jumpPractice()">' + t('jumpPractice') + '</button></div>';
 
     // objectives — same slot in every lesson, built from the chapter's own sections
@@ -3665,7 +3782,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (!vid) {
       html += '<div class="novid"><span class="chip soon">' + t('soon') + '</span><p>' + t('noVideo') + '</p></div>';
     } else if (playing) {
-      html += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&autoplay=1" title="' + ch.name + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+      html += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&autoplay=1" title="' + nameOf(ch) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
     } else {
       html += '<button class="video" onclick="APP.play(\'' + ch.id + '\')" aria-label="' + t('play') + '">' +
         '<img class="poster" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
@@ -3687,6 +3804,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       if (wex) {
         html += '<p class="qtext">' + promptify(wex.prompt) + '</p>' +
           '<ol class="wex-sol">' + (wex.steps || []).map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol>';
+      } else {
+        html += '<div class="novid"><span class="chip soon">' + t('soon') + '</span><p>' + t('noExercises') + '</p></div>';
       }
     }
     html += '</div>';
@@ -3708,7 +3827,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     html += '</div></div>';
 
     // practice
-    if (SCR) { html += scriptedCard(ch, SCR); } else {
+    if (SCR) { html += scriptedCard(ch, SCR); } else if (!inst) {
+      html += '<div class="board"><div class="qhead"><span class="tag">' + t('exerciseSet') + '</span></div>' +
+        '<div class="novid"><span class="chip soon">' + t('soon') + '</span><p>' + t('noExercises') + '</p></div></div>';
+    } else {
     html += '<div class="board"><div class="qhead"><span class="tag">' + t('exerciseSet') + '</span><span class="n" id="qcount"></span></div>' +
       '<p class="qtext" id="qtext">' + promptify(inst.prompt) + '</p>';
     if (inst.kind === 'choice') {
@@ -3747,8 +3869,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var prev = at > 0 ? list[at - 1] : null;
     var nxt = (at >= 0 && at < list.length - 1) ? list[at + 1] : null;
     html += '<div class="lnav">' +
-      (prev ? '<a class="btn ghost lnav-prev" href="#/c/' + prev.id + '">→ ' + t('prevLesson') + ': ' + prev.name + '</a>' : '<span class="lnav-gap"></span>') +
-      (nxt ? '<a class="btn ghost lnav-next" href="#/c/' + nxt.id + '">' + t('nextLesson') + ': ' + nxt.name + ' ←</a>' : '<span class="lnav-gap"></span>') +
+      (prev ? '<a class="btn ghost lnav-prev" href="#/c/' + prev.id + '">→ ' + t('prevLesson') + ': ' + nameOf(prev) + '</a>' : '<span class="lnav-gap"></span>') +
+      (nxt ? '<a class="btn ghost lnav-next" href="#/c/' + nxt.id + '">' + t('nextLesson') + ': ' + nameOf(nxt) + ' ←</a>' : '<span class="lnav-gap"></span>') +
       '</div>';
     html += '<div class="foot"><a href="#/">' + t('allChapters') + '</a></div></div>';
     app.innerHTML = html;
