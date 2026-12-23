@@ -6,10 +6,11 @@
 <title>Maths Bac — cours, exercices et tuteur qui nomme l’erreur</title>
 <meta name="description" content="منصّة مجانية لـ mathématiques البكالوريا اللبنانية (GS و SV): cours بالفيديو، résumés بالدارجة مع المصطلحات الفرنسية، exercices مولّدة ومصحّحة بمحرّك رياضي، وتuteur يشرح ويسمّي l’erreur.">
 <meta name="theme-color" content="#14161F">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="radical-favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="radical-favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="radical-favicon-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="radical-favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="radical-apple-touch-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maths Bac">
@@ -749,7 +750,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ar: {
       brand: 'Maths Bac', brandSub: 'MATHS · BAC',
       kicker: 'Bac Libanais · Mathématiques',
-      heroTitle: 'الرياضيات للباك،<br><span class="u">فصل فصل<svg viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M2 5.5C40 2.2 90 1.6 198 4.6" stroke="#E7B45A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/></svg></span> وبلا عقدة.',
+      heroTitle: 'Maths Bac<br><span class="u">فصل بلا عقدة<svg viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M2 5.5C40 2.2 90 1.6 198 4.6" stroke="#E7B45A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/></svg></span>',
       heroText: 'الدرس بالفيديو، الملخّص بالدارجة مع المصطلحات الفرنسية، تمرين مولّد ومصحّح بمحرّك رياضي، ومدرّس بيسمّي الغلطة.',
       startFrom: 'ابدأ من', trust1: 'Sans inscription', trust2: 'Sans paiement', trust3: 'Moteur, pas devinette',
       chapters: 'Chapitres', done: 'terminé', back: 'Chapitres',
@@ -3692,7 +3693,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   function renderMsg(m) {
     if (m.who === 'me') return '<div class="msg me">' + esc(m.text) + '</div>';
-    var html = '<div class="msg bot"><span class="name"><img class="ava" src="mark-face-256.png" alt="" width="18" height="18">' + t('tutor') + '</span>';
+    var html = '<div class="msg bot"><span class="name"><img class="ava" src="radical-tightcrop-cream-128.png" alt="" width="18" height="18">' + t('tutor') + '</span>';
     if (m.badge) html += '<span class="badge ' + (m.ok ? 'ok' : '') + '">' + m.badge + '</span>';
     html += m.text;
     if (m.steps && m.steps.length) html += '<ol>' + m.steps.map(function (s) { return '<li>' + mathify(s) + '</li>'; }).join('') + '</ol>';
