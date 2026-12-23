@@ -295,59 +295,62 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 /* ═══ design pass: كل فصل إله هوية لون، والأساس أخضر و كريمي ═══ */
 /* لون الفصل: نسخة فاتحة مخصّصة للخلفية البيضاء (كلها فوق 4.5:1) */
 body{--ch:var(--c-accent);--ch-soft:var(--accent-soft);--ch-line:var(--accent-edge)}
+[data-ch="ln"]{--ch:#AA2525;--ch-soft:rgba(170,37,37,.10);--ch-line:rgba(170,37,37,.30)}
+[data-ch="exp"]{--ch:#673017;--ch-soft:rgba(103,48,23,.10);--ch-line:rgba(103,48,23,.30)}
+[data-ch="int"]{--ch:#74531A;--ch-soft:rgba(116,83,26,.10);--ch-line:rgba(116,83,26,.30)}
+[data-ch="tech"]{--ch:#43410F;--ch-soft:rgba(67,65,15,.10);--ch-line:rgba(67,65,15,.30)}
+[data-ch="app"]{--ch:#4D6115;--ch-soft:rgba(77,97,21,.10);--ch-line:rgba(77,97,21,.30)}
+[data-ch="prob"]{--ch:#274710;--ch-soft:rgba(39,71,16,.10);--ch-line:rgba(39,71,16,.30)}
+[data-ch="va"]{--ch:#1F6717;--ch-soft:rgba(31,103,23,.10);--ch-line:rgba(31,103,23,.30)}
+[data-ch="cont"]{--ch:#10491C;--ch-soft:rgba(16,73,28,.10);--ch-line:rgba(16,73,28,.30)}
+[data-ch="der2"]{--ch:#166540;--ch-soft:rgba(22,101,64,.10);--ch-line:rgba(22,101,64,.30)}
+[data-ch="recip"]{--ch:#10473F;--ch-soft:rgba(16,71,63,.10);--ch-line:rgba(16,71,63,.30)}
+[data-ch="cplx-mod"]{--ch:#18616F;--ch-soft:rgba(24,97,111,.10);--ch-line:rgba(24,97,111,.30)}
+[data-ch="cplx-exp"]{--ch:#174268;--ch-soft:rgba(23,66,104,.10);--ch-line:rgba(23,66,104,.30)}
+[data-ch="cplx-geo"]{--ch:#2C4DC8;--ch-soft:rgba(44,77,200,.10);--ch-line:rgba(44,77,200,.30)}
+[data-ch="calcul-diff"]{--ch:#3426AB;--ch-soft:rgba(52,38,171,.10);--ch-line:rgba(52,38,171,.30)}
+[data-ch="eqd1"]{--ch:#722DCF;--ch-soft:rgba(114,45,207,.10);--ch-line:rgba(114,45,207,.30)}
+[data-ch="eqd2"]{--ch:#641C7D;--ch-soft:rgba(100,28,125,.10);--ch-line:rgba(100,28,125,.30)}
+[data-ch="trigrecip"]{--ch:#992292;--ch-soft:rgba(153,34,146,.10);--ch-line:rgba(153,34,146,.30)}
+[data-ch="plans"]{--ch:#741952;--ch-soft:rgba(116,25,82,.10);--ch-line:rgba(116,25,82,.30)}
+[data-ch="parall"]{--ch:#A6254E;--ch-soft:rgba(166,37,78,.10);--ch-line:rgba(166,37,78,.30)}
+[data-ch="es-stat2var"]{--ch:#AA2525;--ch-soft:rgba(170,37,37,.10);--ch-line:rgba(170,37,37,.30)}
+[data-ch="es-rationnelles"]{--ch:#673017;--ch-soft:rgba(103,48,23,.10);--ch-line:rgba(103,48,23,.30)}
+[data-ch="es-derivation"]{--ch:#74531A;--ch-soft:rgba(116,83,26,.10);--ch-line:rgba(116,83,26,.30)}
+[data-ch="es-eco"]{--ch:#43410F;--ch-soft:rgba(67,65,15,.10);--ch-line:rgba(67,65,15,.30)}
+[data-ch="es-ln"]{--ch:#4D6115;--ch-soft:rgba(77,97,21,.10);--ch-line:rgba(77,97,21,.30)}
+[data-ch="es-exp-puiss"]{--ch:#274710;--ch-soft:rgba(39,71,16,.10);--ch-line:rgba(39,71,16,.30)}
+[data-ch="es-denombrement"]{--ch:#1F6717;--ch-soft:rgba(31,103,23,.10);--ch-line:rgba(31,103,23,.30)}
+
+[data-theme="dark"] [data-ch="ln"]{--ch:#E98181;--ch-soft:rgba(233,129,129,.18);--ch-line:rgba(233,129,129,.46)}
+[data-theme="dark"] [data-ch="exp"]{--ch:#EDB49A;--ch-soft:rgba(237,180,154,.18);--ch-line:rgba(237,180,154,.46)}
+[data-theme="dark"] [data-ch="int"]{--ch:#D29225;--ch-soft:rgba(210,146,37,.18);--ch-line:rgba(210,146,37,.46)}
+[data-theme="dark"] [data-ch="tech"]{--ch:#CEC624;--ch-soft:rgba(206,198,36,.18);--ch-line:rgba(206,198,36,.46)}
+[data-theme="dark"] [data-ch="app"]{--ch:#86AB1E;--ch-soft:rgba(134,171,30,.18);--ch-line:rgba(134,171,30,.46)}
+[data-theme="dark"] [data-ch="prob"]{--ch:#71D826;--ch-soft:rgba(113,216,38,.18);--ch-line:rgba(113,216,38,.46)}
+[data-theme="dark"] [data-ch="va"]{--ch:#30B720;--ch-soft:rgba(48,183,32,.18);--ch-line:rgba(48,183,32,.46)}
+[data-theme="dark"] [data-ch="cont"]{--ch:#3CDD5D;--ch-soft:rgba(60,221,93,.18);--ch-line:rgba(60,221,93,.46)}
+[data-theme="dark"] [data-ch="der2"]{--ch:#20B56F;--ch-soft:rgba(32,181,111,.18);--ch-line:rgba(32,181,111,.46)}
+[data-theme="dark"] [data-ch="recip"]{--ch:#26D8BC;--ch-soft:rgba(38,216,188,.18);--ch-line:rgba(38,216,188,.46)}
+[data-theme="dark"] [data-ch="cplx-mod"]{--ch:#23ADC7;--ch-soft:rgba(35,173,199,.18);--ch-line:rgba(35,173,199,.46)}
+[data-theme="dark"] [data-ch="cplx-exp"]{--ch:#9AC5ED;--ch-soft:rgba(154,197,237,.18);--ch-line:rgba(154,197,237,.46)}
+[data-theme="dark"] [data-ch="cplx-geo"]{--ch:#879BEA;--ch-soft:rgba(135,155,234,.18);--ch-line:rgba(135,155,234,.46)}
+[data-theme="dark"] [data-ch="calcul-diff"]{--ch:#C0BAF3;--ch-soft:rgba(192,186,243,.18);--ch-line:rgba(192,186,243,.46)}
+[data-theme="dark"] [data-ch="eqd1"]{--ch:#B48CEB;--ch-soft:rgba(180,140,235,.18);--ch-line:rgba(180,140,235,.46)}
+[data-theme="dark"] [data-ch="eqd2"]{--ch:#E0B0F1;--ch-soft:rgba(224,176,241,.18);--ch-line:rgba(224,176,241,.46)}
+[data-theme="dark"] [data-ch="trigrecip"]{--ch:#E673E0;--ch-soft:rgba(230,115,224,.18);--ch-line:rgba(230,115,224,.46)}
+[data-theme="dark"] [data-ch="plans"]{--ch:#F0ADD7;--ch-soft:rgba(240,173,215,.18);--ch-line:rgba(240,173,215,.46)}
+[data-theme="dark"] [data-ch="parall"]{--ch:#E87E9F;--ch-soft:rgba(232,126,159,.18);--ch-line:rgba(232,126,159,.46)}
+[data-theme="dark"] [data-ch="es-stat2var"]{--ch:#E98181;--ch-soft:rgba(233,129,129,.18);--ch-line:rgba(233,129,129,.46)}
+[data-theme="dark"] [data-ch="es-rationnelles"]{--ch:#EDB49A;--ch-soft:rgba(237,180,154,.18);--ch-line:rgba(237,180,154,.46)}
+[data-theme="dark"] [data-ch="es-derivation"]{--ch:#D29225;--ch-soft:rgba(210,146,37,.18);--ch-line:rgba(210,146,37,.46)}
+[data-theme="dark"] [data-ch="es-eco"]{--ch:#CEC624;--ch-soft:rgba(206,198,36,.18);--ch-line:rgba(206,198,36,.46)}
+[data-theme="dark"] [data-ch="es-ln"]{--ch:#86AB1E;--ch-soft:rgba(134,171,30,.18);--ch-line:rgba(134,171,30,.46)}
+[data-theme="dark"] [data-ch="es-exp-puiss"]{--ch:#71D826;--ch-soft:rgba(113,216,38,.18);--ch-line:rgba(113,216,38,.46)}
+[data-theme="dark"] [data-ch="es-denombrement"]{--ch:#30B720;--ch-soft:rgba(48,183,32,.18);--ch-line:rgba(48,183,32,.46)}
+
+
 /* ألوان الفصول: هوي متباعدة + سطوع متفاوت، كلها ≥6.3 على الأبيض و≥10.9 على الغامق */
-[data-ch="ln"]{--ch:#B42D2D;--ch-soft:rgba(180,45,45,.10);--ch-line:rgba(180,45,45,.30)}
-[data-ch="exp"]{--ch:#0E3A3A;--ch-soft:rgba(14,58,58,.10);--ch-line:rgba(14,58,58,.30)}
-[data-ch="int"]{--ch:#4E4ED3;--ch-soft:rgba(78,78,211,.10);--ch-line:rgba(78,78,211,.30)}
-[data-ch="tech"]{--ch:#5A6619;--ch-soft:rgba(90,102,25,.10);--ch-line:rgba(90,102,25,.30)}
-[data-ch="app"]{--ch:#421E77;--ch-soft:rgba(66,30,119,.10);--ch-line:rgba(66,30,119,.30)}
-[data-ch="prob"]{--ch:#2961A4;--ch-soft:rgba(41,97,164,.10);--ch-line:rgba(41,97,164,.30)}
-[data-ch="va"]{--ch:#611835;--ch-soft:rgba(97,24,53,.10);--ch-line:rgba(97,24,53,.30)}
-[data-ch="cont"]{--ch:#1B6D44;--ch-soft:rgba(27,109,68,.10);--ch-line:rgba(27,109,68,.30)}
-[data-ch="der2"]{--ch:#912FBC;--ch-soft:rgba(145,47,188,.10);--ch-line:rgba(145,47,188,.30)}
-[data-ch="recip"]{--ch:#1E3A0F;--ch-soft:rgba(30,58,15,.10);--ch-line:rgba(30,58,15,.30)}
-[data-ch="cplx-mod"]{--ch:#875422;--ch-soft:rgba(135,84,34,.10);--ch-line:rgba(135,84,34,.30)}
-[data-ch="cplx-exp"]{--ch:#17345E;--ch-soft:rgba(23,52,94,.10);--ch-line:rgba(23,52,94,.30)}
-[data-ch="cplx-geo"]{--ch:#492D12;--ch-soft:rgba(73,45,18,.10);--ch-line:rgba(73,45,18,.30)}
-[data-ch="calcul-diff"]{--ch:#20677F;--ch-soft:rgba(32,103,127,.10);--ch-line:rgba(32,103,127,.30)}
-[data-ch="eqd1"]{--ch:#812068;--ch-soft:rgba(129,32,104,.10);--ch-line:rgba(129,32,104,.30)}
-[data-ch="eqd2"]{--ch:#155418;--ch-soft:rgba(21,84,24,.10);--ch-line:rgba(21,84,24,.30)}
-[data-ch="trigrecip"]{--ch:#3257C8;--ch-soft:rgba(50,87,200,.10);--ch-line:rgba(50,87,200,.30)}
-[data-ch="plans"]{--ch:#A2289C;--ch-soft:rgba(162,40,156,.10);--ch-line:rgba(162,40,156,.30)}
-[data-ch="parall"]{--ch:#531862;--ch-soft:rgba(83,24,98,.10);--ch-line:rgba(83,24,98,.30)}
-[data-ch="es-stat2var"]{--ch:#B42D2D;--ch-soft:rgba(180,45,45,.10);--ch-line:rgba(180,45,45,.30)}
-[data-ch="es-rationnelles"]{--ch:#0E3A3A;--ch-soft:rgba(14,58,58,.10);--ch-line:rgba(14,58,58,.30)}
-[data-ch="es-derivation"]{--ch:#4E4ED3;--ch-soft:rgba(78,78,211,.10);--ch-line:rgba(78,78,211,.30)}
-[data-ch="es-eco"]{--ch:#5A6619;--ch-soft:rgba(90,102,25,.10);--ch-line:rgba(90,102,25,.30)}
-[data-ch="es-ln"]{--ch:#421E77;--ch-soft:rgba(66,30,119,.10);--ch-line:rgba(66,30,119,.30)}
-[data-ch="es-exp-puiss"]{--ch:#2961A4;--ch-soft:rgba(41,97,164,.10);--ch-line:rgba(41,97,164,.30)}
-[data-ch="es-denombrement"]{--ch:#611835;--ch-soft:rgba(97,24,53,.10);--ch-line:rgba(97,24,53,.30)}
-[data-theme="dark"] [data-ch="ln"]{--ch:#E98080;--ch-soft:rgba(233,128,128,.18);--ch-line:rgba(233,128,128,.46)}
-[data-theme="dark"] [data-ch="exp"]{--ch:#1FB0B0;--ch-soft:rgba(31,176,176,.18);--ch-line:rgba(31,176,176,.46)}
-[data-theme="dark"] [data-ch="int"]{--ch:#9797ED;--ch-soft:rgba(151,151,237,.18);--ch-line:rgba(151,151,237,.46)}
-[data-theme="dark"] [data-ch="tech"]{--ch:#98AD1F;--ch-soft:rgba(152,173,31,.18);--ch-line:rgba(152,173,31,.46)}
-[data-theme="dark"] [data-ch="app"]{--ch:#B38DEB;--ch-soft:rgba(179,141,235,.18);--ch-line:rgba(179,141,235,.46)}
-[data-theme="dark"] [data-ch="prob"]{--ch:#6AA1E5;--ch-soft:rgba(106,161,229,.18);--ch-line:rgba(106,161,229,.46)}
-[data-theme="dark"] [data-ch="va"]{--ch:#E87DA7;--ch-soft:rgba(232,125,167,.18);--ch-line:rgba(232,125,167,.46)}
-[data-theme="dark"] [data-ch="cont"]{--ch:#20B66B;--ch-soft:rgba(32,182,107,.18);--ch-line:rgba(32,182,107,.46)}
-[data-theme="dark"] [data-ch="der2"]{--ch:#CA83E9;--ch-soft:rgba(202,131,233,.18);--ch-line:rgba(202,131,233,.46)}
-[data-theme="dark"] [data-ch="recip"]{--ch:#53B320;--ch-soft:rgba(83,179,32,.18);--ch-line:rgba(83,179,32,.46)}
-[data-theme="dark"] [data-ch="cplx-mod"]{--ch:#DD8D3C;--ch-soft:rgba(221,141,60,.18);--ch-line:rgba(221,141,60,.46)}
-[data-theme="dark"] [data-ch="cplx-exp"]{--ch:#72A1E6;--ch-soft:rgba(114,161,230,.18);--ch-line:rgba(114,161,230,.46)}
-[data-theme="dark"] [data-ch="cplx-geo"]{--ch:#DD8D3C;--ch-soft:rgba(221,141,60,.18);--ch-line:rgba(221,141,60,.46)}
-[data-theme="dark"] [data-ch="calcul-diff"]{--ch:#26ABD8;--ch-soft:rgba(38,171,216,.18);--ch-line:rgba(38,171,216,.46)}
-[data-theme="dark"] [data-ch="eqd1"]{--ch:#E777CB;--ch-soft:rgba(231,119,203,.18);--ch-line:rgba(231,119,203,.46)}
-[data-theme="dark"] [data-ch="eqd2"]{--ch:#20B728;--ch-soft:rgba(32,183,40,.18);--ch-line:rgba(32,183,40,.46)}
-[data-theme="dark"] [data-ch="trigrecip"]{--ch:#839DE9;--ch-soft:rgba(131,157,233,.18);--ch-line:rgba(131,157,233,.46)}
-[data-theme="dark"] [data-ch="plans"]{--ch:#E673E1;--ch-soft:rgba(230,115,225,.18);--ch-line:rgba(230,115,225,.46)}
-[data-theme="dark"] [data-ch="parall"]{--ch:#D37DE8;--ch-soft:rgba(211,125,232,.18);--ch-line:rgba(211,125,232,.46)}
-[data-theme="dark"] [data-ch="es-stat2var"]{--ch:#E98080;--ch-soft:rgba(233,128,128,.18);--ch-line:rgba(233,128,128,.46)}
-[data-theme="dark"] [data-ch="es-rationnelles"]{--ch:#1FB0B0;--ch-soft:rgba(31,176,176,.18);--ch-line:rgba(31,176,176,.46)}
-[data-theme="dark"] [data-ch="es-derivation"]{--ch:#9797ED;--ch-soft:rgba(151,151,237,.18);--ch-line:rgba(151,151,237,.46)}
-[data-theme="dark"] [data-ch="es-eco"]{--ch:#98AD1F;--ch-soft:rgba(152,173,31,.18);--ch-line:rgba(152,173,31,.46)}
-[data-theme="dark"] [data-ch="es-ln"]{--ch:#B38DEB;--ch-soft:rgba(179,141,235,.18);--ch-line:rgba(179,141,235,.46)}
-[data-theme="dark"] [data-ch="es-exp-puiss"]{--ch:#6AA1E5;--ch-soft:rgba(106,161,229,.18);--ch-line:rgba(106,161,229,.46)}
-[data-theme="dark"] [data-ch="es-denombrement"]{--ch:#E87DA7;--ch-soft:rgba(232,125,167,.18);--ch-line:rgba(232,125,167,.46)}
 /* الشريط العلوي */
 .top{border-bottom-color:var(--ch-line)}
 /* بطاقات الفصول */
