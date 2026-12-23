@@ -1198,11 +1198,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'exp', name: 'Fonction exponentielle', fr: 'الدالة الأسّية',
       branches: ['SV', 'GS'], video: 'NIpIW_PYQNs', order: 5, orderGS: 6, orderSV: 5,
       sections: [
-        { label: 'définition', ar: 'معرّفة على كل nombres، وموجبة دايماً، وما بتوصل للصفر. وقيمتها عند الصفر واحد.', f: 'e⁰ = 1' },
-        { label: 'dérivée', ar: 'dérivée تبعها هي dérivée تبع الداخل مضروبة fonction نفسها. لهيك هي dérivée حالها.', f: '(e^u)′ = u′·e^u' },
-        { label: 'limites', ar: 'عند −∞ بتروح لصفر، وعند +∞ بتطلع بلا حدود، وأسرع من أي puissance.', f: 'lim(x→−∞) e^x = 0 ; lim(x→+∞) e^x / x = +∞' },
-        { label: 'lien avec ln', ar: 'التانين عكس بعض: exponentielle بترجّع nombre اللي جوّا logarithme، وlogarithme بيرجّع الأسّ.', f: 'e^{ln a} = a ; ln(e^x) = x' },
-        { label: 'méthode', ar: 'منحطّ كل شي على طرف، منستعمل خصائص الأسس، ومنوصل لأسّين متساويين يعني exponentielles كمان متساويتين.', f: 'e^A = e^B ⟹ A = B' }
+        { label: 'définition', fr: "Fonction définie sur ℝ, strictement positive et jamais nulle ; sa valeur en 0 est 1.", ar: 'معرّفة على كل nombres، وموجبة دايماً، وما بتوصل للصفر. وقيمتها عند الصفر واحد.', f: 'e⁰ = 1' },
+        { label: 'dérivée', fr: "La dérivée de e^u est u′·e^u : l'exponentielle est sa propre dérivée.", ar: 'dérivée تبعها هي dérivée تبع الداخل مضروبة fonction نفسها. لهيك هي dérivée حالها.', f: '(e^u)′ = u′·e^u' },
+        { label: 'limites', fr: "En −∞ elle tend vers 0 ; en +∞ vers +∞, plus vite que toute puissance.", ar: 'عند −∞ بتروح لصفر، وعند +∞ بتطلع بلا حدود، وأسرع من أي puissance.', f: 'lim(x→−∞) e^x = 0 ; lim(x→+∞) e^x / x = +∞' },
+        { label: 'lien avec ln', fr: "Exponentielle et logarithme sont réciproques : composées, elles redonnent x.", ar: 'التانين عكس بعض: exponentielle بترجّع nombre اللي جوّا logarithme، وlogarithme بيرجّع الأسّ.', f: 'e^{ln a} = a ; ln(e^x) = x' },
+        { label: 'méthode', fr: "On ramène tout d'un côté, on utilise les propriétés des exponentielles, puis e^A = e^B donne A = B.", ar: 'منحطّ كل شي على طرف، منستعمل خصائص الأسس، ومنوصل لأسّين متساويين يعني exponentielles كمان متساويتين.', f: 'e^A = e^B ⟹ A = B' }
       ],
       formulas: [
         { e: 'e^{a+b} = e^a·e^b', n: 'produit' },
@@ -1216,14 +1216,14 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'int', name: 'Les intégrales', fr: 'التكامل',
       branches: ['SV', 'GS'], video: '_FM8Ao2_HnQ', order: 6, orderGS: 10, orderSV: 9,
       sections: [
-        { label: 'définition', ar: 'هي العملية réciproque تبع dérivation. إذا كانت dérivée تبع fonction هي f، منقول إنّ fonction هي primitive تبع f.', f: 'F′ = f' },
-        { label: 'les bases', ar: 'puissance بيرتفع أسّها واحد وبتنقسم على الأسّ الجديد. و1/x بيعطي logarithme تبع valeur absolue. وexponentielle بتبقى حالها.', f: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C ، n ≠ −1 ; ∫dx/x = ln|x| + C ; ∫e^x dx = e^x + C' },
-        { label: 'linéarité', ar: 'منفصل الحدود، وكل حد منحسبو لحالو، وبعدين منجمع.', f: '∫(af + bg) = a∫f + b∫g' },
-        { label: 'bornes', ar: 'intégrale définie بين حدّين بيعطي عدد، مش fonction: منعوّض الحدّ الأعلى ناقص الحدّ الأدنى.', f: '∫ₐᵇ f(x) dx = F(b) − F(a)' },
-        { label: 'attention', ar: 'ما تنسى تزيد الثابت primitive، وما تنسى تعوّض الحدّين intégrale définie.', f: '' }
+        { label: 'définition', fr: "Une primitive F de f vérifie F′ = f : l'intégrale est l'opération réciproque de la dérivation.", ar: 'هي العملية réciproque تبع dérivation. إذا كانت dérivée تبع fonction هي f، منقول إنّ fonction هي primitive تبع f.', f: 'F′ = f' },
+        { label: 'les bases', fr: "On monte la puissance d'un rang et on divise par le nouvel exposant ; 1/x donne ln|x| ; l'exponentielle ne change pas.", ar: 'puissance بيرتفع أسّها واحد وبتنقسم على الأسّ الجديد. و1/x بيعطي logarithme تبع valeur absolue. وexponentielle بتبقى حالها.', f: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1 ; ∫dx/x = ln|x| + C ; ∫eˣ dx = eˣ + C' },
+        { label: 'linéarité', fr: "On sépare les termes, on primitive chacun, puis on additionne.", ar: 'منفصل الحدود، وكل حد منحسبو لحالو، وبعدين منجمع.', f: '∫(af + bg) = a∫f + b∫g' },
+        { label: 'bornes', fr: "L'intégrale définie entre deux bornes donne un nombre : borne haute moins borne basse.", ar: 'intégrale définie بين حدّين بيعطي عدد، مش fonction: منعوّض الحدّ الأعلى ناقص الحدّ الأدنى.', f: '∫ₐᵇ f(x) dx = F(b) − F(a)' },
+        { label: 'attention', fr: "Ne pas oublier la constante dans une primitive, ni les deux bornes dans une intégrale définie.", ar: 'ما تنسى تزيد الثابت primitive، وما تنسى تعوّض الحدّين intégrale définie.', f: '' }
       ],
       formulas: [
-        { e: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C ، n ≠ −1', n: 'puissance' },
+        { e: '∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1', n: 'puissance' },
         { e: '∫dx/x = ln|x| + C', n: 'logarithme' },
         { e: '∫e^x dx = e^x + C', n: 'exponentielle' },
         { e: '∫ₐᵇ f = F(b) − F(a)', n: 'intégrale définie' }
@@ -1234,11 +1234,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'tech', name: 'Méthodes d’intégration', fr: 'تقنيات التكامل',
       branches: ['SV', 'GS'], video: "_4Rg6fImH6s", order: 7, orderGS: 12, orderSV: 10,
       sections: [
-        { label: 'idée', ar: 'لمّا intégrale ما بيكون مباشر، منستعمل changement de variable، أو intégration par parties.', f: '' },
-        { label: 'u′/u', ar: 'كل intégrale فوقو dérivée تبع الداخل وتحتو الداخل نفسو، نتيجتو logarithme تبع valeur absolue للداخل.', f: '∫u′/u dx = ln|u| + C' },
-        { label: 'u′·e^u', ar: 'وكل intégrale فوقو dérivée تبع الداخل ومضروب exponentielle، نتيجتو exponentielle نفسها.', f: '∫u′e^u dx = e^u + C' },
-        { label: 'par parties', ar: 'منختار الجزء اللي بينبسط لمّا نشتقّو، والجزء اللي بينساهل لمّا نكاملو.', f: '∫u′v = uv − ∫uv′' },
-        { label: 'méthode', ar: 'قبل ما تبلّش، دوّر على dérivée تبع الداخل. إذا ما لقيتها، جرّب intégration par parties.', f: '' }
+        { label: 'idée', fr: "Quand l'intégrale n'est pas immédiate, on passe par un changement de variable ou une intégration par parties.", ar: 'لمّا intégrale ما بيكون مباشر، منستعمل changement de variable، أو intégration par parties.', f: '' },
+        { label: 'u′/u', fr: "Si le numérateur est la dérivée du dénominateur, le résultat est le logarithme de la valeur absolue.", ar: 'كل intégrale فوقو dérivée تبع الداخل وتحتو الداخل نفسو، نتيجتو logarithme تبع valeur absolue للداخل.', f: '∫u′/u dx = ln|u| + C' },
+        { label: 'u′·e^u', fr: "Si le facteur est la dérivée de l'exposant, le résultat est l'exponentielle elle-même.", ar: 'وكل intégrale فوقو dérivée تبع الداخل ومضروب exponentielle، نتيجتو exponentielle نفسها.', f: '∫u′e^u dx = e^u + C' },
+        { label: 'par parties', fr: "On choisit la partie qui se simplifie en dérivant, et celle qui s'intègre facilement.", ar: 'منختار الجزء اللي بينبسط لمّا نشتقّو، والجزء اللي بينساهل لمّا نكاملو.', f: '∫u′v = uv − ∫uv′' },
+        { label: 'méthode', fr: "Chercher d'abord la dérivée de l'intérieur ; si elle n'y est pas, essayer l'intégration par parties.", ar: 'قبل ما تبلّش، دوّر على dérivée تبع الداخل. إذا ما لقيتها، جرّب intégration par parties.', f: '' }
       ],
       formulas: [
         { e: '∫u′/u dx = ln|u| + C', n: 'forme logarithmique' },
@@ -1251,10 +1251,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'app', name: 'Applications du calcul intégral', fr: 'تطبيقات التكامل',
       branches: ['SV', 'GS'], video: '7_KQLY-DfWE', order: 8, orderGS: 13, orderSV: 11,
       sections: [
-        { label: 'aire', ar: 'aire بين courbe ومحور الفواصل بين حدّين هي intégrale تبع valeur absolue. ولمّا courbe فوق المحور، منشيل valeur absolue.', f: 'A = ∫ₐᵇ |f(x)| dx' },
-        { label: 'entre deux courbes', ar: 'aire بين رسمين هي intégrale الفرق بينهن، مع الأعلى ناقص الأدنى.', f: 'A = ∫ₐᵇ (f − g) dx' },
-        { label: 'valeur moyenne', ar: 'valeur moyenne هي intégrale مقسوم على طول intervalle.', f: 'm = 1/(b−a) · ∫ₐᵇ f(x) dx' },
-        { label: 'attention', ar: 'إذا courbe بيقطع المحور جوّا intervalle، لازم نقسّم intégrale، ما منحسب دغري.', f: '' }
+        { label: 'aire', fr: "L'aire entre une courbe et l'axe des abscisses est l'intégrale de la valeur absolue ; sans valeur absolue si la courbe est au-dessus.", ar: 'aire بين courbe ومحور الفواصل بين حدّين هي intégrale تبع valeur absolue. ولمّا courbe فوق المحور، منشيل valeur absolue.', f: 'A = ∫ₐᵇ |f(x)| dx' },
+        { label: 'entre deux courbes', fr: "L'aire entre deux courbes est l'intégrale de leur différence, la courbe du dessus moins celle du dessous.", ar: 'aire بين رسمين هي intégrale الفرق بينهن، مع الأعلى ناقص الأدنى.', f: 'A = ∫ₐᵇ (f − g) dx' },
+        { label: 'valeur moyenne', fr: "La valeur moyenne est l'intégrale divisée par la longueur de l'intervalle.", ar: 'valeur moyenne هي intégrale مقسوم على طول intervalle.', f: 'm = 1/(b−a) · ∫ₐᵇ f(x) dx' },
+        { label: 'attention', fr: "Si la courbe traverse l'axe à l'intérieur de l'intervalle, on découpe l'intégrale au lieu de calculer d'un seul bloc.", ar: 'إذا courbe بيقطع المحور جوّا intervalle، لازم نقسّم intégrale، ما منحسب دغري.', f: '' }
       ],
       formulas: [
         { e: 'A = ∫ₐᵇ (f − g) dx', n: 'entre deux courbes' },
@@ -1266,11 +1266,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'prob', name: 'Probabilité conditionnelle', fr: 'الاحتمالات الشرطية',
       branches: ['SV', 'GS'], video: 'F6CV4X7mdIM', order: 9, orderGS: 8, orderSV: 7,
       sections: [
-        { label: 'définition', ar: 'هو probabilité الحدث A بشرط إنّ B صار. منحسبو probabilité تبع التقاطع مقسوم على probabilité الشرط.', f: 'P(A|B) = P(A∩B) / P(B) ، P(B) > 0' },
-        { label: 'produit', ar: 'ومن هون: probabilité تبع التقاطع هو probabilité الشرط مضروب probabilité conditionnelle.', f: 'P(A∩B) = P(B)·P(A|B)' },
-        { label: 'probabilités totales', ar: 'إذا في partition للفضاء، probabilité الحدث هو مجموع الطرق اللي بتوصل إلو.', f: 'P(A) = Σ P(Bᵢ)·P(A|Bᵢ)' },
-        { label: 'indépendance', ar: 'الحدثين مستقلّين إذا probabilité تبع التقاطع هو produit probabilités، وبيصير probabilité conditionnelle هي نفسها.', f: 'P(A∩B) = P(A)·P(B)' },
-        { label: 'méthode', ar: 'ارسم الشجرة، حطّ probabilités على الفروع، واضرب عالطريق واجمع عالنهايات.', f: '' }
+        { label: 'définition', fr: "Probabilité de A sachant B : probabilité de l'intersection divisée par celle de B, avec P(B) > 0.", ar: 'هو probabilité الحدث A بشرط إنّ B صار. منحسبو probabilité تبع التقاطع مقسوم على probabilité الشرط.', f: 'P(A|B) = P(A∩B) / P(B) ، P(B) > 0' },
+        { label: 'produit', fr: "D'où la probabilité de l'intersection : probabilité de B multipliée par la conditionnelle.", ar: 'ومن هون: probabilité تبع التقاطع هو probabilité الشرط مضروب probabilité conditionnelle.', f: 'P(A∩B) = P(B)·P(A|B)' },
+        { label: 'probabilités totales', fr: "Avec une partition de l'univers, la probabilité de A est la somme des chemins qui y mènent.", ar: 'إذا في partition للفضاء، probabilité الحدث هو مجموع الطرق اللي بتوصل إلو.', f: 'P(A) = Σ P(Bᵢ)·P(A|Bᵢ)' },
+        { label: 'indépendance', fr: "Deux événements sont indépendants quand la probabilité de l'intersection est le produit des probabilités ; la conditionnelle ne change alors rien.", ar: 'الحدثين مستقلّين إذا probabilité تبع التقاطع هو produit probabilités، وبيصير probabilité conditionnelle هي نفسها.', f: 'P(A∩B) = P(A)·P(B)' },
+        { label: 'méthode', fr: "On dessine l'arbre, on écrit les probabilités sur les branches, on multiplie le long du chemin et on additionne aux extrémités.", ar: 'ارسم الشجرة، حطّ probabilités على الفروع، واضرب عالطريق واجمع عالنهايات.', f: '' }
       ],
       formulas: [
         { e: 'P(A|B) = P(A∩B)/P(B)', n: 'conditionnelle' },
@@ -1283,10 +1283,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'va', name: 'Variable aléatoire', fr: 'المتغيّر العشوائي',
       branches: ['SV', 'GS'], video: '-DLS9aBXmZk', order: 10, orderGS: 9.2, orderSV: 8.2,
       sections: [
-        { label: 'définition', ar: 'بيربط كل نتيجة برقم، وقانون probabilité بيعطي لكل valeur احتمالها.', f: 'P(X = xᵢ) = pᵢ' },
-        { label: 'espérance', ar: 'هو المعدّل على المدى الطويل: كل valeur مضروبة بـاحتمالها، ومجموعهن.', f: 'E(X) = Σ xᵢ·pᵢ' },
-        { label: 'variance', ar: 'بيقيس تباعد valeurs عن المعدّل. والانحراف المعياري هو جذرو.', f: 'V(X) = Σ xᵢ²·pᵢ − (E(X))² ; σ = √V(X)' },
-        { label: 'attention', ar: 'مجموع probabilités لازم يكون واحد. وإذا ما كان، في غلط بالمعطيات.', f: '' }
+        { label: 'définition', fr: "Une variable aléatoire associe un nombre à chaque issue ; sa loi donne la probabilité de chaque valeur.", ar: 'بيربط كل نتيجة برقم، وقانون probabilité بيعطي لكل valeur احتمالها.', f: 'P(X = xᵢ) = pᵢ' },
+        { label: 'espérance', fr: "Moyenne à long terme : chaque valeur multipliée par sa probabilité, puis la somme.", ar: 'هو المعدّل على المدى الطويل: كل valeur مضروبة بـاحتمالها، ومجموعهن.', f: 'E(X) = Σ xᵢ·pᵢ' },
+        { label: 'variance', fr: "La variance mesure l'écart des valeurs autour de la moyenne ; l'écart-type est sa racine carrée.", ar: 'بيقيس تباعد valeurs عن المعدّل. والانحراف المعياري هو جذرو.', f: 'V(X) = Σ xᵢ²·pᵢ − (E(X))² ; σ = √V(X)' },
+        { label: 'attention', fr: "La somme des probabilités doit valoir 1 ; sinon les données sont fausses.", ar: 'مجموع probabilités لازم يكون واحد. وإذا ما كان، في غلط بالمعطيات.', f: '' }
       ],
       formulas: [
         { e: 'E(X) = Σ xᵢpᵢ', n: 'espérance' },
@@ -3627,7 +3627,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     html += '<div class="card"><h3>' + t('summary') + '</h3>';
     ch.sections.forEach(function (sec) {
       var label = sec.label || sec.t || '';
-      var body = sec.ar || sec.p || '';
+      var body = sec.fr || sec.ar || sec.p || '';
       var ltr = !ARABIC.test(body);
       html += '<div class="sum-row"><div class="sum-label">' + label + '</div><div class="sum-body"><p' + (ltr ? ' dir="ltr" class="fr"' : '') + '>' + mathify(body) + '</p>' +
         (sec.f ? '<div class="sum-formula"><code>' + sec.f + '</code></div>' : '') + '</div></div>';
