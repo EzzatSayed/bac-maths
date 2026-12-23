@@ -1265,7 +1265,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     },
     {
       id: 'tech', name: 'Méthodes d’intégration', fr: 'تقنيات التكامل',
-      branches: ['SV', 'GS'], video: "_4Rg6fImH6s", order: 7, orderGS: 12, orderSV: 10,
+      branches: ['SV', 'GS'], video: "_4Rg6fImH6s", videoGS: 'B1xKzRs5IKg', videoSV: '_4Rg6fImH6s', order: 7, orderGS: 12, orderSV: 10,
       sections: [
         { label: 'idée', fr: "Quand l'intégrale n'est pas immédiate, on passe par un changement de variable ou une intégration par parties.", ar: 'لمّا intégrale ما بيكون مباشر، منستعمل changement de variable، أو intégration par parties.', f: '' },
         { label: 'u′/u', fr: "Si le numérateur est la dérivée du dénominateur, le résultat est le logarithme de la valeur absolue.", ar: 'كل intégrale فوقو dérivée تبع الداخل وتحتو الداخل نفسو، نتيجتو logarithme تبع valeur absolue للداخل.', f: '∫u′/u dx = ln|u| + C' },
@@ -1330,7 +1330,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     },
     {
       id: 'cont', name: 'Continuité et TVI', fr: 'الاستمرار ونظرية القيم المتوسّطة',
-      branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
+      branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', videoGS: 'bmzJMRh-iOc', videoSV: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
       sections: [
         { label: 'continuité', fr: "f est continue en x₀ quand sa limite en ce point est sa valeur : la courbe ne se coupe pas.", ar: 'fonction continue بنقطة إذا كانت limite عندها هي valeur تبع fonction بنفس النقطة. يعني courbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
         { label: 'TVI', fr: "Sur un intervalle, si f est continue et prend des valeurs de signes contraires aux bornes, l'équation f(x) = 0 a au moins une solution.", ar: 'إذا كانت fonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ ∃c : f(c) = 0' },
@@ -1344,7 +1344,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     },
     {
       id: 'der2', name: 'Dérivée seconde et convexité', fr: 'المشتقّة الثانية والتقوّس',
-      branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', order: 12, orderGS: 3, orderSV: 3,
+      branches: ['SV', 'GS'], video: 'IbIvvpH5h_w', videoGS: 'pLj3LumlhDY', videoSV: 'IbIvvpH5h_w', order: 12, orderGS: 3, orderSV: 3,
       sections: [
         { label: 'définition', fr: "La dérivée seconde est la dérivée de f′ ; son signe renseigne sur la courbure de la courbe.", ar: 'هي dérivée première، وإشارتها بتحكيلنا عن تحدّب courbe.', f: '' },
         { label: 'convexité', fr: "Si f″ > 0 sur un intervalle, la courbe est convexe et au-dessus de ses tangentes.", ar: 'إذا كانت موجبة على intervalle، courbe convexe وفوق مماسّاتها.', f: 'f″ > 0 ⟹ convexe' },
@@ -1492,7 +1492,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   CHAPTERS.push({
     id: 'calcul-diff', name: 'Calcul différentiel', fr: 'الحساب التفاضلي',
-    branches: ['GS'], video: '', order: 12.5, orderGS: 6.5,
+    branches: ['GS'], video: 'mrMtiDI_tzw', order: 12.5, orderGS: 6.5,
     sections: [
       { label: 'outils de dérivation', fr: "Dérivées usuelles et opérations : la somme terme à terme, le produit (uv)′ = u′v + uv′, le quotient (u/v)′ = (u′v − uv′)/v².", ar: "قواعد الاشتقاق: الجمع حدّ حدّ، والضرب بقاعدة (uv)′ = u′v + uv′، والقسمة بقاعدة (u/v)′ = (u′v − uv′)/v². وهيدي الأدوات اللي منستعملها بالحساب التفاضلي.", f: "(uv)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v²" },
       { label: 'théorème de Rolle', fr: "Si f est continue sur [a ; b], dérivable sur ]a ; b[ et f(a) = f(b), il existe au moins un c dans ]a ; b[ tel que f′(c) = 0 : la tangente est horizontale.", ar: "إذا كانت f مستمرة على [a ; b] وقابلة للاشتقاق على ]a ; b[ وكان f(a) = f(b)، في على الأقل c في ]a ; b[ بحيث f′(c) = 0، يعني المماس أفقي عند c.", f: "f(a) = f(b) ⟹ ∃c ∈ ]a ; b[ : f′(c) = 0" },
