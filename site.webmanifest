@@ -1,0 +1,15 @@
+{
+  "name": "رياضيات الباك — Maths Bac",
+  "short_name": "Bac Maths",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14161F",
+  "theme_color": "#14161F",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "mark-avatar-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "mark-avatar-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
