@@ -625,6 +625,10 @@ h1.title{font-size:var(--fs-2xl);line-height:1.35}
   .top .brand{font-size:13.5px;line-height:1.25}
   .top .brand small{display:none}
   .top .chip{font-size:10.5px;padding:4px 7px}
+  .top .chip span{display:none}
+  .top .chip b{font-weight:700}
+  .top img.mark{width:30px;height:30px}
+  .top .back-btn{font-size:11.5px;padding:5px 8px}
   .top .back-btn{font-size:12px;padding:6px 9px}
   .themebtn{font-size:15px;padding:5px 6px}
 }
@@ -3504,7 +3508,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     return '<div class="top"><div class="top-in">' +
       '<img class="mark" src="mark-face-256.png" alt="" width="36" height="36">' + (back ? '<button class="back-btn" onclick="location.hash=\'#/\'">‹ ' + t('back') + '</button>' : '') +
       '<div class="brand">' + t('brand') + '<small>' + t('brandSub') + '</small></div>' +
-      '<div class="spacer"></div><div class="chip">' + C.branches[state.branch].short + ' · ' + C.branches[state.branch].name + '</div>' +
+      '<div class="spacer"></div><div class="chip"><b>' + C.branches[state.branch].short + '</b><span> · ' + C.branches[state.branch].name + '</span></div>' +
       '<button class="themebtn tutor-top" onclick="APP.openTutor()" aria-label="اسأل المدرّس" title="اسأل المدرّس"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 11.6a8.3 8.3 0 0 1-8.9 8.3 9 9 0 0 1-3.2-.6L3 21l1.7-4.6a8.1 8.1 0 0 1-1.2-4.2A8.3 8.3 0 0 1 12.4 3a8.3 8.3 0 0 1 8.6 8.6z\"/></svg></button>' +
       '<button class="themebtn" onclick="APP.toggleTheme()" aria-label="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '" title="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '">' + (isDark() ? '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9\"/></svg>' : '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z\"/></svg>') + '</button>' +
       '</div></div>';
@@ -3576,7 +3580,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var SCR = (window.SCRIPTED && window.SCRIPTED.byChapter && window.SCRIPTED.byChapter[ch.id]) || null;
     var inst = SCR ? null : instFor(ch);
     var html = topBar(true) + '<div class="wrap">';
-    html += '<div class="crumb"><a href="#/">الفصول</a> / ' + C.branches[state.branch].short + ' / ' + ch.name + '</div>';
+    html += '<div class="crumb"><a href="#/">' + t('chapters') + '</a> / ' + C.branches[state.branch].short + ' / ' + ch.name + '</div>';
     html += '<h1 class="title">' + ch.name + '</h1>';
     html += '<div class="jump"><button class="btn" onclick="APP.jumpPractice()">' + t('jumpPractice') + '</button></div>';
 
