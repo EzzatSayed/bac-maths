@@ -1428,6 +1428,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     { id: 'derivePoly', label: 'اشتقاق polynôme', level: 'easy', chapters: ['cont', 'recip'] },
     { id: 'deriveSecond', label: 'dérivée seconde', level: 'medium', chapters: ['der2'] },
     { id: 'convexity', label: 'convexité وinflexion', level: 'easy', chapters: ['der2'] },
+    { id: 'rolle', label: 'théorème de Rolle', level: 'medium', chapters: ['calcul-diff'] },
     { id: 'tvi', label: 'théorème des valeurs intermédiaires (TVI)', level: 'easy', chapters: ['cont'] },
     { id: 'inverseValue', label: 'fonction réciproque', level: 'easy', chapters: ['recip'] },
     { id: 'areaBetween', label: 'aire بين منحنيين', level: 'exam', chapters: ['app'] },
@@ -1457,6 +1458,23 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
 
 
+
+  CHAPTERS.push({
+    id: 'calcul-diff', name: 'Calcul différentiel', fr: 'الحساب التفاضلي',
+    branches: ['GS'], video: '', order: 12.5, orderGS: 6.5,
+    sections: [
+      { label: 'outils de dérivation', fr: "Dérivées usuelles et opérations : la somme terme à terme, le produit (uv)′ = u′v + uv′, le quotient (u/v)′ = (u′v − uv′)/v².", ar: "قواعد الاشتقاق: الجمع حدّ حدّ، والضرب بقاعدة (uv)′ = u′v + uv′، والقسمة بقاعدة (u/v)′ = (u′v − uv′)/v². وهيدي الأدوات اللي منستعملها بالحساب التفاضلي.", f: "(uv)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v²" },
+      { label: 'théorème de Rolle', fr: "Si f est continue sur [a ; b], dérivable sur ]a ; b[ et f(a) = f(b), il existe au moins un c dans ]a ; b[ tel que f′(c) = 0 : la tangente est horizontale.", ar: "إذا كانت f مستمرة على [a ; b] وقابلة للاشتقاق على ]a ; b[ وكان f(a) = f(b)، في على الأقل c في ]a ; b[ بحيث f′(c) = 0، يعني المماس أفقي عند c.", f: "f(a) = f(b) ⟹ ∃c ∈ ]a ; b[ : f′(c) = 0" },
+      { label: 'égalité des accroissements finis', fr: "Mêmes hypothèses, sans f(a) = f(b) : il existe c tel que f′(c) égale le taux d'accroissement moyen (f(b) − f(a))/(b − a).", ar: "بنفس الشروط بلا شرط f(a) = f(b)، في c بحيث المشتقة عندو بتساوي معدّل التغيّر المتوسط بين الطرفين.", f: "f′(c) = (f(b) − f(a)) / (b − a)" },
+      { label: 'méthode', fr: "Vérifier continuité et dérivabilité sur l'intervalle, résoudre f′(x) = 0 pour Rolle ou f′(x) = taux moyen, puis garder la solution qui tombe dans l'intervalle ouvert.", ar: "منأكّد الاستمرار والاشتقاق على المجال، بعدين منحلّ f′(x) = 0 (Rolle) أو f′(x) = المعدّل المتوسط، ومنخلّي الحلّ اللي بيقع جوّا المجال المفتوح.", f: '' }
+    ],
+    formulas: [
+      { e: "f(a) = f(b) ⟹ ∃c ∈ ]a ; b[ : f′(c) = 0", n: 'théorème de Rolle' },
+      { e: "f′(c) = (f(b) − f(a)) / (b − a)", n: 'accroissements finis' },
+      { e: "(uv)′ = u′v + uv′ ; (u/v)′ = (u′v − uv′)/v²", n: 'outils de dérivation' }
+    ],
+    families: [{ g: 'rolle', n: 2 }, { g: 'derivePoly', n: 1 }]
+  });
 
   CHAPTERS.push({
     id: 'eqd1', name: 'Équations différentielles du premier ordre', fr: 'المعادلات التفاضلية من الرتبة الأولى',
@@ -1959,6 +1977,22 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     return {
       prompt: it.q, kind: 'choice', choices: [it.a].concat(it.w), correct: it.a, answer: it.a,
       steps: [it.why, 'الجواب: ' + it.a + '.']
+    };
+  };
+
+  GEN.rolle = function () {
+    var a = ri(1, 3), p = nz(-4, 3), q = p + 2 * ri(1, 4), d = nz(-3, 3);
+    var b = -a * (p + q), c = (p + q) / 2;
+    return {
+      prompt: 'f(x) = ' + (a === 1 ? '' : a) + 'x²' + (b === 0 ? '' : sgn(b) + 'x') + sgn(d) + ' على [' + p + ' ; ' + q + ']، و f(' + p + ') = f(' + q + '). برهن بRoller إنّ في c بحيث f′(c) = 0، وعيّن c.',
+      placeholder: 'c = …',
+      kind: 'num', answer: c, tol: 0.001, traps: [],
+      steps: [
+        'منتحقّق: f(' + p + ') = ' + (a * p * p + b * p + d) + ' و f(' + q + ') = ' + (a * q * q + b * q + d) + '، يعني الشرط f(a) = f(b) محقّق.',
+        'f′(x) = ' + (2 * a) + 'x' + (b === 0 ? '' : sgn(b)) + '.',
+        'منحلّ ' + (2 * a) + 'x' + (b === 0 ? '' : sgn(b)) + ' = 0: ' + (2 * a) + 'x = ' + (-b) + '.',
+        'x = ' + (-b) + ' / ' + (2 * a) + ' = ' + c + '، و ' + c + ' بيقع في ]' + p + ' ; ' + q + '[.'
+      ]
     };
   };
 
