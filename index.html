@@ -1266,7 +1266,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'prob', name: 'Probabilité conditionnelle', fr: 'الاحتمالات الشرطية',
       branches: ['SV', 'GS'], video: 'F6CV4X7mdIM', order: 9, orderGS: 8, orderSV: 7,
       sections: [
-        { label: 'définition', fr: "Probabilité de A sachant B : probabilité de l'intersection divisée par celle de B, avec P(B) > 0.", ar: 'هو probabilité الحدث A بشرط إنّ B صار. منحسبو probabilité تبع التقاطع مقسوم على probabilité الشرط.', f: 'P(A|B) = P(A∩B) / P(B) ، P(B) > 0' },
+        { label: 'définition', fr: "Probabilité de A sachant B : probabilité de l'intersection divisée par celle de B, avec P(B) > 0.", ar: 'هو probabilité الحدث A بشرط إنّ B صار. منحسبو probabilité تبع التقاطع مقسوم على probabilité الشرط.', f: 'P(A|B) = P(A∩B) / P(B), P(B) > 0' },
         { label: 'produit', fr: "D'où la probabilité de l'intersection : probabilité de B multipliée par la conditionnelle.", ar: 'ومن هون: probabilité تبع التقاطع هو probabilité الشرط مضروب probabilité conditionnelle.', f: 'P(A∩B) = P(B)·P(A|B)' },
         { label: 'probabilités totales', fr: "Avec une partition de l'univers, la probabilité de A est la somme des chemins qui y mènent.", ar: 'إذا في partition للفضاء، probabilité الحدث هو مجموع الطرق اللي بتوصل إلو.', f: 'P(A) = Σ P(Bᵢ)·P(A|Bᵢ)' },
         { label: 'indépendance', fr: "Deux événements sont indépendants quand la probabilité de l'intersection est le produit des probabilités ; la conditionnelle ne change alors rien.", ar: 'الحدثين مستقلّين إذا probabilité تبع التقاطع هو produit probabilités، وبيصير probabilité conditionnelle هي نفسها.', f: 'P(A∩B) = P(A)·P(B)' },
@@ -1300,12 +1300,12 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
       sections: [
         { label: 'continuité', fr: "f est continue en x₀ quand sa limite en ce point est sa valeur : la courbe ne se coupe pas.", ar: 'fonction continue بنقطة إذا كانت limite عندها هي valeur تبع fonction بنفس النقطة. يعني courbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
-        { label: 'TVI', fr: "Sur un intervalle, si f est continue et prend des valeurs de signes contraires aux bornes, l'équation f(x) = 0 a au moins une solution.", ar: 'إذا كانت fonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c) = 0' },
+        { label: 'TVI', fr: "Sur un intervalle, si f est continue et prend des valeurs de signes contraires aux bornes, l'équation f(x) = 0 a au moins une solution.", ar: 'إذا كانت fonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ ∃c : f(c) = 0' },
         { label: 'unicité', fr: "La solution est unique si f est monotone sur l'intervalle ; la monotonie se lit dans le tableau de variations.", ar: 'solution unique إذا كانت fonction monotone على intervalle، ومنبرهن monotonie بجدول التغيّرات.', f: '' },
         { label: 'méthode', fr: "Calculer les valeurs aux bornes, regarder le signe, appliquer le théorème, puis resserrer l'intervalle par le calcul.", ar: 'منحسب valeur عند الطرفين، منشوف الإشارة، منستعمل النظرية، بعدين منضيّق intervalle بالحساب.', f: '' }
       ],
       formulas: [
-        { e: 'f(a)·f(b) < 0 ⟹ يوجد c: f(c)=0', n: 'TVI' }
+        { e: 'f(a)·f(b) < 0 ⟹ ∃c : f(c) = 0', n: 'TVI' }
       ],
       families: [{ g: 'tvi', n: 2 }, { g: 'derivePoly', n: 1 }]
     },
@@ -1316,11 +1316,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         { label: 'définition', fr: "La dérivée seconde est la dérivée de f′ ; son signe renseigne sur la courbure de la courbe.", ar: 'هي dérivée première، وإشارتها بتحكيلنا عن تحدّب courbe.', f: '' },
         { label: 'convexité', fr: "Si f″ > 0 sur un intervalle, la courbe est convexe et au-dessus de ses tangentes.", ar: 'إذا كانت موجبة على intervalle، courbe convexe وفوق مماسّاتها.', f: 'f″ > 0 ⟹ convexe' },
         { label: 'concavité', fr: "Si f″ < 0, la courbe est concave et au-dessous de ses tangentes.", ar: 'وإذا كانت سالبة، courbe concave وتحت مماسّاتها.', f: 'f″ < 0 ⟹ concave' },
-        { label: 'point d’inflexion', fr: "C'est le point où f″ change de signe : la courbe change de courbure.", ar: 'هي النقطة اللي بتغيّر عندها الإشارة، يعني courbe بتقلب تحدّبها.', f: 'f″ = 0 مع تغيير الإشارة' }
+        { label: 'point d’inflexion', fr: "C'est le point où f″ change de signe : la courbe change de courbure.", ar: 'هي النقطة اللي بتغيّر عندها الإشارة، يعني courbe بتقلب تحدّبها.', f: 'f″ = 0 avec changement de signe' }
       ],
       formulas: [
         { e: 'f″ > 0 ⟹ convexe', n: 'signe' },
-        { e: 'f″ = 0 مع تغيير الإشارة', n: 'inflexion' }
+        { e: 'f″ = 0 avec changement de signe', n: 'inflexion' }
       ],
       families: [{ g: 'deriveSecond', n: 2 }, { g: 'convexity', n: 1 }]
     },
@@ -1330,7 +1330,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       sections: [
         { label: 'définition', fr: "Elle renvoie chaque image à son antécédent ; elle existe si f est continue et monotone sur l'intervalle.", ar: 'بترجّع كل صورة لسابقها. موجودة إذا كانت fonction continue وmonotone على intervalle.', f: '' },
         { label: 'graphe', fr: "Les deux courbes sont symétriques par rapport à la droite y = x.", ar: 'رسمها هو graphe تبع fonction réciproque بالنسبة إلى droite y = x.', f: 'y = x' },
-        { label: 'dérivée', fr: "La dérivée de la réciproque est l'inverse de la dérivée de f au point correspondant.", ar: 'dérivée تبعها هي 1 على dérivée تبع fonction primitive عند النقطة المقابلة.', f: '(f⁻¹)′(y) = 1 / f′(x) ، y = f(x)' },
+        { label: 'dérivée', fr: "La dérivée de la réciproque est l'inverse de la dérivée de f au point correspondant.", ar: 'dérivée تبعها هي 1 على dérivée تبع fonction primitive عند النقطة المقابلة.', f: '(f⁻¹)′(y) = 1 / f′(x), y = f(x)' },
         { label: 'méthode', fr: "On travaille sur un intervalle où f est monotone, et on échange x et y dans l'équation.", ar: 'منشتغل على intervalle تكون فيه fonction monotone، ومنبدّل x و y في équation.', f: '' }
       ],
       formulas: [
@@ -1490,7 +1490,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     id: 'trigrecip', name: 'Fonctions trigonométriques réciproques', fr: 'الدوال المثلثية العكسية',
     branches: ['GS'], video: '', order: 16, orderGS: 16, families: [{ g: 'arctanDerive', n: 2 }, { g: 'arcsinDerive', n: 1 }],
     sections: [
-      { label: 'définition', fr: "Fonctions réciproques de sin, cos et tan, définies sur des intervalles choisis pour qu'elles soient injectives.", ar: 'fonctions réciproques تبع sin و cos و tan، معرّفة على مجالات محدّدة كرمال تكون injectives.', f: 'y = arcsin x، arccos x، arctan x' },
+      { label: 'définition', fr: "Fonctions réciproques de sin, cos et tan, définies sur des intervalles choisis pour qu'elles soient injectives.", ar: 'fonctions réciproques تبع sin و cos و tan، معرّفة على مجالات محدّدة كرمال تكون injectives.', f: 'y = arcsin x, arccos x, arctan x' },
       { label: 'domaines', fr: "arcsin et arccos sont définies sur [−1 ; 1], arctan sur ℝ tout entier.", ar: 'arcsin وarccos معرّفين بين −1 و 1، وarctan معرّف على كل nombres réels.', f: 'arcsin, arccos : [−1, 1]' },
       { label: 'dérivée', fr: "La dérivée de arctan est 1/(1 + x²), celle de arcsin est 1/√(1 − x²).", ar: 'dérivée arctan هي 1/(1 + x²)، وdérivée arcsin هي 1/√(1 − x²).', f: '(arctan x)′ = 1/(1 + x²)' }
     ],
@@ -1557,10 +1557,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         { label: 'ajustement', fr: "La droite des moindres carrés passe par le point moyen ; sa pente est la covariance divisée par la variance de x.", ar: 'المستقيم الأقل مربعات بيمرق من نقطة المتوسط، وميله بيجي من covariance مقسومة على تباين x.', f: 'a = cov(x,y)/V(x) ; b = ȳ − a·x̄' }
       ],
       formulas: [
-        { e: 'x̄ = (Σxᵢ)/n', n: 'معدّل' },
+        { e: 'x̄ = (Σxᵢ)/n', n: 'moyenne' },
         { e: 'cov(x,y) = (Σxᵢyᵢ)/n − x̄·ȳ', n: 'covariance' },
-        { e: 'a = cov(x,y)/V(x)', n: 'ميل الانحدار' },
-        { e: 'y = a·x + b', n: 'الانحدار الخطي' }
+        { e: 'a = cov(x,y)/V(x)', n: "pente d'ajustement" },
+        { e: 'y = a·x + b', n: 'régression linéaire' }
       ],
       families: [{ g: 'statMoyenne', n: 2 }, { g: 'statCovariance', n: 1 }]
     },
@@ -1609,7 +1609,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         { e: 'Cm(x) = C′(x)', n: 'coût marginal' },
         { e: 'CM(x) = C(x)/x', n: 'coût moyen' },
         { e: 'B(x) = R(x) − C(x)', n: 'profit' },
-        { e: 'B′(x) = 0', n: 'أقصى ربح' }
+        { e: 'B′(x) = 0', n: 'bénéfice maximal' }
       ],
       families: [{ g: 'coutMarginal', n: 2 }, { g: 'profitMax', n: 1 }]
     },
@@ -1659,7 +1659,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       formulas: [
         { e: 'A(n,p) = n!/(n−p)!', n: 'arrangements' },
         { e: 'C(n,p) = n!/(p!(n−p)!)', n: 'combinaisons' },
-        { e: 'C(n,p) = C(n,n−p)', n: 'تماثل' },
+        { e: 'C(n,p) = C(n,n−p)', n: 'symétrie' },
         { e: '(a+b)ⁿ = Σ C(n,k)·aᵏ·bⁿ⁻ᵏ', n: 'binôme' }
       ],
       families: [{ g: 'combinaison', n: 2 }, { g: 'arrangement', n: 1 }]
