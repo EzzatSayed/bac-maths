@@ -774,10 +774,26 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 .chip.soon{background:var(--fill-2);border:1px solid var(--ch-line);color:var(--c-ink);display:inline-block;margin-bottom:8px}
 .novid p{margin:0}
 
+/* ── حساب الطالب ─────────────────────────────────────────────── */
+.acc-top .acc-ini{font-weight:700;font-size:14px;line-height:1}
+.accsheet{position:fixed;inset:0;background:rgba(8,12,20,.62);display:none;align-items:center;justify-content:center;z-index:12000;padding:16px}
+.accsheet.on{display:flex}
+.acc-box{background:var(--c-surface);color:var(--c-ink);border-radius:16px;padding:18px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:9px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.acc-head{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+.acc-x{border:0;background:transparent;font-size:16px;cursor:pointer;color:var(--c-ink-soft)}
+.acc-lbl{font-size:13px;color:var(--c-ink-soft)}
+.acc-in{border:1.5px solid var(--c-line-soft);background:var(--fill-1);color:var(--c-ink);border-radius:10px;padding:11px 12px;font-size:15px;font-family:var(--font);direction:ltr;text-align:left}
+.acc-note{font-size:12.5px;line-height:1.7;color:var(--c-ink-soft);margin:0}
+.acc-err{color:#D9534F;font-size:13px;min-height:16px}
+.acc-who{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:13000}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
 </style>
 </head>
 <body class="rtl">
 <div id="app"></div>
+
 
 
 
@@ -3701,6 +3717,141 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   global.SCRIPTED = { byChapter: { 'cplx-mod': CX1, 'cont': CONT, 'recip': RECIP, 'der2': DER2, 'ln': LN, 'exp': EXP, 'prob': PROB, 'va': VA, 'int': INT, 'tech': TECH, 'hom': HOM, 'sim': SIM, 'formes': FORMES } };
 })(window);
+/* حساب الطالب: اسم + رقم هاتف كـ label، بلا SMS وبلا كلمة سر.
+   التقدّم محفوظ على السيرفر (D1) وبينزل على الجهاز، فبيفتح على تاني جهاز. */
+(function (global) {
+  'use strict';
+  var API = (location.hostname.indexOf('pages.dev') > -1 ? '' : 'https://bac-maths-95c.pages.dev') + '/api';
+  var KEY = 'bac_student';
+
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function write(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) { } }
+  function localProgress() { try { return JSON.parse(localStorage.getItem('bac_progress') || '{}'); } catch (e) { return {}; } }
+  function saveLocal(p) { try { localStorage.setItem('bac_progress', JSON.stringify(p)); } catch (e) { } }
+
+  // دمج اللي عالسيرفر مع اللي عالجهاز: الأكبر بينربح
+  function merge(rows) {
+    var p = localProgress();
+    (rows || []).forEach(function (r) {
+      var c = p[r.chapter] || { ok: 0, tries: 0 };
+      p[r.chapter] = { ok: Math.max(c.ok || 0, r.ok || 0), tries: Math.max(c.tries || 0, r.tries || 0), opened: (c.opened || r.opened) ? 1 : 0, last_at: r.last_at || c.last_at };
+    });
+    saveLocal(p);
+  }
+
+  function push(items) {
+    var s = read(); if (!s || !items || !items.length) return;
+    fetch(API + '/progress', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token: s.token, items: items })
+    }).catch(function () { });
+  }
+
+  function rowFor(chapter) {
+    var p = localProgress(), c = p[chapter] || {};
+    return { chapter: chapter, branch: localStorage.getItem('bac_branch') || 'SV', opened: 1, done: (c.ok || 0) >= 3 ? 1 : 0, ok: c.ok || 0, tries: c.tries || 0 };
+  }
+
+  function pull() {
+    var s = read(); if (!s) return Promise.resolve(null);
+    return fetch(API + '/progress?token=' + encodeURIComponent(s.token))
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.progress) { merge(j.progress); if (global.APP && APP.refresh) APP.refresh(); } return j; })
+      .catch(function () { return null; });
+  }
+
+  function sheet(html) {
+    var el = document.getElementById('accsheet');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'accsheet'; el.className = 'accsheet';
+      document.body.appendChild(el);
+    }
+    el.innerHTML = html;
+    el.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function close() {
+    var el = document.getElementById('accsheet');
+    if (el) { el.classList.remove('on'); el.innerHTML = ''; }
+    document.documentElement.style.overflow = '';
+  }
+
+  function form(mode) {
+    var s = read();
+    var head = '<div class="acc-head"><b>' + (s ? 'حسابك' : (mode === 'signup' ? 'إنشاء حساب' : 'دخول')) + '</b>' +
+      '<button class="acc-x" onclick="BAC_ACCOUNTS.close()" aria-label="إغلاق">✕</button></div>';
+    if (s) {
+      return '<div class="acc-box">' + head +
+        '<p class="acc-who">أهلين <b>' + esc(s.name) + '</b><span>' + esc(s.phone) + '</span></p>' +
+        '<p class="acc-note">تقدّمك محفوظ على حسابك: بيفتح على أي جهاز بنفس الاسم والرقم.</p>' +
+        '<button class="btn" onclick="BAC_ACCOUNTS.close()">تمام</button>' +
+        '<button class="btn ghost" onclick="BAC_ACCOUNTS.logout()">خروج</button>' +
+        '</div>';
+    }
+    return '<div class="acc-box">' + head +
+      '<p class="acc-note">' + (mode === 'signup' ? 'اكتب اسمك ورقمك. بلا رسالة تأكيد وبلا كلمة سر.' : 'اكتب نفس الاسم والرقم اللي سجّلت فيهن.') + '</p>' +
+      '<label class="acc-lbl">الاسم</label><input id="accname" class="acc-in" type="text" autocomplete="name" placeholder="اسمك">' +
+      '<label class="acc-lbl">رقم الهاتف</label><input id="accphone" class="acc-in" type="tel" inputmode="tel" autocomplete="tel" placeholder="+961 …">' +
+      '<div class="acc-err" id="accerr"></div>' +
+      '<button class="btn" id="accgo" onclick="BAC_ACCOUNTS.submit(\'' + mode + '\')">' + (mode === 'signup' ? 'إنشاء الحساب' : 'دخول') + '</button>' +
+      '<button class="btn ghost" onclick="BAC_ACCOUNTS.open(\'' + (mode === 'signup' ? 'login' : 'signup') + '\')">' + (mode === 'signup' ? 'عندي حساب' : 'ما عندي حساب') + '</button>' +
+      '</div>';
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  var ACC = {
+    open: function (mode) { sheet(form(mode || 'login')); },
+    close: close,
+    submit: function (mode) {
+      var name = (document.getElementById('accname') || {}).value || '';
+      var phone = (document.getElementById('accphone') || {}).value || '';
+      var err = document.getElementById('accerr');
+      var go = document.getElementById('accgo');
+      if (err) err.textContent = '';
+      if (name.trim().length < 2) { if (err) err.textContent = 'اكتب اسمك.'; return; }
+      if (phone.replace(/\D/g, '').length < 7) { if (err) err.textContent = 'اكتب رقم هاتف صحيح.'; return; }
+      if (go) { go.disabled = true; go.textContent = 'عم نجهّز…'; }
+      fetch(API + '/' + mode, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: name.trim(), phone: phone.trim() })
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            var msg = res.j && res.j.error;
+            if (err) err.textContent = msg === 'phone_taken' ? 'هالرقم مسجّل من قبل — جرّب «دخول».'
+              : msg === 'not_found' ? 'ما في حساب بهالرقم.'
+                : msg === 'name_mismatch' ? 'الاسم ما يطابق الاسم المسجّل على هالرقم.'
+                  : msg === 'name' ? 'اكتب اسمك.' : msg === 'phone' ? 'اكتب رقم صحيح.' : 'ما زبطت — جرّب مرة تانية.';
+            if (go) { go.disabled = false; go.textContent = mode === 'signup' ? 'إنشاء الحساب' : 'دخول'; }
+            return;
+          }
+          write({ token: res.j.token, name: res.j.name, phone: res.j.phone });
+          if (res.j.progress) merge(res.j.progress);
+          // رفع اللي عالجهاز كمان، حتى أول تسجيل ما يضيّع شي
+          var p = localProgress(), items = [];
+          Object.keys(p).forEach(function (k) { items.push(rowFor(k)); });
+          push(items);
+          close();
+          if (global.APP && APP.refresh) APP.refresh();
+          if (global.APP && APP.toast) APP.toast('أهلين ' + res.j.name);
+        }).catch(function () {
+          if (err) err.textContent = 'ما في اتصال — جرّب مرة تانية.';
+          if (go) { go.disabled = false; go.textContent = mode === 'signup' ? 'إنشاء الحساب' : 'دخول'; }
+        });
+    },
+    logout: function () { write(null); close(); if (global.APP && APP.refresh) APP.refresh(); },
+    current: read,
+    pull: pull,
+    touch: function (chapter) { if (read()) push([rowFor(chapter)]); },
+    afterAnswer: function (chapter) { if (read()) push([rowFor(chapter)]); },
+    label: function () { var s = read(); return s ? s.name : null; }
+  };
+
+  global.BAC_ACCOUNTS = ACC;
+  if (document.readyState !== 'loading') setTimeout(function () { ACC.pull(); }, 800);
+  else document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { ACC.pull(); }, 800); });
+})(window);
 /* الواجهة */
 (function () {
   'use strict';
@@ -3894,6 +4045,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var p = progress(); var c = p[chId] || { ok: 0, tries: 0 };
     c.tries++; if (ok) c.ok++; p[chId] = c;
     try { localStorage.setItem('bac_progress', JSON.stringify(p)); } catch (e) { }
+    if (window.BAC_ACCOUNTS) { try { BAC_ACCOUNTS.afterAnswer(chId); } catch (e) { } }
   }
 
   var sb = store('bac_branch'); if (sb === 'GS' || sb === 'SV') state.branch = sb;
@@ -3920,6 +4072,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '<img class="mark" src="mark-face-256.png" alt="" width="36" height="36">' + (back ? '<button class="back-btn" onclick="location.hash=\'#/\'">‹ ' + t('back') + '</button>' : '') +
       '<div class="brand">' + t('brand') + '</div>' +
       '<div class="spacer"></div><div class="chip"><b>' + C.branches[state.branch].short + '</b><span> · ' + C.branches[state.branch].name + '</span></div>' +
+      (function(){var s=(window.BAC_ACCOUNTS&&BAC_ACCOUNTS.current&&BAC_ACCOUNTS.current());return '<button class="themebtn acc-top" onclick="BAC_ACCOUNTS.open()" aria-label="حسابي" title="حسابي">'+(s?'<span class="acc-ini">'+String(s.name).trim().slice(0,1)+'</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.6 20c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4"/></svg>')+'</button>';})()+
       '<button class="themebtn tutor-top" onclick="APP.openTutor()" aria-label="Demander au tuteur" title="Demander au tuteur"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 11.6a8.3 8.3 0 0 1-8.9 8.3 9 9 0 0 1-3.2-.6L3 21l1.7-4.6a8.1 8.1 0 0 1-1.2-4.2A8.3 8.3 0 0 1 12.4 3a8.3 8.3 0 0 1 8.6 8.6z\"/></svg></button>' +
       '<button class="themebtn" onclick="APP.toggleTheme()" aria-label="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '" title="' + (isDark() ? 'الوضع النهاري' : 'الوضع الليلي') + '">' + (isDark() ? '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9\"/></svg>' : '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z\"/></svg>') + '</button>' +
       '</div></div>';
@@ -4198,7 +4351,9 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var v = el ? el.value : '';
     if (!sxNorm(v)) return;
     s.log.push({ t: 'me', x: String(v) });
-    if (sxMatch(v, st.expect)) {
+    var rightNow = sxMatch(v, st.expect);
+    bump(ch.id, rightNow);
+    if (rightNow) {
       s.log.push({ t: 'ok', x: st.praise });
       s.step++;
       if (s.step >= ex.steps.length) { s.done = true; s.log.push({ t: 'ok', x: 'خلصنا التمرين كامل — برافو!' }); }
@@ -4252,6 +4407,13 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   // ---------- actions ----------
   var APP = {};
+  APP.refresh = function () { try { render(); } catch (e) { } };
+  APP.toast = function (msg) {
+    var el = document.getElementById('toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add('on');
+    setTimeout(function () { el.classList.remove('on'); }, 2600);
+  };
   APP.setBranch = function (b) { state.branch = b; store('bac_branch', b); render(); };
   APP.play = function (id) { state.play[id] = true; renderChapter(chapterById(id)); };
   APP.ins = function (t) { var i = document.getElementById('ans'); if (!i) return; i.value += t; };
@@ -4355,7 +4517,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   function render() {
     var ch = currentChapter();
-    if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (TUTOR) TUTOR.progress.open(ch.id); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); }
+    if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (TUTOR) TUTOR.progress.open(ch.id); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); if (window.BAC_ACCOUNTS) { try { BAC_ACCOUNTS.touch(ch.id); } catch (e) { } } }
     else renderHome();
     window.scrollTo(0, 0);
     document.body.setAttribute('data-ch', ch ? ch.id : '');
