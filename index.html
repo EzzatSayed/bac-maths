@@ -290,6 +290,14 @@ code,.formula code{unicode-bidi:isolate;direction:ltr}
 #bcanvas{flex:1;width:100%;background:#fff;touch-action:none;border-top:1px solid rgba(18,53,43,.08);border-bottom:1px solid rgba(18,53,43,.08)}
 .bbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px}
 .bfeed{padding:0 12px 12px;max-height:38vh;overflow:auto}
+#board.hasres #bcanvas{flex:0 0 auto;height:30vh}
+#board.hasres .bhint{display:none}
+#board.hasres .bfeed{max-height:none;flex:1 1 auto}
+#board .bread{background:var(--c-surface-sunken);border:1px solid var(--c-line);border-radius:12px;padding:9px 11px;margin-top:8px;font-size:13px}
+#board .bread b{display:block;font-size:12px;color:var(--c-ink-soft);margin-bottom:4px}
+#board .bconfirm{display:flex;gap:8px;margin-top:10px}
+#board .bconfirm .btn{flex:1}
+#board .bread code{display:block;font-family:var(--font);white-space:pre-wrap;line-height:1.7;color:var(--c-ink);background:none;padding:0}
 .bfeed .msg{margin-top:8px}
 
 /* ═══ design pass: كل فصل إله هوية لون، والأساس أخضر و كريمي ═══ */
@@ -444,17 +452,18 @@ body{--ch:var(--c-accent);--ch-soft:var(--accent-soft);--ch-line:var(--accent-ed
 .tutor-fab.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
 #tpanel{position:fixed;inset-inline:0;bottom:0;z-index:70;display:flex;justify-content:center;pointer-events:none}
 .tp-wrap{pointer-events:auto;width:100%;max-width:600px;background:var(--c-surface);border-top-left-radius:18px;border-top-right-radius:18px;
-  box-shadow:0 -12px 40px rgba(7,43,33,.28);max-height:66vh;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 -12px 40px rgba(7,43,33,.28);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;
   border-top:3px solid var(--ch)}
-.tp-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.tp-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
 .tp-head b{font-size:14px;display:flex;align-items:center;gap:8px}
 .tp-head b:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ch)}
 .tp-x{border:0;background:var(--c-surface-sunken);color:var(--c-ink-soft);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px}
-.tp-feed{flex:1;overflow:auto;padding:4px 14px 8px;display:flex;flex-direction:column;gap:9px}
-.tp-wrap .quick{padding:0 14px}
+.tp-feed{flex:1;min-height:0;overflow:auto;padding:8px 14px 8px;display:flex;flex-direction:column;gap:9px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px);mask-image:linear-gradient(to bottom,transparent 0,#000 16px)}
+.tp-wrap .quick{flex:0 0 auto;padding:0 14px}
 .tp-wrap .tutor-input{padding:8px 14px 14px;margin-top:6px}
 #tpanel{padding-bottom:env(safe-area-inset-bottom)}
-@media (max-width:520px){ .tp-wrap{max-height:74vh} }
+@media (max-width:520px){ .tp-wrap{max-height:86vh} }
 
 /* اللوح: شريط الأدوات والأزرار مقروءة على الورق */
 #board .bbar .btn{background:var(--ch);color:var(--on-accent)}
@@ -789,6 +798,43 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:13000}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ── لوحة المدرّس: الرسم فوق، الشرح تحت، والخطوة بتيجي لما التلميذ يقول كمّل ── */
+.tp-fig{display:none;flex:0 0 auto;background:var(--c-surface-sunken);border-bottom:1px solid var(--c-line);padding:10px 12px 4px}
+.tp-fig svg{display:block;width:100%;height:auto;max-height:29vh;border-radius:10px}
+.walk{display:flex;flex-direction:column;gap:10px;margin:4px 0 2px}
+.walk-step{display:block;background:var(--c-surface-sunken);border-radius:12px;padding:9px 12px 11px}
+.walk-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.2px;color:var(--ch);
+  background:var(--ch-soft);border:1px solid var(--ch-line);border-radius:999px;padding:1px 9px;margin-bottom:6px}
+.walk-x{min-width:0;font-size:14px}
+.tp-feed{padding-top:8px}
+.tp-wrap.walking .tp-fig svg{max-height:24vh}
+.tp-wrap.walking .quick{display:none}
+.tp-walkbar:empty{display:none}
+.tp-walkbar{flex:0 0 auto;padding:0 14px}
+.walk-next{width:100%;margin:2px 0 6px;border:1.5px solid var(--ch-line);background:var(--c-surface);color:var(--c-ink);
+  border-radius:12px;padding:11px;font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer}
+.walk-next:active{background:var(--ch-soft)}
+.walk-end{font-size:13px;color:var(--c-ink-soft);padding:4px 2px 8px}
+.fig-tab{width:100%;border-collapse:collapse;font-size:13px;direction:ltr;text-align:center;background:#FFFDF7;border-radius:10px;overflow:hidden}
+.fig-tab th,.fig-tab td{border:1px solid #E6E1D6;padding:6px 4px}
+.fig-tab th{background:#F2EDE0;color:#5B6070;font-weight:600}
+.fig-tab td.num{font-variant-numeric:tabular-nums}
+[data-theme="dark"] .tp-fig{background:var(--c-surface)}
+.prs{margin:0 0 8px}
+.prs:last-child{margin-bottom:0}
+
+/* KaTeX: حجم مقروء على الهاتف، وما بيكسر السطر */
+.stp-m .katex{font-size:1.08em}
+.stp-m .katex-display{margin:0}
+.stp-m{overflow-x:auto;overflow-y:hidden}
+
+
+/* ── فرع البريفيه: مشغّل عمودي للفيديوهات (9:16) ── */
+.vport{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;max-height:72vh;padding:0;overflow:hidden;border-radius:16px;background:#000;border:0}
+.vport video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.vport.vbtn{cursor:pointer}
+.vport .poster{width:100%;height:100%;object-fit:cover}
+.parts .chip.part{font-weight:600}
 </style>
 </head>
 <body class="rtl">
@@ -814,41 +860,43 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       kicker: 'Bac Libanais · Mathématiques',
       heroTitle: 'Maths Bac<br><span class="u">فصل بلا عقدة<svg viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M2 5.5C40 2.2 90 1.6 198 4.6" stroke="#E7B45A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/></svg></span>',
       heroText: 'الدرس بالفيديو، الملخّص بالدارجة مع المصطلحات الفرنسية، تمرين مولّد ومصحّح بمحرّك رياضي، ومدرّس بيسمّي الغلطة.',
-      startFrom: 'ابدأ من', trust1: 'Sans inscription', trust2: 'Sans paiement', trust3: 'Moteur, pas devinette',
+      startFrom: 'ابدأ من', trust1: 'بلا تسجيل', trust2: 'بلا دفع', trust3: 'محرّك مش تخمين',
       chapters: 'Chapitres', done: 'terminé', back: 'Chapitres',
-      lesson: 'Leçon', play: 'Voir la vidéo', openYoutube: 'Ouvrir sur YouTube ↗', fromChannel: 'Chaîne Maths Bila3o2da — Bac',
+      lesson: 'Leçon', play: 'شوف الفيديو', openYoutube: 'افتح على YouTube ↗', fromChannel: 'Chaîne Maths Bila3o2da — Bac',
       summary: 'Résumé', formulas: 'Formules',
-      exercise: 'Exercice', exerciseSet: 'Exercices', correct: 'تصحيح', newQuestion: 'تمرين جديد', showSolution: 'شوف الحل', nextStep: 'Étape suivante',
+      exercise: 'Exercice', exerciseSet: 'Exercices', correct: 'تصحيح', newQuestion: 'تمرين جديد', showSolution: 'شوف الحل', nextStep: 'الخطوة التالية',
       solutionTitle: 'Solution détaillée',
-      tutor: 'Tuteur', tutorSub: 'اكتب جوابك أو سؤالك — المحرّك بيحسب، والمدرّس بيشرح الغلطة بالاسم.',
+      tutor: 'المدرّس', tutorSub: 'اكتب جوابك أو سؤالك — المحرّك بيحسب، والمدرّس بيشرح الغلطة بالاسم.',
       tutorEmpty: 'أهلين. جرّب التمرين فوق، وإذا بدك اكتبلي شو عملت وأنا بقلك وين الغلط بالضبط.',
-      send: 'Envoyer', q1: 'Par où commencer ?', q2: 'Voir la solution', q3: 'Erreur fréquente',
-      jumpPractice: "S'entraîner ↓",
+      send: 'ابعث', q1: 'من وين بلّش؟', q2: 'ورّيني الحل خطوة خطوة', q3: 'شو الغلطة الشائعة؟',
+      jumpPractice: 'تمرّن ↓',
       objectives: 'Objectifs', objectivesIntro: 'بهالدرس بتتعلّم:',
-      workedExample: 'Exemple corrigé', prevLesson: 'Leçon précédente', nextLesson: 'Leçon suivante',
+      workedExample: 'Exemple corrigé', prevLesson: 'الدرس السابق', nextLesson: 'الدرس التالي',
       noVideo: 'الدرس المرئي لهالفصل بينضاف قريباً. الملخّص والصيغ والتمارين جاهزين تحت.',
       part1: 'الجزء الأول', part2: 'الجزء الثاني',
       noExercises: 'تمارين هالفصل بينضافوا مع الدرس المرئي. الملخّص والصيغ جاهزين فوق.',
-    soon: 'Bientôt',
-      tutorAsk: 'Demander au tuteur', tutorPlaceholder: 'Écrivez votre question…',
+    soon: 'قريباً',
+      tutorAsk: 'اسأل المدرّس', tutorPlaceholder: 'اكتب سؤالك…',
       tutorHello: 'أهلين. أنا معك بهالفصل. بتقدر تسألني عن أي شي بالدرس، أو تحكيلي وين وقفت وبقلك من وين تكمّل.',
       tutorOnSection: 'إنت واقف على قسم',
       tutorDown: 'المدرّس مش متاح هلق — المحرّك لسا بيصحّح و بيشرح خطوة خطوة. جرّب تسألني بعد شوي.',
-      board: 'Tableau', boardOpen: 'اكتب حلي عالورق', boardHint: 'اكتب الحل بإيدك متل ما بتكتبه عالورقة، وبعدها اضغط صحّح حلّي.',
-      pen: 'Stylo', eraser: 'Gomme', undo: 'Annuler', clear: 'Effacer', checkMyWork: 'Corriger ma solution',
-      boardEmpty: "Le tableau est vide. Écrivez d'abord vos étapes.",
+      reading: 'عمّ أقرا ورقتك…', boardReadQ: 'هيدا اللي قريتو من ورقتك؟', boardYes: 'إي، صحّحلي', boardNo: 'لأ، في غلط', boardRetry: 'اكتب من جديد أكبر وأوضح، وبعدها اضغط «صحّح حلّي».', boardHole: 'في شي بالكتابة مش واضح إلي. اكتبه أكبر وأوضح وابعتلي الورقة من جديد — ما بدي صحّح تخمين.',
+      walkStep: 'الخطوة', walkNext: 'كمّل', walkStart: 'اشرحلي بالرسم', walkEnd: 'خلص هالشرح — اسأل شغلة تانية، أو جرّب التمرين تحت.',
+      board: 'اللوح', boardOpen: 'اكتب حلي عالورق', boardHint: 'اكتب الحل بإيدك متل ما بتكتبه عالورقة، وبعدها اضغط صحّح حلّي.',
+      pen: 'قلم', eraser: 'ممحاة', undo: 'تراجع', clear: 'مسح', checkMyWork: 'صحّح حلّي',
+      boardEmpty: 'اللوح فاضي. اكتب خطواتك أول شي.',
       boardAsk: 'هيدي حلّي مكتوب بخط إيدي عاللوح. جاوبني بهالترتيب وبلا زيادة: سطر أول بيبلّش بـ«قراءة:» وبعده بالحرف شو شايف مكتوب عاللوح. سطر تاني بيبلّش بـ«تصحيح:» وبعده التصحيح عاللي كتبته انت بالقراءة بس، مش عالتمرين. إذا السطر صحيح: قول بجملة وحدة قصيرة إنه صح وليش، بلا مدح زايد، وإذا في تمرين بالفصل قول شو بيفيده هالجواب. إذا في غلطة: سمّيها بالاسم بجملة، وبعدها الخطوة الصح. إذا القراءة غير واضحة اكتب «قراءة: غير واضح» وما تكتب تصحيح. وإذا اللي مكتوب مش جملة رياضية كاملة (ناقصها «=» أو ناقصها طرف)، قول بصراحة «ناقصة» واطلب منّي أكمّلها، وما تعتبرها صح أبداً.',
-      boardFail: 'Pas de réponse du tuteur cette fois. Réessayez « Corriger ma solution ».',
-      boardRead: "Voici ce que j'ai lu sur le tableau :",
+      boardFail: 'ما وصل جواب من المدرّس هالمرة. جرّب «صحّح حلّي» كمان مرّة.',
+      boardRead: "اللي قريتو من ورقتك:",
       boardUnreadable: 'ما قدرت أقرا خطك عاللوح. اكتب من جديد أكبر وأوضح — وبعدها بصحّحلك.',
-      openLesson: 'Ouvrir la leçon', thinking: 'Réflexion…',
-      okTitle: 'Juste ✓', badTitle: 'Pas encore ✗', okWhy: 'الجواب مضبوط. إذا بدك تتأكّد من الطريقة، شوف الخطوات.',
-      namedMistake: "L'erreur nommée", notMatching: 'Réponse non conforme', whereWrong: "Où est l'erreur", commonMistakes: 'Erreurs fréquentes', startWhere: 'Par où commencer',
-      emptyAnswer: "Écrivez votre réponse d'abord.",
-      parseError: "Je n'ai pas compris l'expression. Essayez par exemple",
-      correctIs: 'La bonne réponse est :', correctSolutionIs: 'La solution correcte est',
+      openLesson: 'افتح الدرس', thinking: 'عم فكّر…', thinkingMore: 'لسا عم فكّر… الجواب الطويل بياخد لحدّ ٢٠ ثانية.', thinkingStill: 'بعدني عم فكّر — جرّبت مرّة تانية، ما تسكّر الصفحة.',
+      okTitle: 'صح ✓', badTitle: 'مش صح ✗', okWhy: 'الجواب مضبوط. إذا بدك تتأكّد من الطريقة، شوف الخطوات.',
+      namedMistake: 'الغلطة بالاسم', notMatching: 'الجواب ما طابق', whereWrong: 'وين الغلط', commonMistakes: 'الأغلاط الشائعة', startWhere: 'من وين نبلّش',
+      emptyAnswer: 'اكتب جوابك أول شي.',
+      parseError: 'ما فهمت التعبير. جرّب متل',
+      correctIs: 'الجواب الصح هو:', correctSolutionIs: 'الحل الصح هو',
       footA: 'الدروس من قناة', footB: '، والتمارين مولّدة ومصحّحة بمحرّك رياضي.', footC: 'بلا حساب وبلا تتبّع — تقدّمك محفوظ على جهازك.',
-      allChapters: 'Tous les chapitres', counter: 'justes'
+      allChapters: 'كل الفصول', counter: 'صح'
     },
     fr: {},   // يُملأ لاحقاً — ما في شاشات تتغيّر
     en: {}
@@ -1247,11 +1295,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'ln', name: 'Fonctions logarithmes', fr: 'اللوغاريتم النيبيري',
       branches: ['SV', 'GS'], video: 'UtLwt5FZCyc', videoGS: '1f0EeXrY7G4', video2GS: '8JZc7NgoXxY', order: 4, orderGS: 5, orderSV: 4,
       sections: [
-        { label: 'définition', ar: "Réciproque de la fonction exponentielle, définie sur ]0 ; +∞[ : ln x = y ⟺ x = e^y.", f: '' },
-        { label: 'propriétés', ar: "Produits en sommes, quotients en différences, puissances en facteurs ; ln 1 = 0 et ln e = 1.", f: 'ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n·ln a' },
-        { label: 'dérivée', ar: "Dérivée de ln u : u′/u. Pour u(x) = x : (ln x)′ = 1/x.", f: '(ln u)′ = u′ / u' },
-        { label: 'limites', ar: "En 0⁺ : −∞. En +∞ : +∞, mais plus lentement que x, donc ln x / x → 0.", f: 'lim(x→0⁺) ln x = −∞ ; lim(x→+∞) ln x / x = 0' },
-        { label: 'méthode', ar: "Domaine de définition, puis dérivée, puis tableau de variations, puis courbe.", f: '' }
+        { label: 'définition', fr: "Réciproque de la fonction exponentielle, définie sur ]0 ; +∞[ : ln x = y ⟺ x = e^y.", ar: 'هي fonction عكس exponentielle: معرّفة بس على ]0 ; +∞[، وln x = y يعني x = e^y.', f: '' },
+        { label: 'propriétés', fr: "Produits en sommes, quotients en différences, puissances en facteurs ; ln 1 = 0 et ln e = 1.", ar: 'الضرب بيصير جمع، والقسمة فرق، والأسّ بيطلع معامل. وln 1 = 0 وln e = 1.', f: 'ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(aⁿ) = n·ln a' },
+        { label: 'dérivée', fr: "Dérivée de ln u : u′/u. Pour u(x) = x : (ln x)′ = 1/x.", ar: 'dérivée تبع ln u هي u′/u. ولمّا u = x، بيصير (ln x)′ = 1/x.', f: '(ln u)′ = u′ / u' },
+        { label: 'limites', fr: "En 0⁺ : −∞. En +∞ : +∞, mais plus lentement que x, donc ln x / x → 0.", ar: 'عند 0⁺ بتروح لـ−∞، وعند +∞ بتطلع بلا حدود، بس أبطأ من x، لهيك ln x / x بيروح لصفر.', f: 'lim(x→0⁺) ln x = −∞ ; lim(x→+∞) ln x / x = 0' },
+        { label: 'méthode', fr: "Domaine de définition, puis dérivée, puis tableau de variations, puis courbe.", ar: 'أول شي domaine de définition، بعدين dérivée، بعدين tableau de variations، وبالآخر courbe.', f: '' }
       ],
       formulas: [
         { e: 'ln(ab) = ln a + ln b', n: 'produit' },
@@ -1367,7 +1415,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       branches: ['SV', 'GS'], video: 'J6IlX5mZ-XU', videoGS: 'bmzJMRh-iOc', videoSV: 'J6IlX5mZ-XU', order: 11, orderGS: 1, orderSV: 1,
       sections: [
         { label: 'continuité', fr: "f est continue en x₀ quand sa limite en ce point est sa valeur : la courbe ne se coupe pas.", ar: 'fonction continue بنقطة إذا كانت limite عندها هي valeur تبع fonction بنفس النقطة. يعني courbe بلا فجوة.', f: 'lim(x→x₀) f(x) = f(x₀)' },
-        { label: 'TVI', fr: "Sur un intervalle, si f est continue et prend des valeurs de signes contraires aux bornes, l'équation f(x) = 0 a au moins une solution.", ar: 'إذا كانت fonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution وحيدة جواتو.', f: 'f(a)·f(b) < 0 ⟹ ∃c : f(c) = 0' },
+        { label: 'TVI', fr: "Sur un intervalle, si f est continue et prend des valeurs de signes contraires aux bornes, l'équation f(x) = 0 a au moins une solution.", ar: 'إذا كانت fonction continue على intervalle وقيمتها عند الطرفين بإشارتين مختلفتين، في على الأقل solution جواتو. وإذا كانت كمان strictement monotone، فالحل وحيد.', f: 'f(a)·f(b) < 0 ⟹ ∃c : f(c) = 0' },
         { label: 'unicité', fr: "La solution est unique si f est monotone sur l'intervalle ; la monotonie se lit dans le tableau de variations.", ar: 'solution unique إذا كانت fonction monotone على intervalle، ومنبرهن monotonie بجدول التغيّرات.', f: '' },
         { label: 'méthode', fr: "Calculer les valeurs aux bornes, regarder le signe, appliquer le théorème, puis resserrer l'intervalle par le calcul.", ar: 'منحسب valeur عند الطرفين، منشوف الإشارة، منستعمل النظرية، بعدين منضيّق intervalle بالحساب.', f: '' }
       ],
@@ -1518,7 +1566,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   var BRANCHES = {
     SV: { name: 'Sciences de la vie', fr: 'علوم الحياة', short: 'SV' },
-    GS: { name: 'Sciences générales', fr: 'علوم عامة', short: 'GS' }
+    GS: { name: 'Sciences générales', fr: 'علوم عامة', short: 'GS' },
+    BR: { name: 'Brevet', fr: 'البريفيه', short: 'BR' }
   };
 
 
@@ -1716,7 +1765,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   var PROGRAMME = {
     GS: ['cont', 'recip', 'calcul-diff', 'der2', 'ln', 'exp', 'comb', 'prob', 'va', 'int', 'prop-int', 'tech', 'app',
       'cplx-mod', 'cplx-exp', 'cplx-geo', 'hom', 'sim', 'formes'],
-    SV: ['cont', 'recip', 'der2', 'ln', 'exp', 'comb', 'prob', 'va', 'int', 'tech', 'app']
+    SV: ['cont', 'recip', 'der2', 'ln', 'exp', 'comb', 'prob', 'va', 'int', 'tech', 'app'],
+    BR: ['br-reels', 'br-alg', 'br-droites-cercles', 'br-proportion', 'br-droites-repere', 'br-thales', 'br-geo-analytique', 'br-trigo', 'br-systemes']
   };
   function applyProgramme(list) {
     (list || []).forEach(function (c) {
@@ -1728,9 +1778,269 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       c.branches = keep;
       if (keep.indexOf('GS') > -1) c.orderGS = PROGRAMME.GS.indexOf(c.id) + 1;
       if (keep.indexOf('SV') > -1) c.orderSV = PROGRAMME.SV.indexOf(c.id) + 1;
-      c.order = Math.min(c.orderGS || 99, c.orderSV || 99);
+      if (keep.indexOf('BR') > -1) c.orderBR = PROGRAMME.BR.indexOf(c.id) + 1;
+      c.order = Math.min(c.orderGS || 99, c.orderSV || 99, c.orderBR || 99);
     });
   }
+/* ═══ فرع البريفيه (BR) — الفصول الثمانية الرسمية بحسب لائحة CRDP 2025-2026 ═══
+   لائحة CRDP للصف التاسع الأساسي 2025-2026 (النسخة الفرنسية والإنكليزية):
+   1 Nombres réels · 2 Expressions algébriques · 3 Droites et cercles ·
+   4 Proportionnalité et repère · 5 Droites dans un repère · 6 Propriété de Thalès ·
+   7 Géométrie analytique · 8 Relations trigonométriques (I. sin, cos, tan d'un angle aigu)
+   + Systèmes d'équations (موجود بالكتاب وفيه فيديو، بس مش عاللائحة الرسمية للامتحان) */
+(function () {
+  'use strict';
+  var V = 'https://vault-k7m2vq9x-';
+  var BREVET = [
+    {
+      id: 'br-reels', name: 'Les nombres réels', nameEN: 'Real numbers', fr: 'الأعداد الحقيقية',
+      branches: ['BR'], orderBR: 1, video: '', mp4: null,
+      sections: [
+        { label: 'ensembles de nombres',
+          ar: 'كل عدد طبيعي هو صحيح، وكل صحيح هو عشري، وكل عشري هو حقيقي: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. العدد غير العشري متل √2 أو π حقيقي بس مش عشري.',
+          fr: "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : tout entier est décimal, mais un irrationnel comme √2 ou π n'est pas décimal.",
+          en: 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ: every integer is a decimal, but an irrational such as √2 or π is not.' },
+        { label: 'valeur absolue',
+          ar: 'القيمة المطلقة |a| هي المسافة بين a والصفر، وهي دايماً موجبة أو صفر. و|a − b| هي المسافة بين العددين.',
+          fr: "|a| est la distance à zéro ; |a − b| est la distance entre a et b. Elle est toujours positive ou nulle.",
+          en: '|a| is the distance from zero; |a − b| is the distance between a and b. It is never negative.' },
+        { label: 'racines carrées',
+          ar: 'جذر مربّع عدد موجب هو العدد الموجب اللي مربّعه هو هالعدد. و√(a²) = |a|، ومنبسّط الجذور بعامل مربّع كامل.',
+          fr: "√a est le nombre positif dont le carré vaut a ; √(a²) = |a|. On simplifie en sortant un carré parfait : √50 = 5√2.",
+          en: '√a is the positive number whose square is a; √(a²) = |a|. Simplify by pulling out a perfect square: √50 = 5√2.' },
+        { label: 'intervalles et encadrement',
+          ar: 'المجال بين عددين بينكتب بأقواس: ]−2 ; 5] يعني أكبر من −2 وأصغر أو يساوي 5.',
+          fr: 'Un intervalle s\'écrit avec des crochets : ]−2 ; 5] signifie strictement plus grand que −2 et inférieur ou égal à 5.',
+          en: 'An interval uses brackets: ]−2 ; 5] means strictly greater than −2 and less than or equal to 5.' }
+      ],
+      formulas: [
+        { e: '√(a²) = |a|', n: 'racine et valeur absolue' },
+        { e: '√(ab) = √a · √b  (a, b ≥ 0)', n: 'produit de racines' },
+        { e: '|a − b| = distance entre a et b', n: 'distance' }
+      ]
+    },
+    {
+      id: 'br-alg', name: 'Expressions algébriques', nameEN: 'Algebraic expressions', fr: 'العبارات الجبرية',
+      branches: ['BR'], orderBR: 2, video: '', mp4: null,
+      sections: [
+        { label: 'développement',
+          ar: 'النشر هو فكّ الأقواس بالضرب: كل حدّ من الأول بيضرب كل حدّ من التاني.',
+          fr: 'Développer, c\'est distribuer : chaque terme du premier facteur multiplie chaque terme du second.',
+          en: 'Expanding means distributing: each term of the first factor multiplies each term of the second.' },
+        { label: 'identités remarquables',
+          ar: 'التلاتة اللي لازم يكونوا محفوظين: مربّع مجموع، مربّع فرق، وفرق مربّعين.',
+          fr: 'Les trois identités à connaître : (a + b)², (a − b)² et (a − b)(a + b).',
+          en: 'The three identities to know: (a + b)², (a − b)² and (a − b)(a + b).' },
+        { label: 'factorisation',
+          ar: 'التحليل هو عكس النشر: عامل مشترك، أو فرق مربّعين، أو ثلاثي حدود.',
+          fr: 'Factoriser, c\'est l\'opération inverse : facteur commun, différence de deux carrés, ou trinôme.',
+          en: 'Factorising is the reverse: common factor, difference of two squares, or a trinomial.' },
+        { label: 'équations et inéquations',
+          ar: 'منحلّ معادلة منعزل المجهول على طرف، ومننتبه إذا ضربنا أو قسمنا على عدد سالب فإشارة المتراجحة بتنقلب.',
+          fr: 'On isole l\'inconnue ; en multipliant ou divisant une inéquation par un nombre négatif, le sens change.',
+          en: 'Isolate the unknown; multiplying or dividing an inequality by a negative number flips its sign.' }
+      ],
+      formulas: [
+        { e: '(a + b)² = a² + 2ab + b²', n: 'carré d\'une somme' },
+        { e: '(a − b)² = a² − 2ab + b²', n: 'carré d\'une différence' },
+        { e: '(a − b)(a + b) = a² − b²', n: 'différence de deux carrés' }
+      ]
+    },
+    {
+      id: 'br-droites-cercles', name: 'Droites et cercles', nameEN: 'Lines and circles', fr: 'المستقيمات والدوائر',
+      branches: ['BR'], orderBR: 3, video: '',
+      mp4: { FR: V + 'j.pages.dev/f/brevet-fr-l1-droites-et-cercles.mp4', EN: V + 'b.pages.dev/f/brevet-en-l1-lines-and-circles.mp4' },
+      poster: { FR: V + 'j.pages.dev/p/brevet-fr-l1-droites-et-cercles.jpg', EN: V + 'b.pages.dev/p/brevet-en-l1-lines-and-circles.jpg' },
+      sections: [
+        { label: 'médiatrice',
+          ar: 'المحور العمودي لقطعة هو مجموعة النقاط اللي بعيدة بنفس المسافة عن طرفيها، وهو عمودي عليها وبيقطعها بالنص.',
+          fr: 'La médiatrice d\'un segment est l\'ensemble des points équidistants de ses extrémités : perpendiculaire au segment, en son milieu.',
+          en: 'The perpendicular bisector of a segment is the set of points equidistant from its ends: perpendicular, through the midpoint.' },
+        { label: 'tangente',
+          ar: 'المماس لدائرة بنقطة هو المستقيم اللي بيلمسها بهالنقطة بس، وهو عمودي على نصف القطر بهالنقطة.',
+          fr: 'La tangente en un point d\'un cercle est la droite qui touche le cercle en ce seul point ; elle est perpendiculaire au rayon en ce point.',
+          en: 'The tangent at a point of a circle touches it at that point only and is perpendicular to the radius there.' },
+        { label: 'positions relatives',
+          ar: 'قارن المسافة من المركز للمستقيم مع نصف القطر: أبعد يعني خارج، مساوية يعني مماس، أقرب يعني قاطع.',
+          fr: 'On compare la distance du centre à la droite avec le rayon : plus grande, la droite est extérieure ; égale, tangente ; plus petite, sécante.',
+          en: 'Compare the distance from the centre to the line with the radius: larger, the line is outside; equal, tangent; smaller, secant.' },
+        { label: 'cercles du triangle',
+          ar: 'الدائرة المحيطة بالثلث مركزها نقطة تقاطع محاور أضلاعه، والدائرة المحاطة بمركزها تقاطع منصّفات زواياه.',
+          fr: 'Le cercle circonscrit a pour centre l\'intersection des médiatrices ; le cercle inscrit, l\'intersection des bissectrices.',
+          en: 'The circumscribed circle is centred at the intersection of the perpendicular bisectors; the inscribed circle at the angle bisectors.' }
+      ],
+      formulas: [
+        { e: 'd = r  ⟹  la droite est tangente', n: 'tangence' },
+        { e: 'MA = MB  ⟺  M ∈ médiatrice de [AB]', n: 'médiatrice' }
+      ]
+    },
+    {
+      id: 'br-proportion', name: 'Proportionnalité et repère', nameEN: 'Proportion and coordinates', fr: 'التناسب والمعلم',
+      branches: ['BR'], orderBR: 4, video: '',
+      mp4: { FR: V + 'j.pages.dev/f/brevet-fr-l2-proportionnalite-et-repere.mp4', EN: V + 'f.pages.dev/f/brevet-en-l2-proportion-v2.mp4' },
+      poster: { FR: V + 'j.pages.dev/p/brevet-fr-l2-proportionnalite-et-repere.jpg', EN: V + 'f.pages.dev/p/brevet-en-l2-proportion-v2.jpg' },
+      sections: [
+        { label: 'tableau de proportionnalité',
+          ar: 'الجدول تناسبي إذا ضربنا كل قيم السطر الأول بنفس العدد لنطلع السطر التاني. هالعدد هو معامل التناسب.',
+          fr: 'Un tableau est de proportionnalité si l\'on passe d\'une ligne à l\'autre en multipliant toujours par le même nombre : le coefficient.',
+          en: 'A table is proportional when each value of one row is multiplied by the same number to get the other row.' },
+        { label: 'coefficient',
+          ar: 'معامل التناسب k = y ÷ x، وبيخلّينا نكتب y = k × x.',
+          fr: 'Le coefficient k = y ÷ x permet d\'écrire y = k × x.',
+          en: 'The coefficient k = y ÷ x gives y = k × x.' },
+        { label: 'repère et coordonnées',
+          ar: 'كل نقطة إلها إحداثي أفقي (abscisse) وإحداثي عمودي (ordonnée)، ومنكتبها (x ; y).',
+          fr: 'Chaque point a une abscisse et une ordonnée, notées (x ; y).',
+          en: 'Every point has an x-coordinate and a y-coordinate, written (x ; y).' },
+        { label: 'lecture graphique',
+          ar: 'إذا الرسم طلع مستقيم مارق من المبدأ، فالتناسب موجود، والقراءة من الرسم بتعطي القيمة المطلوبة.',
+          fr: 'Si les points sont alignés avec l\'origine, la situation est proportionnelle et le graphique donne directement la valeur cherchée.',
+          en: 'If the points line up with the origin, the situation is proportional and the graph gives the value directly.' }
+      ],
+      formulas: [
+        { e: 'y = k · x', n: 'proportionnalité' },
+        { e: 'k = y / x  (x ≠ 0)', n: 'coefficient' }
+      ]
+    },
+    {
+      id: 'br-droites-repere', name: 'Droites dans un repère', nameEN: 'Lines in a coordinate system', fr: 'المستقيمات في المعلم',
+      branches: ['BR'], orderBR: 5, video: '',
+      mp4: { FR: V + 'i.pages.dev/f/brevet-fr-l3-droites-dans-un-repere.mp4', EN: V + 'f.pages.dev/f/brevet-en-l3-coordinate-system-v2.mp4' },
+      poster: { FR: V + 'i.pages.dev/p/brevet-fr-l3-droites-dans-un-repere.jpg', EN: V + 'f.pages.dev/p/brevet-en-l3-coordinate-system-v2.jpg' },
+      sections: [
+        { label: 'équation de droite',
+          ar: 'كل مستقيم غير عمودي بينكتب y = ax + b: a هو الميل و b هو تقاطع المستقيم مع محور العينات.',
+          fr: 'Toute droite non verticale s\'écrit y = ax + b : a est le coefficient directeur, b l\'ordonnée à l\'origine.',
+          en: 'Every non-vertical line is written y = ax + b: a is the gradient, b the y-intercept.' },
+        { label: 'coefficient directeur',
+          ar: 'الميل = فرق العينات ÷ فرق الفواصل بين نقطتين من المستقيم. وإذا كان موجب المستقيم بيطلع، وإذا سالب بينزل.',
+          fr: 'a = (yB − yA) / (xB − xA) : positif, la droite monte ; négatif, elle descend.',
+          en: 'a = (yB − yA) / (xB − xA): positive means the line rises, negative means it falls.' },
+        { label: 'parallélisme',
+          ar: 'مستقيمان متوازيان إذا كان إلهما نفس الميل a، وبيختلفوا بس بـ b.',
+          fr: 'Deux droites sont parallèles si elles ont le même coefficient directeur a et des b différents.',
+          en: 'Two lines are parallel when they have the same gradient a and different b.' },
+        { label: 'droite verticale',
+          ar: 'المستقيم العمودي ما بينكتبش y = ax + b، بينكتب x = c، وكل نقاطه إلها نفس الفاصلة.',
+          fr: 'Une droite verticale ne s\'écrit pas y = ax + b mais x = c : tous ses points ont la même abscisse.',
+          en: 'A vertical line is written x = c, not y = ax + b: all its points share the same x.' }
+      ],
+      formulas: [
+        { e: 'y = a x + b', n: 'équation réduite' },
+        { e: 'a = (yB − yA) / (xB − xA)', n: 'coefficient directeur' }
+      ]
+    },
+    {
+      id: 'br-thales', name: 'Propriété de Thalès', nameEN: "Thales' property", fr: 'خاصية طاليس',
+      branches: ['BR'], orderBR: 6, video: '',
+      mp4: { FR: V + 'i.pages.dev/f/brevet-fr-l4-propriete-de-thales.mp4', EN: V + 'g.pages.dev/f/brevet-en-l4-thales-v2.mp4' },
+      poster: { FR: V + 'i.pages.dev/p/brevet-fr-l4-propriete-de-thales.jpg', EN: V + 'g.pages.dev/p/brevet-en-l4-thales-v2.jpg' },
+      sections: [
+        { label: 'configuration',
+          ar: 'إذا كان MN موازي لـ BC بنقطة M على AB و N على AC، فالمثلثان متشابهان والأنصبة متساوية.',
+          fr: 'Si MN est parallèle à BC, avec M sur (AB) et N sur (AC), les triangles sont semblables et les rapports égaux.',
+          en: 'If MN is parallel to BC, with M on (AB) and N on (AC), the triangles are similar and the ratios are equal.' },
+        { label: 'égalité des rapports',
+          ar: 'AM/AB = AN/AC = MN/BC. منستعملها لحساب طول ناقص.',
+          fr: 'AM/AB = AN/AC = MN/BC : c\'est ce qui permet de calculer une longueur manquante.',
+          en: 'AM/AB = AN/AC = MN/BC: this is what lets you find a missing length.' },
+        { label: 'réciproque',
+          ar: 'إذا كانت الأنصبة متساوية والنقط بنفس الترتيب، فالمستقيمان متوازيان.',
+          fr: 'Si les rapports sont égaux et les points dans le même ordre, alors les droites sont parallèles.',
+          en: 'If the ratios are equal and the points are in the same order, the lines are parallel.' },
+        { label: 'agrandissement et réduction',
+          ar: 'المثلث الصغير هو تكبير أو تصغير للتاني بمعامل k، والمساحات بتتغيّر بـ k².',
+          fr: 'Le petit triangle est un agrandissement ou une réduction du grand de rapport k ; les aires varient en k².',
+          en: 'The small triangle is the large one scaled by k; areas scale by k².' }
+      ],
+      formulas: [
+        { e: 'AM/AB = AN/AC = MN/BC', n: 'Thalès' },
+        { e: 'aire × k²', n: 'agrandissement-réduction' }
+      ]
+    },
+    {
+      id: 'br-geo-analytique', name: 'Géométrie analytique', nameEN: 'Analytic geometry', fr: 'الهندسة التحليلية',
+      branches: ['BR'], orderBR: 7, video: '', mp4: null,
+      sections: [
+        { label: 'milieu d\'un segment',
+          ar: 'إحداثيات منتصف قطعة هي معدّل الفواصل ومعدّل العينات.',
+          fr: 'Le milieu de [AB] a pour coordonnées la moyenne des abscisses et la moyenne des ordonnées.',
+          en: 'The midpoint of [AB] has the average x and the average y.' },
+        { label: 'distance',
+          ar: 'المسافة بين نقطتين بتجي من مبرهنة فيثاغورس على الفرقين.',
+          fr: 'La distance AB vient de Pythagore appliqué aux différences de coordonnées.',
+          en: 'The distance AB comes from Pythagoras applied to the coordinate differences.' },
+        { label: 'alignement',
+          ar: 'ثلاث نقاط على استقامة وحدة إذا كان ميل AB يساوي ميل AC.',
+          fr: 'Trois points sont alignés si le coefficient de (AB) égale celui de (AC).',
+          en: 'Three points are collinear when the gradient of (AB) equals that of (AC).' },
+        { label: 'parallèles et perpendiculaires',
+          ar: 'متوازيان إذا نفس الميل، ومتعامدان إذا حاصل ضرب الميلين يساوي −1.',
+          fr: 'Parallèles : même coefficient directeur. Perpendiculaires : le produit des coefficients vaut −1.',
+          en: 'Parallel: same gradient. Perpendicular: the product of the gradients is −1.' }
+      ],
+      formulas: [
+        { e: 'M((xA + xB)/2 ; (yA + yB)/2)', n: 'milieu' },
+        { e: 'AB = √((xB − xA)² + (yB − yA)²)', n: 'distance' },
+        { e: 'a · a′ = −1', n: 'perpendiculaires' }
+      ]
+    },
+    {
+      id: 'br-trigo', name: 'Relations trigonométriques', nameEN: 'Trigonometric relations', fr: 'النسب المثلثية',
+      branches: ['BR'], orderBR: 8, video: '', mp4: null,
+      sections: [
+        { label: 'cosinus, sinus, tangente',
+          ar: 'بمثلث قائم: cos = المجاور ÷ الوتر، sin = المقابل ÷ الوتر، tan = المقابل ÷ المجاور.',
+          fr: 'Dans un triangle rectangle : cos = adjacent/hypoténuse, sin = opposé/hypoténuse, tan = opposé/adjacent.',
+          en: 'In a right triangle: cos = adjacent/hypotenuse, sin = opposite/hypotenuse, tan = opposite/adjacent.' },
+        { label: 'choisir la bonne relation',
+          ar: 'شوف شو معك وشو ناقص: إذا ناقص الوتر استعمل sin أو cos، وإذا ناقص ضلع استعمل tan.',
+          fr: 'On choisit selon ce qu\'on connaît : hypoténuse inconnue, on prend sin ou cos ; côté inconnu, on prend tan.',
+          en: 'Choose by what you know: missing hypotenuse, use sin or cos; missing side, use tan.' },
+        { label: 'angles complémentaires',
+          ar: 'إذا زاويتان متتامّتان (مجموعهما 90°)، فـ sin وحدة = cos التانية.',
+          fr: 'Si deux angles sont complémentaires (somme 90°), le sinus de l\'un est le cosinus de l\'autre.',
+          en: 'If two angles are complementary (sum 90°), the sine of one is the cosine of the other.' },
+        { label: 'relation fondamentale',
+          ar: 'cos² + sin² = 1 دايماً، ومنها منطلع وحدة إذا معنا التانية.',
+          fr: 'cos² + sin² = 1 toujours, ce qui permet de déduire l\'une des deux valeurs.',
+          en: 'cos² + sin² = 1 always, which gives one value from the other.' }
+      ],
+      formulas: [
+        { e: 'cos = adjacent / hypoténuse', n: 'cosinus' },
+        { e: 'sin = opposé / hypoténuse', n: 'sinus' },
+        { e: 'tan = opposé / adjacent', n: 'tangente' },
+        { e: 'cos² + sin² = 1', n: 'relation fondamentale' }
+      ]
+    },
+    {
+      id: 'br-systemes', name: "Systèmes d'équations", nameEN: 'Systems of equations', fr: 'جمل المعادلات',
+      branches: ['BR'], orderBR: 9, video: '',
+      mp4: { FR: V + 'j.pages.dev/f/brevet-fr-l5-systemes-equations.mp4', EN: V + 'h.pages.dev/f/brevet-en-l5-systems-of-equations-v2.mp4' },
+      poster: { FR: V + 'j.pages.dev/p/brevet-fr-l5-systemes-equations.jpg', EN: V + 'h.pages.dev/p/brevet-en-l5-systems-of-equations-v2.jpg' },
+      sections: [
+        { label: 'substitution',
+          ar: 'منعزل مجهول من معادلة ومنعوّضه بالتانية، فمنوصل لمعادلة بمجهول واحد.',
+          fr: 'On isole une inconnue dans une équation et on la remplace dans l\'autre : il reste une équation à une inconnue.',
+          en: 'Isolate one unknown in one equation, substitute it into the other, and one unknown is left.' },
+        { label: 'combinaison',
+          ar: 'منجمع أو منطرح المعادلتين كرمال نشيل مجهول.',
+          fr: 'On additionne ou soustrait les deux équations pour éliminer une inconnue.',
+          en: 'Add or subtract the two equations to eliminate one unknown.' },
+        { label: 'interprétation graphique',
+          ar: 'حلّ الجملة هو نقطة تقاطع المستقيمين: تقاطع وحيد، أو توازي (بلا حل)، أو نفس المستقيم (حلول لا نهائية).',
+          fr: 'La solution est le point d\'intersection des deux droites : un point, aucune (parallèles) ou une infinité (confondues).',
+          en: 'The solution is where the two lines meet: one point, none (parallel) or infinitely many (same line).' }
+      ],
+      formulas: [
+        { e: 'ax + by = c ; a′x + b′y = c′', n: 'système 2 × 2' },
+        { e: 'a/a′ ≠ b/b′  ⟹  solution unique', n: 'droites sécantes' }
+      ]
+    }
+  ];
+  for (var i = 0; i < BREVET.length; i++) CHAPTERS.push(BREVET[i]);
+})();
+
   applyProgramme(CHAPTERS);
 
   global.CONTENT = { meta: META, chapters: CHAPTERS, branches: BRANCHES, questionBank: QUESTION_BANK, generators: GENERATORS, programme: PROGRAMME, applyProgramme: applyProgramme };
@@ -1849,7 +2159,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       id: 'es-denombrement', name: 'Dénombrement', fr: 'العدّ والترتيب',
       branches: ['ES'], video: 'axlEU8cFuHY', order: 7, orderES: 7,
       sections: [
-        { label: 'principe multiplicatif', fr: "Si un premier choix offre n possibilités et un second m possibilités, l'ensemble des deux offre n × m possibilités.", ar: 'إذا كان في اختيار أول بـ n طريقة واختيار تاني بـ m طريقة، فمجموع الطرق للسوا سوا هو n × m.', f: '' },
+        { label: 'principe multiplicatif', fr: "Si un premier choix offre n possibilités et un second m possibilités, l'ensemble des deux offre n × m possibilités.", ar: 'إذا كان في اختيار أول بـ n طريقة واختيار تاني بـ m طريقة، فعدد الطرق للسوا سوا هو n × m.', f: '' },
         { label: 'arrangements', fr: "L'ordre compte : nombre de façons de choisir p éléments parmi n en les ordonnant.", ar: 'الترتيب بيهمّ: عدد الطرق لاختيار p عنصر من n عنصر بالترتيب.', f: 'A(n,p) = n!/(n−p)!' },
         { label: 'combinaisons', fr: "L'ordre ne compte pas : nombre de sous-ensembles de p éléments parmi n.", ar: 'الترتيب ما بيهمّ: عدد المجموعات الجزئية اللي فيها p عنصر من n.', f: 'C(n,p) = n!/(p!(n−p)!)' },
         { label: 'binôme', fr: "Le développement de (a + b)ⁿ vient des coefficients du binôme ; chaque terme porte un coefficient C(n,k).", ar: 'نشر (a + b)ⁿ بيجي من معاملات نيوتن، وكل حدّ فيه معامل C(n,k).', f: '(a+b)ⁿ = Σ C(n,k)·aᵏ·bⁿ⁻ᵏ' }
@@ -2149,7 +2459,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var root = -b / (6 * a);
     var items = [
       { q: 'إذا f″(x) > 0 على مجال، شو بيصير بcourbe على هdomaine؟', a: 'محدّب (convexe)', w: ['مقعّر (concave)', 'خط مستقيم'], why: 'signe f″ موجبة يعني dérivée بتكبر، يعني courbe فوق مماساتها.' },
-      { q: 'point d’inflexion (point d’inflexion) شو بتميّزها؟', a: 'f″ بتغيّر إشارتها', w: ['f′ = 0', 'f = 0'], why: 'inflexion مرتبط بتغيّر convexité، مش بracines f.' }
+      { q: 'نقطة الانعطاف (point d’inflexion) شو بتميّزها؟', a: 'f″ بتغيّر إشارتها', w: ['f′ = 0', 'f = 0'], why: 'inflexion مرتبط بتغيّر convexité، مش بracines f.' }
     ];
     var it = pick(items);
     return {
@@ -2162,7 +2472,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = ri(1, 3), p = nz(-4, 3), q = p + 2 * ri(1, 4), d = nz(-3, 3);
     var b = -a * (p + q), c = (p + q) / 2;
     return {
-      prompt: 'f(x) = ' + (a === 1 ? '' : a) + 'x²' + (b === 0 ? '' : sgn(b) + 'x') + sgn(d) + ' على [' + p + ' ; ' + q + ']، و f(' + p + ') = f(' + q + '). برهن بRoller إنّ في c بحيث f′(c) = 0، وعيّن c.',
+      prompt: 'f(x) = ' + (a === 1 ? '' : a) + 'x²' + (b === 0 ? '' : sgn(b) + 'x') + sgn(d) + ' على [' + p + ' ; ' + q + ']، و f(' + p + ') = f(' + q + '). برهن بمبرهنة Rolle إنّ في c بحيث f′(c) = 0، وعيّن c.',
       placeholder: 'c = …',
       kind: 'num', answer: c, tol: 0.001, traps: [],
       steps: [
@@ -2814,7 +3124,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   }
 
   // ── النداء: مهلة، محاولة تانية، وبعدها gemma، وبعدها رسالة واضحة ────────
-  var TIMEOUT = 9000;
+  var TIMEOUT = 25000;   // الجواب البطيء بيوصل بـ20 ثانية؛ 9 ثواني كانت تقطعو وتقول للتلميذ إنّ المدرّس واقف
+  var SLOW_AT = 6000;    // بعد ست ثواني منقول "لسا عم فكّر" بدل ما يقرأها التلميذ إنّ المدرّس وقع
   var FALLBACK = 'gemma-4-31b-it';
   var lastStatus = 'idle';
 
@@ -2824,7 +3135,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var opts = {
       method: 'POST',
       headers: { 'content-type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ model: model, message: payload.message, image: payload.image, context: payload.context, history: payload.history || [] })
+      body: JSON.stringify({ model: model, message: payload.message, mode: payload.mode || 'steps', image: payload.image, context: payload.context, history: payload.history || [] })
     };
     if (ctl) opts.signal = ctl.signal;
     return fetch(url(), opts).then(function (r) {
@@ -2839,16 +3150,19 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     });
   }
 
-  function ask(payload) {
+  function ask(payload, onSlow) {
     if (!enabled()) return Promise.resolve({ unavailable: true });
     lastStatus = 'asking';
+    function slow(why) { try { if (onSlow) onSlow(why); } catch (e) { } }
+    var slowTimer = setTimeout(function () { slow('slow'); }, SLOW_AT);
     return callOnce(MODEL, payload).then(function (r1) {
-      if (r1) { lastStatus = 'ok'; return r1; }
-      lastStatus = 'retry';
+      if (r1) { clearTimeout(slowTimer); lastStatus = 'ok'; return r1; }
+      lastStatus = 'retry'; slow('retry');
       return callOnce(MODEL, payload).then(function (r2) {
-        if (r2) { lastStatus = 'ok'; return r2; }
-        lastStatus = 'fallback';
+        if (r2) { clearTimeout(slowTimer); lastStatus = 'ok'; return r2; }
+        lastStatus = 'fallback'; slow('fallback');
         return callOnce(FALLBACK, payload).then(function (r3) {
+          clearTimeout(slowTimer);
           if (r3) { lastStatus = 'ok'; return r3; }
           lastStatus = 'down';
           return { unavailable: true };
@@ -2857,9 +3171,467 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     });
   }
 
-  function askImage(payload) { return ask(payload); }
+  function askImage(payload, onSlow) { return ask(payload, onSlow); }
 
   global.TUTOR = { ask: ask, askImage: askImage, status: function () { return lastStatus; }, context: context, enabled: enabled, progress: P, model: MODEL, setUrl: function (u) { TUTOR_URL = u; } };
+})(window);
+/* طباعة الرياضيات: KaTeX محلي (katex/ على نفس الموقع) مع رجوع آمن لـ mathify.
+   الترجمة ميكانيكية ومحدودة — إذا في أي شك، منرجع للصيغة القديمة بلا ما نغلط. */
+(function (g) {
+  'use strict';
+  var HN = (typeof location !== 'undefined' && location.hostname) ? location.hostname : '';
+  var TEXBASE = (HN.indexOf('pages.dev') > -1 || HN === 'localhost' || HN === '') ? '' : 'https://bac-maths-95c.pages.dev/';
+  var S = { ready: false, loading: false, q: [] };
+
+  function ensureTex(cb) {
+    if (S.ready) { if (cb) cb(); return; }
+    if (S.loading) { if (cb) S.q.push(cb); return; }
+    S.loading = true; if (cb) S.q.push(cb);
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = TEXBASE + 'katex/katex.min.css';
+    document.head.appendChild(l);
+    var s = document.createElement('script');
+    s.src = TEXBASE + 'katex/katex.min.js';
+    s.onload = function () { S.ready = true; S.loading = false; var q = S.q; S.q = []; q.forEach(function (f) { try { f && f(); } catch (e) { } }); };
+    s.onerror = function () { S.loading = false; S.q = []; };
+    document.head.appendChild(s);
+  }
+
+  var AR = /[\u0621-\u064A\u0660-\u0669]/;
+  function sup(n) { return '^{' + n + '}'; }
+
+  function texTranslate(s) {
+    var t = String(s == null ? '' : s).trim();
+    if (!t || AR.test(t)) return null;
+    t = t.replace(/[−–]/g, '-').replace(/×/g, '\\times ').replace(/÷/g, '\\div ')
+      .replace(/≤/g, '\\le ').replace(/≥/g, '\\ge ').replace(/≠/g, '\\ne ')
+      .replace(/∈/g, '\\in ').replace(/∞/g, '\\infty ')
+      .replace(/π/g, '\\pi ').replace(/²/g, sup('2')).replace(/³/g, sup('3'))
+      .replace(/′/g, "'").replace(/∫/g, '\\int ').replace(/Σ/g, '\\sum ');
+    t = t.replace(/→/g, '\\to ').replace(/،/g, ',');
+    t = t.replace(/√\s*\(([^()]*)\)/g, '\\sqrt{$1}').replace(/√\s*([A-Za-z0-9.]+)/g, '\\sqrt{$1}');
+    t = t.replace(/lim\s*\(\s*([A-Za-z])\s*(?:→|->|\\to)\s*([^)]*)\)/g, '\\lim_{$1 \\to $2}');
+    t = t.replace(/([A-Za-z0-9)\]])\^([A-Za-z0-9.+\-]+)/g, function (m, a, b) { return a + '^{' + b + '}'; });
+    t = t.replace(/([A-Za-z])_([A-Za-z0-9]+)/g, function (m, a, b) { return a + '_{' + b + '}'; });
+    t = t.replace(/\\/g, function (m, i, all) { return m; });
+    if (!/[A-Za-z0-9=<>+\-*/^{}\\]/.test(t)) return null;
+    return t;
+  }
+
+  function mathRender(s, display) {
+    var plain = String(s == null ? '' : s);
+    if (window.katex && S.ready) {
+      var t = texTranslate(plain);
+      if (t) {
+        try { return window.katex.renderToString(t, { throwOnError: true, displayMode: !!display, strict: false, trust: false }); }
+        catch (e) { /* رجوع لتحت */ }
+      }
+    }
+    return g.mathifyFallback ? g.mathifyFallback(plain) : plain;
+  }
+
+  g.TEX = { ensure: ensureTex, translate: texTranslate, render: mathRender, base: TEXBASE, ready: function () { return S.ready; } };
+})(window);
+/* طبقة الرسم: تعبير رياضي → منحنى SVG، مع حارس بيتحقّق من كل رسم قبل ما ينعرض. */
+(function (g) {
+  'use strict';
+
+  // ── 1. قراءة التعبير: محلّل صغير آمن، بلا eval ──────────────────────────
+  function lex(s) {
+    var t = [], i = 0, c;
+    while (i < s.length) {
+      c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[0-9.]/.test(c)) { var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; t.push({ k: 'n', v: parseFloat(s.slice(i, j)) }); i = j; continue; }
+      if (/[a-zA-Z]/.test(c)) { var k = i; while (k < s.length && /[a-zA-Z]/.test(s[k])) k++; t.push({ k: 'i', v: s.slice(i, k) }); i = k; continue; }
+      if ('+-*/^()'.indexOf(c) > -1) { t.push({ k: c }); i++; continue; }
+      throw new Error('حرف ممنوع: ' + c);
+    }
+    return t;
+  }
+  var FN = {
+    ln: Math.log, log: function (x) { return Math.log(x) / Math.LN10; }, exp: Math.exp,
+    sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan
+  };
+  var CONST = { pi: Math.PI, e: Math.E };
+
+  function parse(expr) {
+    var T = lex(String(expr || '').replace(/,/g, '.')), p = 0;
+    function peek() { return T[p]; }
+    function eat(k) { if (T[p] && T[p].k === k) { p++; return true; } return false; }
+    function atom() {
+      var tk = T[p];
+      if (!tk) throw new Error('تعبير ناقص');
+      if (tk.k === 'n') { p++; return function () { return tk.v; }; }
+      if (tk.k === '(') { p++; var e = expr0(); if (!eat(')')) throw new Error('قوس ما انسدّ'); return e; }
+      if (tk.k === 'i') {
+        var name = tk.v.toLowerCase(); p++;
+        if (FN[name]) {
+          var arg;
+          if (eat('(')) { arg = expr0(); if (!eat(')')) throw new Error('قوس ما انسدّ'); }
+          else { arg = unary(); }
+          var f = FN[name]; return function (x) { return f(arg(x)); };
+        }
+        if (name === 'x') return function (x) { return x; };
+        if (name in CONST) { var v = CONST[name]; return function () { return v; }; }
+        throw new Error('اسم مش معروف: ' + name);
+      }
+      throw new Error('رمز غلط');
+    }
+    function unary() { if (eat('-')) { var a = unary(); return function (x) { return -a(x); }; } if (eat('+')) return unary(); return power(); }
+    function power() { var b = atom(); if (eat('^')) { var e = unary(); return function (x) { return Math.pow(b(x), e(x)); }; } return b; }
+    function term() {
+      var l = unary();
+      for (; ;) {
+        if (eat('*')) { var r1 = unary(); l = (function (a, b) { return function (x) { return a(x) * b(x); }; })(l, r1); }
+        else if (eat('/')) { var r2 = unary(); l = (function (a, b) { return function (x) { return a(x) / b(x); }; })(l, r2); }
+        else if (peek() && (peek().k === 'n' || peek().k === 'i' || peek().k === '(')) { var r3 = unary(); l = (function (a, b) { return function (x) { return a(x) * b(x); }; })(l, r3); }
+        else break;
+      }
+      return l;
+    }
+    function expr0() {
+      var l = term();
+      for (; ;) {
+        if (eat('+')) { var r1 = term(); l = (function (a, b) { return function (x) { return a(x) + b(x); }; })(l, r1); }
+        else if (eat('-')) { var r2 = term(); l = (function (a, b) { return function (x) { return a(x) - b(x); }; })(l, r2); }
+        else break;
+      }
+      return l;
+    }
+    var fn = expr0();
+    if (p < T.length) throw new Error('زوائد بالتعبير');
+    return fn;
+  }
+
+  function compile(e) {
+    try { var f = parse(e); var t = f(0.37); if (typeof t !== 'number') throw new Error('مش دالة'); return { ok: true, fn: f }; }
+    catch (err) { return { ok: false, why: String(err.message || err) }; }
+  }
+  function deriv(fn, x) { var h = 1e-5; return (fn(x + h) - fn(x - h)) / (2 * h); }
+  var fin = function (v) { return typeof v === 'number' && isFinite(v); };
+
+  g.FIGCORE = { compile: compile, deriv: deriv, fin: fin, parse: parse };
+})(window);
+
+/* الحارس: ما في رسم بينعرض قبل ما يتحقّق رقمياً. غلط واحد = الرسم بينشال. */
+(function (g) {
+  'use strict';
+  var C = g.FIGCORE, fin = C.fin;
+  function span(a, b) { return Math.abs(b - a); }
+
+  function pieces(sp) {
+    var out = [];
+    if (Array.isArray(sp.pieces)) sp.pieces.forEach(function (p) { out.push(p); });
+    else out.push({ f: sp.f, xmin: sp.xmin, xmax: sp.xmax });
+    return out;
+  }
+
+  function validatePlot(sp) {
+    var ps = pieces(sp);
+    if (!ps.length) return { ok: false, why: 'ما في تعبير' };
+    var comp = [];
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      if (!fin(p.xmin) || !fin(p.xmax) || p.xmax <= p.xmin) return { ok: false, why: 'مجال غلط' };
+      var c = C.compile(p.f);
+      if (!c.ok) return { ok: false, why: 'تعبير ما بينقرأ: ' + c.why };
+      var good = 0, n = 60;
+      for (var k = 0; k <= n; k++) { var x = p.xmin + (p.xmax - p.xmin) * k / n; if (fin(c.fn(x))) good++; }
+      if (good < n * 0.6) return { ok: false, why: 'الدالة مش معرّفة عالاكثر من المجال' };
+      comp.push({ fn: c.fn, xmin: p.xmin, xmax: p.xmax });
+    }
+    function fnAt(x) {
+      for (var i = 0; i < comp.length; i++) if (x >= comp[i].xmin - 1e-9 && x <= comp[i].xmax + 1e-9) return comp[i].fn(x);
+      return NaN;
+    }
+    function limAt(x) {
+      var l = NaN, r = NaN;
+      comp.forEach(function (c) {
+        if (c.xmax <= x + 1e-9) { var v = c.fn(c.xmax); if (fin(v)) l = v; }
+        if (c.xmin >= x - 1e-9) { var w = c.fn(c.xmin); if (fin(w)) r = w; }
+      });
+      return { l: l, r: r };
+    }
+    var ys = [];
+    comp.forEach(function (c) { for (var k = 0; k <= 40; k++) { var y = c.fn(c.xmin + (c.xmax - c.xmin) * k / 40); if (fin(y) && Math.abs(y) < 1e6) ys.push(y); } });
+    if (!ys.length) return { ok: false, why: 'ما في قيم' };
+    var ymin = sp.ymin, ymax = sp.ymax;
+    if (!fin(ymin) || !fin(ymax) || ymax <= ymin) { ymin = Math.min.apply(null, ys); ymax = Math.max.apply(null, ys); var pad = Math.max(0.6, (ymax - ymin) * 0.14); ymin -= pad; ymax += pad; }
+    var tol = Math.max(0.02, span(ymin, ymax) * 0.012);
+    var xmin = Math.min.apply(null, comp.map(function (c) { return c.xmin; }));
+    var xmax = Math.max.apply(null, comp.map(function (c) { return c.xmax; }));
+    function nice(raw) {
+      var p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p;
+      return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+    }
+    var gx = nice(span(xmin, xmax) / 8), gy = nice(span(ymin, ymax) / 8), xt = [], yt = [], vv;
+    for (vv = Math.ceil(xmin / gx) * gx; vv <= xmax + 1e-9; vv += gx) xt.push(Math.round(vv * 1e6) / 1e6);
+    for (vv = Math.ceil(ymin / gy) * gy; vv <= ymax + 1e-9; vv += gy) yt.push(Math.round(vv * 1e6) / 1e6);
+    if (xt.length < 2 || yt.length < 2) return { ok: false, why: 'graduations ناقصة على المحورين' };
+
+    (sp.points || []).forEach(function (pt) {
+      if (!fin(pt.x) || !fin(pt.y)) throw { why: 'نقطة بلا إحداثيات' };
+      if (pt.open || pt.byLimit) {
+        var lm = limAt(pt.x);
+        var okl = fin(lm.l) && Math.abs(lm.l - pt.y) <= tol * 4;
+        var okr = fin(lm.r) && Math.abs(lm.r - pt.y) <= tol * 4;
+        if (pt.byLimit ? !(okl && okr) : !(okl || okr)) throw { why: 'النقطة المفتوحة (' + pt.x + ';' + pt.y + ') مش عالنهاية' };
+        return;
+      }
+      var v = fnAt(pt.x);
+      if (!fin(v) || Math.abs(v - pt.y) > tol) throw { why: 'النقطة (' + pt.x + ';' + pt.y + ') مش عالمنحنى: f(' + pt.x + ')=' + (fin(v) ? v.toFixed(3) : 'مش معرّفة') };
+    });
+    if (sp.tangent) {
+      var t = sp.tangent, x0 = t.x;
+      if (!fin(x0)) throw { why: 'مماس بلا x' };
+      var fx = fnAt(x0); if (!fin(fx)) throw { why: 'ما في قيمة عند المماس' };
+      var m = C.deriv(fnAt, x0);
+      if (!fin(m)) throw { why: 'المشتقّة ما بتنحسب' };
+      if (fin(t.m) && Math.abs(t.m - m) > Math.max(0.02, Math.abs(m) * 0.03)) throw { why: 'ميل المماس غلط: ' + t.m + ' بدل ' + m.toFixed(3) };
+      if (fin(t.y) && Math.abs(t.y - fx) > tol) throw { why: 'نقطة التماس غلط' };
+      t.m = m; t.y = fx;
+    }
+    (sp.vas || []).forEach(function (a) {
+      if (!fin(a)) throw { why: 'مقارب غلط' };
+      var e = 1e-3, l = fnAt(a - e), r = fnAt(a + e);
+      var big = Math.max(Math.abs(l) || 0, Math.abs(r) || 0);
+      if (fin(l) && fin(r) && big < span(ymin, ymax) * 0.5) throw { why: 'ما في مقارب عمودي عند ' + a };
+    });
+    (sp.has || []).forEach(function (b) {
+      if (!fin(b)) throw { why: 'مقارب أفقي غلط' };
+      var far = Math.abs(fnAt(comp[comp.length - 1].xmax) - b);
+      if (!(far < span(ymin, ymax) * 0.12 || !fin(fnAt(comp[comp.length - 1].xmax)))) throw { why: 'ما في مقارب أفقي عند ' + b };
+    });
+    return { ok: true, ymin: ymin, ymax: ymax, comp: comp, gx: gx, gy: gy, xticks: xt, yticks: yt };
+  }
+
+  function validate(sp) {
+    try {
+      if (!sp || typeof sp !== 'object') return { ok: false, why: 'بلا مواصفات' };
+      var t = sp.type || 'plot';
+      if (t === 'plot') return validatePlot(sp);
+      if (t === 'table') {
+        if (!Array.isArray(sp.cols) || !sp.cols.length) return { ok: false, why: 'جدول بلا أعمدة' };
+        for (var i = 0; i < (sp.rows || []).length; i++) if ((sp.rows[i] || []).length !== sp.cols.length) return { ok: false, why: 'صف بطول غلط' };
+        return { ok: true };
+      }
+      if (t === 'numberline') {
+        if (!fin(sp.min) || !fin(sp.max) || sp.max <= sp.min) return { ok: false, why: 'مجال غلط' };
+        for (var j = 0; j < (sp.marks || []).length; j++) {
+          var m = sp.marks[j];
+          if (!fin(m.x) || m.x < sp.min - 1e-9 || m.x > sp.max + 1e-9) return { ok: false, why: 'علامة برّا المجال' };
+        }
+        return { ok: true };
+      }
+      if (t === 'complex') {
+        var pts = sp.points || [];
+        for (var q = 0; q < pts.length; q++) if (!fin(pts[q].re) || !fin(pts[q].im)) return { ok: false, why: 'نقطة غلط' };
+        return { ok: true };
+      }
+      return { ok: false, why: 'نوع مش معروف: ' + t };
+    } catch (e) { return { ok: false, why: e && e.why ? e.why : String(e && e.message || e) }; }
+  }
+  g.FIGCHECK = { validate: validate };
+})(window);
+
+/* الرسم نفسه: SVG بطابع الموقع (ورق، حبر، أزرق)، عرضه كامل العرض. */
+(function (g) {
+  'use strict';
+  var V = g.FIGCHECK.validate, C = g.FIGCORE, fin = C.fin;
+  var W = 320, H = 200, M = { l: 34, r: 14, t: 14, b: 24 };
+  var COL = { grid: '#E6E1D6', ink: '#14161F', soft: '#5B6070', acc: '#2F5BE8', warn: '#C2410C', paper: '#FFFDF7' };
+  function n(v, d) { var s = Number(v).toFixed(d == null ? 2 : d); return s.replace(/\.?0+$/, ''); }
+  function step(sp) {
+    var raw = sp / 6, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+  }
+  function table(sp) {
+    var h = '<table class="fig-tab"><thead><tr>' + sp.cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+    (sp.rows || []).forEach(function (r) { h += '<tr>' + r.map(function (c, i) { return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; });
+    return h + '</tbody></table>';
+  }
+  function plotSVG(sp) {
+    var ok = V(sp); if (!ok.ok) return '';
+    var xmin = Math.min.apply(null, ok.comp.map(function (c) { return c.xmin; }));
+    var xmax = Math.max.apply(null, ok.comp.map(function (c) { return c.xmax; }));
+    var ymin = ok.ymin, ymax = ok.ymax;
+    var px = function (x) { return M.l + (x - xmin) / (xmax - xmin) * (W - M.l - M.r); };
+    var py = function (y) { return H - M.b - (y - ymin) / (ymax - ymin) * (H - M.t - M.b); };
+    var o = ['<svg class="fig-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img">'];
+    o.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="' + COL.paper + '"/>');
+    var gx = ok.gx, gy = ok.gy;
+    ok.xticks.forEach(function (v) { o.push('<line x1="' + n(px(v), 1) + '" y1="' + M.t + '" x2="' + n(px(v), 1) + '" y2="' + (H - M.b) + '" stroke="' + COL.grid + '" stroke-width="1"/>'); });
+    ok.yticks.forEach(function (v) { o.push('<line x1="' + M.l + '" y1="' + n(py(v), 1) + '" x2="' + (W - M.r) + '" y2="' + n(py(v), 1) + '" stroke="' + COL.grid + '" stroke-width="1"/>'); });
+    if (ymin < 0 && ymax > 0) o.push('<line x1="' + M.l + '" y1="' + n(py(0), 1) + '" x2="' + (W - M.r) + '" y2="' + n(py(0), 1) + '" stroke="' + COL.ink + '" stroke-width="1.4"/>');
+    else o.push('<line x1="' + M.l + '" y1="' + (H - M.b) + '" x2="' + (W - M.r) + '" y2="' + (H - M.b) + '" stroke="' + COL.ink + '" stroke-width="1.2"/>');
+    if (xmin < 0 && xmax > 0) o.push('<line x1="' + n(px(0), 1) + '" y1="' + M.t + '" x2="' + n(px(0), 1) + '" y2="' + (H - M.b) + '" stroke="' + COL.ink + '" stroke-width="1.4"/>');
+    else o.push('<line x1="' + M.l + '" y1="' + M.t + '" x2="' + M.l + '" y2="' + (H - M.b) + '" stroke="' + COL.ink + '" stroke-width="1.2"/>');
+    var zeroY = (ymin < 0 && ymax > 0) ? py(0) : (H - M.b);
+    var zeroX = (xmin < 0 && xmax > 0) ? px(0) : M.l;
+    var xLabUp = (zeroY > H - M.b - 16);
+    ok.xticks.forEach(function (v) {
+      if (v === 0 && xmin < 0 && xmax > 0) return;
+      o.push('<line x1="' + n(px(v), 1) + '" y1="' + n(zeroY - 3, 1) + '" x2="' + n(px(v), 1) + '" y2="' + n(zeroY + 3, 1) + '" stroke="' + COL.ink + '" stroke-width="1.2"/>');
+      o.push('<text class="fig-tick" x="' + n(px(v), 1) + '" y="' + n(xLabUp ? zeroY - 6 : zeroY + 13, 1) + '" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace" fill="' + COL.ink + '" direction="ltr">' + n(v, 2) + '</text>');
+    });
+    ok.yticks.forEach(function (v) {
+      if (v === 0 && ymin < 0 && ymax > 0) return;
+      o.push('<line x1="' + n(zeroX - 3, 1) + '" y1="' + n(py(v), 1) + '" x2="' + n(zeroX + 3, 1) + '" y2="' + n(py(v), 1) + '" stroke="' + COL.ink + '" stroke-width="1.2"/>');
+      o.push('<text class="fig-tick" x="' + n(zeroX - 5, 1) + '" y="' + n(py(v) + 3.4, 1) + '" font-size="11" text-anchor="end" font-family="ui-monospace,monospace" fill="' + COL.ink + '" direction="ltr">' + n(v, 2) + '</text>');
+    });
+    if (xmin < 0 && xmax > 0 && ymin < 0 && ymax > 0) o.push('<text class="fig-tick" x="' + n(px(0) - 4, 1) + '" y="' + n(py(0) + 12, 1) + '" font-size="11" text-anchor="end" font-family="ui-monospace,monospace" fill="' + COL.ink + '" direction="ltr">0</text>');
+    (sp.vas || []).forEach(function (a) { o.push('<line x1="' + n(px(a), 1) + '" y1="' + M.t + '" x2="' + n(px(a), 1) + '" y2="' + (H - M.b) + '" stroke="' + COL.soft + '" stroke-width="1.2" stroke-dasharray="4 4"/>'); });
+    (sp.has || []).forEach(function (b) { o.push('<line x1="' + M.l + '" y1="' + n(py(b), 1) + '" x2="' + (W - M.r) + '" y2="' + n(py(b), 1) + '" stroke="' + COL.soft + '" stroke-width="1.2" stroke-dasharray="4 4"/>'); });
+    ok.comp.forEach(function (c) {
+      var d = '', prev = null, N = 420;
+      for (var k = 0; k <= N; k++) {
+        var x = c.xmin + (c.xmax - c.xmin) * k / N, y = c.fn(x);
+        if (!fin(y) || y < ymin - (ymax - ymin) * 3 || y > ymax + (ymax - ymin) * 3) { prev = null; continue; }
+        var X = px(x), Y = py(y);
+        if (prev && Math.abs(y - prev.y) > (ymax - ymin) * 1.1) d += ' M' + n(X, 1) + ' ' + n(Y, 1);
+        else d += (prev ? ' L' : ' M') + n(X, 1) + ' ' + n(Y, 1);
+        prev = { y: y };
+      }
+      o.push('<path d="' + d.trim() + '" fill="none" stroke="' + COL.acc + '" stroke-width="2.4" stroke-linecap="round"/>');
+    });
+    if (sp.tangent) {
+      var t = sp.tangent, x0 = t.x, y0 = t.y, m = t.m, half = (xmax - xmin) * 0.34;
+      var ax = x0 - half, bx = x0 + half;
+      o.push('<line x1="' + n(px(ax), 1) + '" y1="' + n(py(y0 + m * (ax - x0)), 1) + '" x2="' + n(px(bx), 1) + '" y2="' + n(py(y0 + m * (bx - x0)), 1) + '" stroke="' + COL.warn + '" stroke-width="1.8" stroke-dasharray="6 3"/>');
+      o.push('<circle cx="' + n(px(x0), 1) + '" cy="' + n(py(y0), 1) + '" r="3.6" fill="' + COL.warn + '"/>');
+    }
+    (sp.points || []).forEach(function (pt) {
+      var X = px(pt.x), Y = py(pt.y);
+      if (pt.open) o.push('<circle cx="' + n(X, 1) + '" cy="' + n(Y, 1) + '" r="4" fill="' + COL.paper + '" stroke="' + COL.acc + '" stroke-width="2"/>');
+      else o.push('<circle cx="' + n(X, 1) + '" cy="' + n(Y, 1) + '" r="4" fill="' + COL.acc + '"/>');
+      if (pt.label) {
+        var rt = X + 6 + String(pt.label).length * 6.2 > W - M.r;
+        o.push('<text x="' + n(rt ? X - 6 : X + 6, 1) + '" y="' + n(Y - 7, 1) + '" font-size="10.5" text-anchor="' + (rt ? 'end' : 'start') + '" font-family="ui-monospace,monospace" fill="' + COL.ink + '" direction="ltr">' + pt.label + '</text>');
+      }
+    });
+    if (!sp.caption) o.push('<text x="' + (W - M.r - 2) + '" y="' + (H - 6) + '" font-size="10" font-family="ui-monospace,monospace" fill="' + COL.soft + '">x</text>');
+    o.push('<text x="4" y="' + (M.t + 8) + '" font-size="10" font-family="ui-monospace,monospace" fill="' + COL.soft + '">y</text>');
+    if (sp.caption) o.push('<text x="' + (W - M.r) + '" y="' + (H - 6) + '" font-size="10" font-family="ui-monospace,monospace" fill="' + COL.soft + '" text-anchor="end" direction="ltr">' + sp.caption + '</text>');
+    o.push('</svg>');
+    return o.join('');
+  }
+  function lineSVG(sp) {
+    var ok = V(sp); if (!ok.ok) return '';
+    var pad = 24, y = H / 2 + 8;
+    var px = function (x) { return pad + (x - sp.min) / (sp.max - sp.min) * (W - 2 * pad); };
+    var o = ['<svg class="fig-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img"><rect width="' + W + '" height="' + H + '" rx="10" fill="' + COL.paper + '"/>'];
+    (sp.segments || []).forEach(function (s) {
+      o.push('<line x1="' + n(px(s.from), 1) + '" y1="' + y + '" x2="' + n(px(s.to), 1) + '" y2="' + y + '" stroke="' + COL.acc + '" stroke-width="6" stroke-linecap="round" opacity=".35"/>');
+      if (s.label) o.push('<text x="' + n((px(s.from) + px(s.to)) / 2, 1) + '" y="' + (y + 26) + '" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace" fill="' + COL.ink + '">' + s.label + '</text>');
+    });
+    o.push('<line x1="' + pad + '" y1="' + y + '" x2="' + (W - pad) + '" y2="' + y + '" stroke="' + COL.ink + '" stroke-width="1.6"/>');
+    (sp.marks || []).forEach(function (m) {
+      var X = px(m.x);
+      o.push('<line x1="' + n(X, 1) + '" y1="' + (y - 6) + '" x2="' + n(X, 1) + '" y2="' + (y + 6) + '" stroke="' + COL.ink + '" stroke-width="1.6"/>');
+      if (m.open) o.push('<circle cx="' + n(X, 1) + '" cy="' + y + '" r="4" fill="' + COL.paper + '" stroke="' + COL.ink + '" stroke-width="2"/>');
+      o.push('<text x="' + n(X, 1) + '" y="' + (y - 12) + '" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace" fill="' + COL.ink + '">' + (m.label != null ? m.label : n(m.x)) + '</text>');
+    });
+    o.push('</svg>');
+    return o.join('');
+  }
+  function complexSVG(sp) {
+    var ok = V(sp); if (!ok.ok) return '';
+    var re = sp.re || [-2, 2], im = sp.im || [-2, 2];
+    if (!sp.xticks) { sp.xticks = []; for (var t1 = Math.ceil(re[0]); t1 <= re[1]; t1++) sp.xticks.push(t1); }
+    if (!sp.yticks) { sp.yticks = []; for (var t2 = Math.ceil(im[0]); t2 <= im[1]; t2++) sp.yticks.push(t2); }
+    var cx = M.l + (W - M.l - M.r) / 2, cy = M.t + (H - M.t - M.b) / 2;
+    var sx = (W - M.l - M.r) / (re[1] - re[0]), sy = (H - M.t - M.b) / (im[1] - im[0]);
+    var px = function (x) { return cx + (x - (re[0] + re[1]) / 2) * sx; };
+    var py = function (y) { return cy - (y - (im[0] + im[1]) / 2) * sy; };
+    var o = ['<svg class="fig-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img"><rect width="' + W + '" height="' + H + '" rx="10" fill="' + COL.paper + '"/>'];
+    o.push('<line x1="' + M.l + '" y1="' + n(cy, 1) + '" x2="' + (W - M.r) + '" y2="' + n(cy, 1) + '" stroke="' + COL.ink + '" stroke-width="1.4"/>');
+    o.push('<line x1="' + n(cx, 1) + '" y1="' + M.t + '" x2="' + n(cx, 1) + '" y2="' + (H - M.b) + '" stroke="' + COL.ink + '" stroke-width="1.4"/>');
+    (sp.xticks || []).forEach(function (v) {
+      if (Math.abs(v) < 1e-9) return;
+      o.push('<line x1="' + n(px(v), 1) + '" y1="' + n(cy - 3, 1) + '" x2="' + n(px(v), 1) + '" y2="' + n(cy + 3, 1) + '" stroke="' + COL.ink + '" stroke-width="1.2"/>');
+      o.push('<text class="fig-tick" x="' + n(px(v), 1) + '" y="' + n(cy + 13, 1) + '" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace" fill="' + COL.ink + '">' + n(v, 2) + '</text>');
+    });
+    (sp.yticks || []).forEach(function (v) {
+      if (Math.abs(v) < 1e-9) return;
+      o.push('<line x1="' + n(cx - 3, 1) + '" y1="' + n(py(v), 1) + '" x2="' + n(cx + 3, 1) + '" y2="' + n(py(v), 1) + '" stroke="' + COL.ink + '" stroke-width="1.2"/>');
+      o.push('<text class="fig-tick" x="' + n(cx - 5, 1) + '" y="' + n(py(v) + 3.4, 1) + '" font-size="11" text-anchor="end" font-family="ui-monospace,monospace" fill="' + COL.ink + '">' + n(v, 2) + '</text>');
+    });
+    if (sp.circle) o.push('<circle cx="' + n(px(sp.circle.re), 1) + '" cy="' + n(py(sp.circle.im), 1) + '" r="' + n(sp.circle.r * sx, 1) + '" fill="none" stroke="' + COL.warn + '" stroke-width="1.6" stroke-dasharray="5 4"/>');
+    (sp.segments || []).forEach(function (s) {
+      o.push('<line x1="' + n(px(s.re1), 1) + '" y1="' + n(py(s.im1), 1) + '" x2="' + n(px(s.re2), 1) + '" y2="' + n(py(s.im2), 1) + '" stroke="' + COL.warn + '" stroke-width="1.8"/>');
+    });
+    (sp.points || []).forEach(function (p) {
+      o.push('<circle cx="' + n(px(p.re), 1) + '" cy="' + n(py(p.im), 1) + '" r="4" fill="' + COL.acc + '"/>');
+      if (p.label) o.push('<text x="' + n(px(p.re) + 6, 1) + '" y="' + n(py(p.im) - 7, 1) + '" font-size="10.5" font-family="ui-monospace,monospace" fill="' + COL.ink + '">' + p.label + '</text>');
+    });
+    o.push('</svg>');
+    return o.join('');
+  }
+  function svg(sp) {
+    if (!sp) return '';
+    var t = sp.type || 'plot';
+    if (t === 'table') return table(sp);
+    if (t === 'numberline') return lineSVG(sp);
+    if (t === 'complex') return complexSVG(sp);
+    return plotSVG(sp);
+  }
+  g.FIG = { svg: svg, check: V, compile: C.compile };
+})(window);
+/* شرح مرسوم مكتوب ومتحقَّق: كل خطوة جملة عربية + سطر رياضيات + رسمة.
+   الأرقام كلها من الحساب، والحارس (FIGCHECK) بيرفض أي رسم ما بيتحقّق. */
+(function (g) {
+  'use strict';
+  var W = { byChapter: {} };
+
+  W.byChapter.cont = {
+    label: 'الاستمرار مش نظرية — منحنى',
+    steps: [
+      {
+        ar: 'الدالة مستمرة على مجال إذا فينا نرسم منحناها بخط واحد، بلا ما نرفع القلم عن الورقة.',
+        m: 'f(x) = x² − 1  (x ∈ [−2 ; 2])',
+        draw: { type: 'plot', f: 'x^2-1', xmin: -2.2, xmax: 2.2, caption: 'f(x)=x^2-1' }
+      },
+      {
+        ar: 'عند النقطة 1: قيمة الدالة صفر، والنهاية عند 1 كمان صفر. النقطة A على المنحنى بلا أي فجوة.',
+        m: 'lim(x→1) f(x) = f(1) = 0',
+        draw: { type: 'plot', f: 'x^2-1', xmin: -2.2, xmax: 2.2, points: [{ x: 1, y: 0, label: 'A(1;0)' }], caption: 'f(x)=x^2-1' }
+      },
+      {
+        ar: 'هيدي دالة تانية. مش معرّفة عند 1، ومنحناها بيمرق من جنب النقطة (1;2) بلا ما يلمسها: هي الفجوة.',
+        m: 'g(x) = (x² − 1)/(x − 1) = x + 1 ، x ≠ 1',
+        draw: {
+          type: 'plot', pieces: [{ f: '(x^2-1)/(x-1)', xmin: -1.2, xmax: 0.9 }, { f: '(x^2-1)/(x-1)', xmin: 1.1, xmax: 2.6 }],
+          points: [{ x: 1, y: 2, open: true, label: '(1;2)' }], caption: 'g(x)=(x^2-1)/(x-1)'
+        }
+      },
+      {
+        ar: 'بما إنّ النهاية موجودة وتساوي 2، فينا نمدّد الدالة عند 1: منعطيها القيمة 2، وبتصير مستمرة عند 1.',
+        m: 'g(1) = lim(x→1) g(x) = 2',
+        draw: {
+          type: 'plot', pieces: [{ f: '(x^2-1)/(x-1)', xmin: -1.2, xmax: 0.9 }, { f: '(x^2-1)/(x-1)', xmin: 1.1, xmax: 2.6 }],
+          points: [{ x: 1, y: 2, byLimit: true, label: '(1;2)' }], caption: 'prolongement par continuité'
+        }
+      },
+      {
+        ar: 'من هون بيطلع أقوى نتيجة: مبرهنة القيم الوسطى. الدالة مستمرة على [0 ; 2]، وقيمتها عند 0 سالبة وعند 2 موجبة، في أكيد نقطة بيناتهن بتبوّي.',
+        m: 'f(0) = −1 < 0 ، f(2) = 3 > 0  ⇒  c ∈ ]0 ; 2[ : f(c) = 0',
+        draw: {
+          type: 'plot', f: 'x^2-1', xmin: -0.4, xmax: 2.2,
+          points: [{ x: 0, y: -1, label: 'f(0)' }, { x: 1, y: 0, label: 'c=1' }, { x: 2, y: 3, label: 'f(2)' }], caption: 'TVI sur [0;2]'
+        }
+      },
+      {
+        ar: 'بلا استمرار المبرهنة ما بتنفع. هي الدالة فيها قفزة عند 1: عند 0 قيمتها سالبة وعند 2 موجبة، ومع هيك ما في ولا نقطة بتعطي صفر.',
+        m: 'h(x) = −1  (x < 1) ، h(x) = 1  (x ≥ 1)',
+        draw: {
+          type: 'plot', pieces: [{ f: '-1', xmin: 0, xmax: 0.97 }, { f: '1', xmin: 1.03, xmax: 2 }],
+          points: [{ x: 0, y: -1, label: 'h(0)' }, { x: 1, y: -1, open: true }, { x: 2, y: 1, label: 'h(2)' }], caption: 'discontinuite: pas de solution'
+        }
+      }
+    ]
+  };
+
+  g.WALK = W;
 })(window);
 /* المدرّس المبرمج: كل تمرين إلو سكربت خطوات مكتوب ومدقوق — بلا موديل وبلا اختراع نص.
    الشكل: { id, prompt, steps: [{ ask, expect: [..], hint, mistake: [{when:[..], say}], praise }], solution: [..] } */
@@ -3952,7 +4724,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     }).join('');
   }
   function mathify(s) {
-    return bidiPass(termize(mathifyCore(deglue(s))));
+    return bidiPass(termize(tidyCoef(mathifyCore(deglue(s)))));
   }
   // سؤال التمرين: عزل كامل بلا منطق السوابق (كان بيقلب المعادلة)
   // المصطلح الفرنسي ملزوق بالـ: ما بينكسر سطر بيناتهن
@@ -3966,8 +4738,15 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         return '<bdi dir="ltr">' + m + '</bdi>';
       });
   }
+  // تنظيم الكتابة للعرض بس (الحساب ما بينلمس): 1x² ← x² ، (−2)·x ← −2x
+  function tidyCoef(s) {
+    var t = String(s == null ? '' : s);
+    t = t.replace(/\(([−-]?\d+(?:[.,]\d+)?)\)\s*[·*]\s*([A-Za-z√π])/g, '$1$2');
+    t = t.replace(/(^|[^0-9A-Za-zÀ-ÿ.,)])1(?=[A-Za-z√π])(?![eE](?![A-Za-z]))/g, '$1');
+    return t;
+  }
   function promptify(s) {
-    return bidiPass(termize(delatex(deglue(String(s == null ? '' : s)))));
+    return bidiPass(termize(tidyCoef(delatex(deglue(String(s == null ? '' : s))))));
   }
   function mathifyCore(s) {
     s = delatex(s);
@@ -4000,22 +4779,26 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   }
   // خطوات الحل: رقم الخطوة ببلوك لحاله أول السطر، والرياضيات معزولة LTR
   // سطر عربي لحاله (يمين)، وتحته سطر الرياضيات لحاله (يسار) — ما منخلط الاتنين بسطر واحد
+  function mathOut(s) {
+    if (window.TEX && TEX.ready()) { var h = TEX.render(s); if (h) return h; }
+    return mathify(s);
+  }
   function stepBody(x) {
     if (x && typeof x === 'object') {
       return (x.ar ? '<div class="stp-ar">' + mathify(x.ar) + '</div>' : '') +
         (x.m ? '<div class="stp-m">' + mathify(x.m) + '</div>' : '');
     }
     var s = String(x == null ? '' : x);
-    if (!ARABIC.test(s)) return '<div class="stp-m">' + mathify(s) + '</div>';
+    if (!ARABIC.test(s)) return '<div class="stp-m">' + mathOut(s) + '</div>';
     // جملة عربية فيها رياضيات: منفصلها سطرين — العربي فوق، والرياضيات تحت لحالها
-    var runs = s.match(/[A-Za-z0-9\u00C0-\u024F\u0391-\u03C9\u0394\u2212\u221E\u03C0\u221A\u222B\u2211=<>+\-*/^().,\[\]|\u00B2\u00B3\u2032\u2033]+/g) || [];
-    var maths = runs.map(function (r) { return r.trim(); }).filter(function (r) { return r && !/^[.,;:]+$/.test(r); });
+    var MSPAN = /[A-Za-z0-9\u00C0-\u024F\u0391-\u03C9=<>+\-*/^().,\[\]|\u00B2\u00B3\u2032\u221E\u03C0\u221A\u222B\u2211]+(?:[ ]+[A-Za-z0-9\u00C0-\u024F=<>+\-*/^().,\[\]|\u00B2\u00B3\u2032\u221E\u03C0\u221A\u222B\u2211]+)*/g;
+    var maths = (s.match(MSPAN) || []).map(function (r) { return r.trim(); }).filter(function (r) { return r && /[0-9=<>+\-*/^]/.test(r); });
     var arabic = s;
-    maths.forEach(function (m) { arabic = arabic.replace(m, ' '); });
+    maths.forEach(function (m) { arabic = arabic.split(m).join(' '); });
     arabic = arabic.replace(/\s{2,}/g, ' ').replace(/\s+([،.:؛!؟])/g, '$1').replace(/([،.:؛!؟])\1+/g, '$1').trim();
     if (!maths.length) return '<div class="stp-ar">' + mathify(s) + '</div>';
     return (arabic ? '<div class="stp-ar">' + mathify(arabic) + '</div>' : '') +
-      '<div class="stp-m">' + mathify(maths.join(' ; ')) + '</div>';
+      '<div class="stp-m">' + mathOut(maths.join(' , ')) + '</div>';
   }
   function stepList(items, cls) {
     return '<div class="stp ' + (cls || '') + '">' + (items || []).map(function (x, i) {
@@ -4023,6 +4806,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         '<span class="stp-n">' + (i + 1) + '</span>' +
         '<span class="stp-x">' + stepBody(x) + '</span></div>';
     }).join('') + '</div>';
+  }
+  function proseBody(txt) {
+    var lines = String(txt == null ? '' : txt).split(/\n+/).map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+    if (!lines.length) return '';
+    return lines.map(function (l) { return '<div class="prs">' + stepBody(l) + '</div>'; }).join('');
   }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]; }); }
 
@@ -4034,7 +4822,15 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     TUTOR.ask({ message: text, context: TUTOR.context(ch, inst, state.branch), history: history }).then(function (res) {
       if (!res) return;
       if (res.unavailable) { chat.push({ who: 'bot', ok: false, badge: t('tutor'), text: t('tutorDown') }); paintChat(ch); return; }
-      chat.push({ who: 'bot', ok: false, badge: 'المدرّس', text: mathify(res.text || ''), steps: (res.steps || []).map(function (x) { return mathify(x); }) });
+      if (res.steps && res.steps.length) {
+        var steps = res.steps.filter(function (x) { return x && (x.ar || x.m); }).map(function (x) {
+          var st = { ar: String(x.ar || ''), m: String(x.m || '') };
+          if (x.draw && typeof x.draw === 'object' && window.FIG && FIG.svg(x.draw)) st.draw = x.draw;
+          return st;
+        });
+        if (steps.length) { TP.walk = { steps: steps, i: 0, model: true }; if (TP.open) renderTutorPanel(); return; }
+      }
+      chat.push({ who: 'bot', ok: false, badge: 'المدرّس', text: proseBody(res.text || '') || mathify(res.text || ''), steps: [] });
       paintChat(ch);
     });
   }
@@ -4157,11 +4953,14 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '</ul></div>';
 
     // lesson
-    var vid = (state.branch && ch['video' + state.branch]) || ch.video;
-    var part1 = (state.branch && ch['video2' + state.branch]) || ch.video2 || null;
+    var MP4L = (state.lang && state.lang[ch.id]) || 'FR';
+    var MP4 = (ch.mp4 && ch.mp4[MP4L]) || null;
+    var MP4POSTER = (ch.poster && ch.poster[MP4L]) || '';
+    var vid = MP4 ? '' : ((state.branch && ch['video' + state.branch]) || ch.video);
+    var part1 = MP4 ? null : ((state.branch && ch['video2' + state.branch]) || ch.video2 || null);
     var part = (state.parts && state.parts[ch.id]) || 'II';
     if (part1 && part === 'I') vid = part1;
-    var playing = state.play[ch.id] && !!vid;
+    var playing = state.play[ch.id] && !!(vid || MP4);
     html += '<div class="card"><h3>' + t('lesson') + '</h3>';
     if (part1) {
       html += '<div class="parts">' +
@@ -4169,7 +4968,15 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         '<button class="chip part' + (part === 'II' ? ' on' : '') + '" onclick="APP.part(\'' + ch.id + '\',\'II\')">' + t('part2') + '</button>' +
         '</div>';
     }
-    if (!vid) {
+    if (MP4) {
+      html += '<div class="parts">' +
+        ['FR', 'EN'].map(function (L) {
+          return '<button class="chip part' + (MP4L === L ? ' on' : '') + '" onclick="APP.lang(\'' + ch.id + '\',\'' + L + '\')">' + (L === 'FR' ? 'Fran\u00e7ais' : 'English') + '</button>';
+        }).join('') + '</div>';
+      html += (playing
+        ? '<div class="video vport"><video controls autoplay playsinline preload="metadata" poster="' + MP4POSTER + '" src="' + MP4 + '"></video></div>'
+        : '<button class="video vport vbtn" onclick="APP.play(\'' + ch.id + '\')" aria-label="' + t('play') + '"><img class="poster" src="' + MP4POSTER + '" alt="" loading="lazy"></button>');
+    } else if (!vid) {
       html += '<div class="novid"><span class="chip soon">' + t('soon') + '</span><p>' + t('noVideo') + '</p></div>';
     } else if (playing) {
       html += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&autoplay=1" title="' + nameOf(ch) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
@@ -4179,8 +4986,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         '</button>';
     }
     html += '<div class="video-meta">' +
-      (vid ? ((playing ? '' : '<button class="playbtn" onclick="APP.play(\'' + ch.id + '\')">▶ ' + t('play') + '</button>') +
-        '<span>من قناة Maths بلا عقدة — Bac</span><a href="https://www.youtube.com/watch?v=' + vid + '" target="_blank" rel="noopener">' + t('openYoutube') + '</a>') : '') +
+      (MP4 ? ((playing ? '' : '<button class="playbtn" onclick="APP.play(\'' + ch.id + '\')">▶ ' + t('play') + '</button>') +
+        '<span>' + (MP4L === 'FR' ? 'النسخة الفرنسية' : 'English version') + ' · Brevet</span><a href="' + MP4 + '" target="_blank" rel="noopener" download>⤓ ' + (MP4L === 'FR' ? 'تنزيل' : 'Download') + '</a>') :
+        (vid ? ((playing ? '' : '<button class="playbtn" onclick="APP.play(\'' + ch.id + '\')">▶ ' + t('play') + '</button>') +
+        '<span>من قناة Maths بلا عقدة — Bac</span><a href="https://www.youtube.com/watch?v=' + vid + '" target="_blank" rel="noopener">' + t('openYoutube') + '</a>') : '')) +
       '</div></div>';
 
     // worked example — same slot in every lesson
@@ -4382,13 +5191,20 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   // ---------- checking ----------
   function parseSafe(s) { try { return E.parse(s); } catch (e) { return null; } }
+  // التلميذ بيكتب "F(x) = … + C" متل ما بيقول مربّع الجواب: ما منعتبر الـC ولا الـ"F(x) =" غلطة
+  function stripConst(v) {
+    var s = String(v == null ? '' : v).trim();
+    s = s.replace(/^[Ff]\s*\(\s*x\s*\)\s*=/, '').trim();
+    s = s.replace(/\s*[+\-−]\s*(?:C|K|const|Cste)(\s*[0-9₀-₉])?\s*$/, '').trim();
+    return s;
+  }
   function matches(student, target, inst) {
     if (inst.kind === 'num') {
       var ast = parseSafe(student); if (!ast) return false;
       var v; try { v = E.ev(ast, {}); } catch (e) { return false; }
       return Math.abs(v - target) <= (inst.tol || 0.001);
     }
-    var a = parseSafe(student), b = parseSafe(target);
+    var a = parseSafe(inst.allowC ? stripConst(student) : student), b = parseSafe(target);
     if (!a || !b) return false;
     if (inst.allowC) return E.sameUpToConstant(a, b);
     return E.same(a, b);
@@ -4416,6 +5232,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   };
   APP.setBranch = function (b) { state.branch = b; store('bac_branch', b); render(); };
   APP.play = function (id) { state.play[id] = true; renderChapter(chapterById(id)); };
+  APP.lang = function (id, L) { if (!state.lang) state.lang = {}; state.lang[id] = L; state.play[id] = false; renderChapter(chapterById(id)); };
   APP.ins = function (t) { var i = document.getElementById('ans'); if (!i) return; i.value += t; };
   APP.choose = function (i) { var ch = currentChapter(); if (!ch) return; submit(instFor(ch).choices[i]); };
   APP.check = function () { var i = document.getElementById('ans'); if (i) submit(i.value); };
@@ -4426,7 +5243,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var inst = instFor(ch), txt = String(val || '').trim();
     var err = document.getElementById('err');
     if (!txt) { if (err) { err.className = 'err show'; err.textContent = 'اكتب جوابك أول شي.'; } return; }
-    if (inst.kind !== 'choice' && !parseSafe(txt)) {
+    if (inst.kind !== 'choice' && !parseSafe(inst.allowC ? stripConst(txt) : txt)) {
       if (err) { err.className = 'err show'; err.textContent = 'ما فهمت التعبير. جرّب متل ' + (inst.placeholder || '3/(3x+2)') + ' وبلا حروف عربية.'; }
       return;
     }
@@ -4493,15 +5310,28 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     chat.push(reply);
     paintChat(ch);
     // إذا Worker موصول، منسأل الموديل ومنستبدل الجواب لمّا يوصل
-    if (TUTOR && TUTOR.enabled() && asksMethod === false || (TUTOR && TUTOR.enabled())) {
+    if (TUTOR && TUTOR.enabled()) {
       var history = chat.slice(-6).map(function (m) { return { role: m.who === 'me' ? 'user' : 'model', text: m.text }; });
-      TUTOR.ask({ message: text, context: TUTOR.context(ch, inst, state.branch), history: history }).then(function (res) {
-        if (!res) return;
+      // فقاعة "عم فكّر" بتضل بالشات لحدّ ما يوصل الجواب: البطء ما بيقرأ "واقف"
+      var pending = { who: 'bot', ok: false, badge: t('tutor'), text: t('thinking'), pending: true };
+      chat.push(pending); paintChat(ch);
+      var onSlow = function (why) { pending.text = (why === 'slow') ? t('thinkingMore') : t('thinkingStill'); paintChat(ch); };
+      TUTOR.ask({ message: text, context: TUTOR.context(ch, inst, state.branch), history: history }, onSlow).then(function (res) {
+        var ix = chat.indexOf(pending); if (ix > -1) chat.splice(ix, 1);
+        if (!res) { paintChat(ch); return; }
         if (res.unavailable) {
           chat.push({ who: 'bot', ok: false, badge: t('tutor'), text: t('tutorDown') });
           paintChat(ch); return;
         }
-        var bot = { who: 'bot', ok: false, badge: 'المدرّس', text: mathify(res.text || ''), steps: (res.steps || []).map(function (x) { return mathify(x); }) };
+        if (res.steps && res.steps.length) {
+          var msteps = res.steps.filter(function (x) { return x && (x.ar || x.m); }).map(function (x) {
+            var st = { ar: String(x.ar || ''), m: String(x.m || '') };
+            if (x.draw && typeof x.draw === 'object' && window.FIG && FIG.svg(x.draw)) st.draw = x.draw;
+            return st;
+          });
+          if (msteps.length) { TP.walk = { steps: msteps, i: 0, model: true }; paintChat(ch); if (TP.open) renderTutorPanel(); return; }
+        }
+        var bot = { who: 'bot', ok: false, badge: 'المدرّس', text: proseBody(res.text || '') || mathify(res.text || ''), steps: [] };
         var last = chat[chat.length - 1];
         if (last && last.who === 'bot' && last.badge === 'من وين تبلّش') { chat[chat.length - 1] = bot; } else { chat.push(bot); }
         paintChat(ch);
@@ -4515,6 +5345,15 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (TP && TP.open) renderTutorPanel();
   }
 
+  function ensureTypeset() {
+    if (!window.TEX || TEX.ready()) return;
+    TEX.ensure(function () {
+      if (ensureTypeset._done) return;
+      ensureTypeset._done = true;
+      try { render(); } catch (e) { }
+      if (TP.open) renderTutorPanel();
+    });
+  }
   function render() {
     var ch = currentChapter();
     if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (TUTOR) TUTOR.progress.open(ch.id); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); if (window.BAC_ACCOUNTS) { try { BAC_ACCOUNTS.touch(ch.id); } catch (e) { } } }
@@ -4524,6 +5363,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ensureTutorFab();
     ensureBoardFab();
     if (TP.open) renderTutorPanel();
+    ensureTypeset();
   }
   // ── اللوح: بيكتب بإيده، والمدرّس بيصحّح وبيسمّي الغلطة ────────────────
   var BOARD = { strokes: [], cur: null, tool: 'pen', on: false };
@@ -4535,7 +5375,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     x.lineCap = 'round'; x.lineJoin = 'round';
     BOARD.strokes.forEach(function (st) {
       x.beginPath(); x.strokeStyle = st.eraser ? '#ffffff' : '#12352b';
-      x.lineWidth = st.eraser ? 34 : 4;
+      x.lineWidth = st.eraser ? 68 : 8;
       st.pts.forEach(function (p, i) { if (i) x.lineTo(p.x, p.y); else x.moveTo(p.x, p.y); });
       x.stroke();
     });
@@ -4553,7 +5393,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '<div class="bwrap">' +
         '<div class="bhead"><b>' + t('board') + '</b><button class="bx" id="bclose">✕</button></div>' +
         '<div class="bhint">' + t('boardHint') + '</div>' +
-        '<canvas id="bcanvas" width="900" height="1150"></canvas>' +
+        '<canvas id="bcanvas" width="1800" height="2300"></canvas>' +
         '<div class="bbar">' +
           '<button class="btn ghost" id="bpen">✏️ ' + t('pen') + '</button>' +
           '<button class="btn ghost" id="bera">🧽 ' + t('eraser') + '</button>' +
@@ -4585,34 +5425,82 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     document.getElementById('bcheck').onclick = boardCheck;
   }
   function closeBoard() { var d = document.getElementById('board'); if (d) d.remove(); BOARD.on = false; BOARD.cur = null; }
+  function boardExport() {
+    var c = boardCanvas(); if (!c) return null;
+    try {
+      var W = c.width, H = c.height, x = c.getContext('2d');
+      var d = x.getImageData(0, 0, W, H).data;
+      var minX = W, minY = H, maxX = 0, maxY = 0, found = false;
+      for (var yy = 0; yy < H; yy += 3) {
+        for (var xx = 0; xx < W; xx += 3) {
+          var i = (yy * W + xx) * 4;
+          if (d[i] < 205 || d[i + 1] < 205 || d[i + 2] < 205) {
+            found = true;
+            if (xx < minX) minX = xx; if (xx > maxX) maxX = xx;
+            if (yy < minY) minY = yy; if (yy > maxY) maxY = yy;
+          }
+        }
+      }
+      if (!found) return null;
+      var pad = 36;
+      minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+      maxX = Math.min(W, maxX + pad); maxY = Math.min(H, maxY + pad);
+      var o = document.createElement('canvas');
+      o.width = maxX - minX; o.height = maxY - minY;
+      o.getContext('2d').drawImage(c, minX, minY, o.width, o.height, 0, 0, o.width, o.height);
+      return o.toDataURL('image/png').split(',')[1];
+    } catch (e) { return null; }
+  }
   function boardCheck() {
     var ch = currentChapter(); if (!ch) return;
-    var feed = document.getElementById('bfeed');
+    var feed = document.getElementById('bfeed'); if (!feed) return;
     if (!BOARD.strokes.length) { feed.innerHTML = '<div class="msg bot">' + t('boardEmpty') + '</div>'; return; }
-    var inst = instFor(ch);
-    feed.innerHTML = '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + t('thinking') + '</div>';
-    var data = boardCanvas().toDataURL('image/png').split(',')[1];
-    TUTOR.askImage({ image: data, message: t('boardAsk'), context: TUTOR.context(ch, inst, state.branch) }).then(function (res) {
-      if (!res) { feed.innerHTML = '<div class="msg bot">' + t('boardFail') + '</div>'; return; }
-      if (res.unavailable) { feed.innerHTML = '<div class="msg bot">' + t('tutorDown') + '</div>'; return; }
-      var raw = String(res.text || '');
-      var read = (raw.match(/قراءة\s*:\s*([^\n]*)/) || [])[1] || '';
-      var fix = (raw.match(/تصحيح\s*:\s*([\s\S]*)/) || [])[1] || '';
-      read = read.trim(); fix = fix.trim();
-      var unreadable = !read || /غير واضح|ما قدرت|لا أستطيع|مش واضح/.test(read);
-      if (unreadable) {
-        feed.innerHTML = '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + t('boardUnreadable') + '</div>' +
+    var panel = document.getElementById('board');
+    if (panel) panel.classList.add('hasres');
+    if (window.TEX) TEX.ensure(function () { if (TP.open) renderTutorPanel(); });
+    feed.innerHTML = '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + t('reading') + '</div>';
+    var data = boardExport();
+    if (!data) { feed.innerHTML = '<div class="msg bot">' + t('boardFail') + '</div>'; return; }
+    TUTOR.ask({ message: 'نقل كتابة الورقة متل ما هي', mode: 'read', image: data, context: TUTOR.context(ch, instFor(ch), state.branch) }, function () {
+      feed.innerHTML = '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + t('thinkingMore') + '</div>';
+    }).then(function (res) {
+      if (!res || res.unavailable) { feed.innerHTML = '<div class="msg bot">' + t('tutorDown') + '</div>'; return; }
+      var rd = res.read || { lines: [], unclear: true };
+      var lines = (rd.lines || []).filter(function (x) { return x && x.trim(); });
+      var hasHole = /\[؟\]/.test(lines.join(' '));
+      if (rd.unclear || !lines.length || hasHole) {
+        feed.innerHTML = '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' +
+          (hasHole ? t('boardHole') : t('boardUnreadable')) + '</div>' +
           '<button class="btn ghost" id="bclear2">' + t('clear') + '</button>';
         var c2 = document.getElementById('bclear2');
         if (c2) c2.onclick = function () { BOARD.strokes = []; boardRedraw(); feed.innerHTML = ''; };
         return;
       }
-      feed.innerHTML =
-        '<div class="bread"><b>' + t('boardRead') + '</b><code>' + read.replace(/[<>&]/g, '') + '</code></div>' +
-        '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + mathify(fix) + '</div>' +
+      feed.innerHTML = '<div class="bread"><b>' + t('boardReadQ') + '</b><code>' + esc(lines.join('\n')).replace(/\n/g, '<br>') + '</code></div>' +
+        '<div class="bconfirm"><button class="btn" id="bok">' + t('boardYes') + '</button>' +
+        '<button class="btn ghost" id="bno">' + t('boardNo') + '</button></div>';
+      document.getElementById('bok').onclick = function () { boardFix(lines, ch); };
+      document.getElementById('bno').onclick = function () { feed.innerHTML = '<div class="msg bot">' + t('boardRetry') + '</div>'; };
+    });
+  }
+  function boardFix(lines, ch) {
+    var feed = document.getElementById('bfeed'); if (!feed) return;
+    feed.innerHTML = '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + t('thinking') + '</div>';
+    var txt = lines.join('\n');
+    TUTOR.ask({ message: 'هيدي كتابة التلميذ متل ما هي، سطر ورا سطر:\n' + txt, mode: 'fix', context: TUTOR.context(ch, instFor(ch), state.branch) }, function () {
+      feed.innerHTML = '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + t('thinkingMore') + '</div>';
+    }).then(function (res) {
+      if (!res || res.unavailable) { feed.innerHTML = '<div class="msg bot">' + t('tutorDown') + '</div>'; return; }
+      var fx = res.fix || null;
+      var text = fx ? fx.fix : String(res.text || '');
+      var ok = !!(fx && fx.ok);
+      var fixHtml = fx ? ('<div class="stp-ar">' + mathify(fx.fix || '') + '</div>' + (fx.math ? '<div class="stp-m">' + mathify(fx.math) + '</div>' : '')) : proseBody(text);
+      feed.innerHTML = '<div class="bread"><b>' + t('boardRead') + '</b><code>' + esc(txt).replace(/\n/g, '<br>') + '</code></div>' +
+        '<div class="msg bot' + (ok ? ' ok' : '') + '"><span class="name">' + t('tutor') + '</span>' + fixHtml + '</div>' +
         '<button class="btn ghost" id="blesson">' + t('openLesson') + '</button>';
       var l = document.getElementById('blesson');
       if (l) l.onclick = function () { closeBoard(); var v = document.getElementById('video'); if (v) v.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+      setTimeout(function () { var bf = document.getElementById('bfeed'); if (bf && bf.scrollIntoView) bf.scrollIntoView({ block: 'nearest' }); }, 80);
     });
   }
   var BOARD_ON = false; // اللوح صار زر عادي بكرت التمرين
@@ -4650,17 +5538,47 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (TP.section && TP.section.label) g += ' ' + t('tutorOnSection') + ' «' + TP.section.label + '».';
     return g;
   }
+  function walkOf(ch) { return (window.WALK && WALK.byChapter && WALK.byChapter[ch.id]) || null; }
+  function walkFig(w, i) {
+    for (var k = Math.min(i, w.steps.length - 1); k >= 0; k--) {
+      if (w.steps[k].draw) { var s = (window.FIG ? FIG.svg(w.steps[k].draw) : ''); if (s) return s; }
+    }
+    return '';
+  }
   function renderTutorPanel() {
     var ch = currentChapter(); if (!ch || !TP.open) return;
     var feed = document.getElementById('tpfeed'); if (!feed) return;
+    var auto = walkOf(ch);
+    if (!TP.walk && auto) TP.walk = { steps: auto.steps, i: 0 };
+    var w = TP.walk, i = (w && typeof w.i === 'number') ? w.i : -1;
+    var wrap = document.querySelector('.tp-wrap');
+    if (wrap) wrap.classList.toggle('walking', !!(w && i >= 0));
+    var fig = document.getElementById('tpfig');
+    if (fig) { var fg = (w && i >= 0) ? walkFig(w, i) : ''; fig.innerHTML = fg; fig.style.display = fg ? 'block' : 'none'; }
     var chat = state.chat[ch.id] || [];
     var html = '';
-    if (!chat.length) html += '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + tpGreeting(ch) + '</div>';
+    if (!chat.length && !(w && i >= 0)) html += '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + tpGreeting(ch) + '</div>';
+    if (w && i >= 0) {
+      html += '<div class="walk">';
+      for (var k = 0; k <= i && k < w.steps.length; k++) {
+        html += '<div class="walk-step"><div class="walk-tag">' + t('walkStep') + ' ' + (k + 1) + '</div><div class="walk-x">' + stepBody(w.steps[k]) + '</div></div>';
+      }
+      html += '</div>';
+      var bar = document.getElementById('tpwalk');
+      if (bar) bar.innerHTML = (i < w.steps.length - 1)
+        ? '<button class="walk-next" id="tpnext" onclick="APP.walkNext()">' + t('walkNext') + '</button>'
+        : '<div class="walk-end">' + t('walkEnd') + '</div>';
+    }
     html += chat.map(renderMsg).join('');
     feed.innerHTML = html;
-    feed.scrollTop = feed.scrollHeight;
+    if (w && i >= 0 && !chat.length) {
+      var lastStep = feed.querySelectorAll('.walk-step');
+      var el2 = lastStep[lastStep.length - 1];
+      if (el2 && el2.scrollIntoView) el2.scrollIntoView({ block: 'nearest' });
+      else feed.scrollTop = 0;
+    } else feed.scrollTop = feed.scrollHeight;
     var q = document.getElementById('tpquick');
-    if (q && !q.childElementCount) q.innerHTML = [t('q1'), t('q2'), t('q3')].map(function (x) {
+    if (q && !q.childElementCount) q.innerHTML = (w ? '<button onclick="APP.walkStart()">' + t('walkStart') + '</button>' : '') + [t('q1'), t('q2'), t('q3')].map(function (x) {
       return '<button onclick="APP.quick(\'' + x.replace(/'/g, "\\'") + '\')">' + x + '</button>';
     }).join('');
   }
@@ -4668,16 +5586,21 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var ch = currentChapter(); if (!ch) return;
     if (TP.open) { var i0 = document.getElementById('tpinput'); if (i0) i0.focus(); return; }
     TP.section = tutorSectionNow();
+    var _auto = walkOf(ch);
+    TP.walk = _auto ? { steps: _auto.steps, i: 0 } : null;
     var d = document.createElement('div');
     d.id = 'tpanel';
     d.innerHTML = '<div class="tp-wrap">' +
       '<div class="tp-head"><b>' + t('tutor') + '</b><button class="tp-x" id="tpx" aria-label="close">✕</button></div>' +
+      '<div class="tp-fig" id="tpfig"></div>' +
       '<div class="tp-feed" id="tpfeed"></div>' +
+      '<div class="tp-walkbar" id="tpwalk"></div>' +
       '<div class="quick" id="tpquick"></div>' +
       '<div class="tutor-input"><input id="tpinput" type="text" autocomplete="off" placeholder="' + t('tutorPlaceholder') + '"><button id="tpsend">' + t('send') + '</button></div>' +
       '</div>';
     document.body.appendChild(d);
     TP.open = true;
+    if (window.TEX) TEX.ensure(function () { if (TP.open) renderTutorPanel(); });
     renderTutorPanel();
     var inp = document.getElementById('tpinput');
     if (inp) { if (!('ontouchstart' in window)) inp.focus(); inp.onkeydown = function (e) { if (e.key === 'Enter') sendTutorPanel(); }; }
@@ -4692,6 +5615,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     inp.value = '';
     var chat = state.chat[ch.id] || (state.chat[ch.id] = []);
     var ask = text;
+    TP.walk = null;
     if (TP.section && TP.section.label && !chat.length) {
       ask = t('tutorOnSection') + ' «' + TP.section.label + '»: ' + TP.section.text + '\n' + text;
       TP.section = null;
@@ -4727,6 +5651,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   }
   APP.jumpPractice = function () { var b = document.querySelector('.board'); if (!b) return; var hdr = document.querySelector('header'); var off = (hdr ? hdr.getBoundingClientRect().height : 64) + 14; var y = b.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off; window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' }); };
   APP.openTutor = openTutor; APP.closeTutor = closeTutor; APP.sendTutorPanel = sendTutorPanel;
+  APP.walkStart = function () { var ch = currentChapter(); if (!ch) return; var a = walkOf(ch); TP.walk = a ? { steps: a.steps, i: 0 } : null; if (!TP.open) openTutor(); else renderTutorPanel(); };
+  APP.walkNext = function () { if (!TP.walk) return; TP.walk.i = Math.min(TP.walk.i + 1, TP.walk.steps.length - 1); renderTutorPanel(); };
   APP.sxCheck = SX.check; APP.sxSolution = SX.solution; APP.sxNext = SX.next;
   APP.toggleTheme = function () { applyTheme(isDark() ? 'light' : 'dark'); render(); };
 
@@ -4734,6 +5660,123 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   window.addEventListener('hashchange', render);
   render();
 })();
+
+</script>
+<script>
+/* ═══ فرع البريفيه: التوصيل بالنموذج الموجود (بدون تغيير التصميم) ═══ */
+(function (w) {
+  'use strict';
+  var C = w.CONTENT;
+  if (!C || !C.chapters) return;
+
+  // 1) الفرع
+  C.branches.BR = { name: 'Brevet', fr: 'البريفيه', short: 'BR' };
+
+  // 2) اللائحة الرسمية CRDP 2025-2026 للصف التاسع الأساسي (الترتيب الرسمي)
+  C.programme.BR = ['br-reels', 'br-alg', 'br-droites-cercles', 'br-proportion',
+    'br-droites-repere', 'br-thales', 'br-geo-analytique', 'br-trigo', 'br-systemes'];
+
+  // 3) الفصول (BREVET_DATA تتعرّف فوق)
+  if (w.BREVET_DATA && w.BREVET_DATA.length) {
+    for (var i = 0; i < w.BREVET_DATA.length; i++) C.chapters.push(w.BREVET_DATA[i]);
+  }
+
+  // 4) عائلات التمارين لكل فصل
+  var FAM = {
+    'br-reels': [{ g: 'brAbs', n: 1 }, { g: 'brSqrt', n: 1 }],
+    'br-alg': [{ g: 'brDev', n: 1 }, { g: 'brFact', n: 1 }],
+    'br-droites-cercles': [{ g: 'brTangente', n: 1 }],
+    'br-proportion': [{ g: 'brProp', n: 1 }],
+    'br-droites-repere': [{ g: 'brLine', n: 1 }],
+    'br-thales': [{ g: 'brThales', n: 1 }],
+    'br-geo-analytique': [{ g: 'brMilieu', n: 1 }, { g: 'brDistance', n: 1 }],
+    'br-trigo': [{ g: 'brTrig', n: 1 }],
+    'br-systemes': [{ g: 'brSys', n: 1 }]
+  };
+  for (var j = 0; j < C.chapters.length; j++) {
+    var ch = C.chapters[j];
+    if (FAM[ch.id] && !ch.families) ch.families = FAM[ch.id];
+  }
+
+  // 5) مولّدات تمارين البريفيه
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  var G = w.GEN || {};
+  G.brAbs = function () {
+    var a = ri(2, 9), b = ri(2, 9);
+    return { prompt: 'احسب |−' + a + '| + |' + b + '|', placeholder: 'النتيجة = …', kind: 'num', answer: a + b, tol: 0.001,
+      traps: [{ v: String(a - b), why: 'القيمة المطلقة دايماً موجبة: |−' + a + '| = ' + a + '، ما منطرح.' }],
+      steps: ['القيمة المطلقة هي المسافة عن الصفر، فدايماً موجبة.', '|−' + a + '| = ' + a + ' و |' + b + '| = ' + b + '.', 'المجموع = ' + (a + b) + '.'] };
+  };
+  G.brSqrt = function () {
+    var k = ri(2, 6), m = [2, 3, 5, 6, 7][ri(0, 4)];
+    return { prompt: 'بسّط: √' + (k * k * m), placeholder: 'النتيجة = …', kind: 'expr', answer: k + '*sqrt(' + m + ')', traps: [],
+      steps: ['منفكّ العدد لعامل مربّع كامل: ' + (k * k * m) + ' = ' + (k * k) + ' × ' + m + '.', 'جذر ' + (k * k) + ' هو ' + k + '.', 'النتيجة: ' + k + '√' + m + '.'] };
+  };
+  G.brDev = function () {
+    var a = ri(2, 9);
+    return { prompt: 'طوّر: (x + ' + a + ')²', placeholder: '(x + …)² = …', kind: 'expr', answer: 'x^2 + ' + (2 * a) + '*x + ' + (a * a), traps: [{ v: 'x^2 + ' + (a * a), why: 'نسيت الحدّ الأوسط 2ab: مربّع مجموع تلات حدود مش حدّين.' }],
+      steps: ['(a + b)² = a² + 2ab + b².', 'هون a = x و b = ' + a + '.', 'x² + ' + (2 * a) + 'x + ' + (a * a) + '.'] };
+  };
+  G.brFact = function () {
+    var a = ri(2, 9);
+    return { prompt: 'حلّل: x² − ' + (a * a), placeholder: '(x − …)(x + …)', kind: 'expr', answer: '(x - ' + a + ')*(x + ' + a + ')', traps: [],
+      steps: ['فرق مربّعين: a² − b² = (a − b)(a + b).', 'x² − ' + (a * a) + ' = x² − ' + a + '².', 'النتيجة: (x − ' + a + ')(x + ' + a + ').'] };
+  };
+  G.brTangente = function () {
+    var r = ri(3, 9);
+    return { prompt: 'دائرة نصف قطرها ' + r + ' سم، والمسافة من مركزها لمستقيم (d) هي ' + r + ' سم. شو وضع المستقيم بالنسبة للدائرة؟',
+      placeholder: 'اكتب: مماس / قاطع / خارجي', kind: 'choice', answer: 'مماس', choices: ['مماس', 'قاطع', 'خارجي'], traps: [],
+      steps: ['منقارن d مع r.', 'd = r = ' + r + '.', 'إذا d = r فالمستقيم مماس للدائرة بنقطة وحدة.'] };
+  };
+  G.brProp = function () {
+    var k = ri(2, 6) * 1000, x = ri(2, 5), y = ri(6, 9);
+    return { prompt: 'إذا كان ' + x + ' كغ تكلّف ' + (k * x) + ' ل.ل.، شو تكلّف ' + y + ' كغ بنفس التناسب؟',
+      placeholder: 'الجواب بالليرة', kind: 'num', answer: k * y, tol: 1, traps: [{ v: String(k * x + k * (y - x)), why: 'التناسب مش جمع: لازم تضرب بالمعامل نفسه.' }],
+      steps: ['معامل التناسب k = ' + (k * x) + ' ÷ ' + x + ' = ' + k + '.', 'منضرب: ' + y + ' × ' + k + ' = ' + (k * y) + '.'] };
+  };
+  G.brLine = function () {
+    var a = ri(2, 5), b = ri(-4, 4), x = ri(1, 4);
+    return { prompt: 'المستقيم y = ' + a + 'x ' + (b >= 0 ? '+ ' + b : '− ' + (-b)) + '. احسب y لمّا x = ' + x + '.',
+      placeholder: 'y = …', kind: 'num', answer: a * x + b, tol: 0.001, traps: [],
+      steps: ['منعوّض x = ' + x + ' بالمعادلة.', 'y = ' + a + ' × ' + x + ' ' + (b >= 0 ? '+ ' + b : '− ' + (-b)) + '.', 'y = ' + (a * x + b) + '.'] };
+  };
+  G.brThales = function () {
+    var am = ri(2, 5), ab = am * ri(2, 3), an = ri(2, 5);
+    var ac = Math.round(an * ab / am);
+    return { prompt: 'MN ∥ BC، AM = ' + am + '، AB = ' + ab + '، AN = ' + an + '. احسب AC.',
+      placeholder: 'AC = …', kind: 'num', answer: ac, tol: 0.001, traps: [{ v: String(an), why: 'AN مش AC: لازم تستعمل التناسب AM/AB = AN/AC.' }],
+      steps: ['طاليس: AM/AB = AN/AC.', an + '/AC = ' + am + '/' + ab + '.', 'AC = ' + an + ' × ' + ab + ' ÷ ' + am + ' = ' + ac + '.'] };
+  };
+  G.brMilieu = function () {
+    var ax = ri(-4, 4), ay = ri(-4, 4), bx = 2 * ri(-3, 3) + (ax % 2 === 0 ? 0 : 1), by = ri(-4, 4);
+    var mx = (ax + bx) / 2;
+    return { prompt: 'A(' + ax + ' ; ' + ay + ') و B(' + bx + ' ; ' + by + '). شو فاصلة المنتصف (x)؟',
+      placeholder: 'x = …', kind: 'num', answer: mx, tol: 0.001, traps: [],
+      steps: ['فاصلة المنتصف = (xA + xB)/2.', '(' + ax + ' + ' + bx + ')/2.', 'x = ' + mx + '.'] };
+  };
+  G.brDistance = function () {
+    var p = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]][ri(0, 4)];
+    return { prompt: 'A(0 ; 0) و B(' + p[0] + ' ; ' + p[1] + '). احسب AB.', placeholder: 'AB = …', kind: 'num', answer: p[2], tol: 0.001, traps: [],
+      steps: ['AB = √((xB − xA)² + (yB − yA)²).', 'AB = √(' + p[0] + '² + ' + p[1] + '²) = √' + (p[0] * p[0] + p[1] * p[1]) + '.', 'AB = ' + p[2] + '.'] };
+  };
+  G.brTrig = function () {
+    var t = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]][ri(0, 3)];
+    return { prompt: 'مثلث قائم الزاوية: الوتر = ' + t[2] + ' والمقابل للزاوية = ' + t[1] + '. احسب sin للزاوية (بلا تقريب).',
+      placeholder: 'sin = …', kind: 'num', answer: t[1] / t[2], tol: 0.001, traps: [{ v: String(t[0] / t[2]), why: 'هاد cos (المجاور ÷ الوتر). sin = المقابل ÷ الوتر.' }],
+      steps: ['sin = المقابل ÷ الوتر.', 'sin = ' + t[1] + ' ÷ ' + t[2] + '.', 'sin = ' + (t[1] / t[2]) + '.'] };
+  };
+  G.brSys = function () {
+    var x = ri(2, 8), y = ri(1, 7);
+    return { prompt: 'حلّ الجملة: x + y = ' + (x + y) + ' و x − y = ' + (x - y) + '. شو قيمة x؟',
+      placeholder: 'x = …', kind: 'num', answer: x, tol: 0.001, traps: [{ v: String(x + y), why: 'هاد مجموع المعادلتين مقسوم على 2، ما هو x.' }],
+      steps: ['بالجمع: 2x = ' + (2 * x) + '.', 'x = ' + x + '.', 'وبالتعويض y = ' + y + '.'] };
+  };
+  w.GEN = G;
+
+  // 6) إعادة حساب اللائحة والترتيب
+  if (C.applyProgramme) C.applyProgramme(C.chapters);
+  if (w.APP && w.APP.refresh) w.APP.refresh();
+})(window);
 
 </script>
 </body>
