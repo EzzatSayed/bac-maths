@@ -27,6 +27,7 @@ async function keyOk(env, key) {
   return (await sha256hex(String(key).trim())) === String(row.v);
 }
 const PROG_COLS = 'chapter, branch, opened, done, ok, tries, last_at';
+let QUIZ_TABLE = null;
 
 async function api(request, env) {
   if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -137,6 +138,39 @@ async function api(request, env) {
       if (next.length < 8) return json({ error: 'next' }, 400);
       await env.DB.prepare('UPDATE settings SET v = ? WHERE k = ?').bind(await sha256hex(next), 'admin_key_hash').run();
       return json({ ok: true });
+    }
+
+    // نتائج الـquiz: أفضل نتيجة لكل فصل، بجدول بينخلق لحالو أول مرّة
+    if (route === 'quiz') {
+      if (!QUIZ_TABLE) QUIZ_TABLE = env.DB.prepare(
+        'CREATE TABLE IF NOT EXISTS quiz_results (student_id TEXT NOT NULL, chapter TEXT NOT NULL,' +
+        ' score INTEGER NOT NULL, total INTEGER NOT NULL, taken_at TEXT NOT NULL, PRIMARY KEY (student_id, chapter))')
+        .run().catch(function (e) { QUIZ_TABLE = null; throw e; });
+      try { await QUIZ_TABLE; } catch (e) { return json({ error: 'quiz_table' }, 500); }
+
+      if (request.method === 'GET') {
+        const t = url.searchParams.get('token') || '';
+        const st = await env.DB.prepare('SELECT id FROM students WHERE id = ?').bind(t).first();
+        if (!st) return json({ error: 'token' }, 401);
+        const rows = await env.DB.prepare('SELECT chapter, score, total, taken_at FROM quiz_results WHERE student_id = ?').bind(t).all();
+        return json({ quiz: rows.results || [] });
+      }
+      if (request.method === 'POST') {
+        const t = String(body.token || '');
+        const st = await env.DB.prepare('SELECT id FROM students WHERE id = ?').bind(t).first();
+        if (!st) return json({ error: 'token' }, 401);
+        const chapter = String(body.chapter || '').slice(0, 40);
+        if (!chapter) return json({ error: 'chapter' }, 400);
+        const score = Math.max(0, Math.min(60, body.score | 0));
+        const total = Math.max(1, Math.min(60, body.total | 0));
+        await env.DB.prepare(
+          'INSERT INTO quiz_results (student_id, chapter, score, total, taken_at) VALUES (?, ?, ?, ?, ?)' +
+          ' ON CONFLICT(student_id, chapter) DO UPDATE SET' +
+          ' score = MAX(quiz_results.score, excluded.score), total = excluded.total, taken_at = excluded.taken_at'
+        ).bind(t, chapter, score, total, new Date().toISOString()).run();
+        return json({ saved: true });
+      }
+      return json({ error: 'method' }, 405);
     }
 
     return json({ error: 'route' }, 404);
