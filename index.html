@@ -847,7 +847,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 .qz-score{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
 .qz-score b{font-size:30px;line-height:1;font-weight:800;color:var(--c-on-dark)}
 .qz-score span{font-family:var(--mono);font-size:13px;color:var(--c-on-dark-soft)}
-.qz-best{display:inline-block;margin-inline-start:6px;font-family:var(--mono);font-size:11.5px;color:var(--c-on-dark-soft)}
+.qz-best{display:block;margin-top:8px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--c-on-dark-soft);white-space:normal}
+.mx{unicode-bidi:isolate;direction:ltr}
 .qz-review{margin:12px 0 14px;display:grid;gap:6px}
 .qz-row{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:start;font-size:13px;line-height:1.65;
   padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:rgba(255,255,255,.04)}
@@ -2226,7 +2227,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = nz(2, 5), b = nz(-6, 6);
     var f = 'ln(' + a + 'x' + sgn(b) + ')';
     return {
-      prompt: 'احسب dérivée تبع fonction f(x) = ' + f,
+      prompt: 'احسب dérivée de la fonction f(x) = ' + f,
       placeholder: 'f′(x) = …',
       kind: 'expr',
       answer: a + '/(' + a + 'x' + sgn(b) + ')',
@@ -2247,7 +2248,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var k = ri(2, 6), c = nz(1, 4);
     var b = k * c; // ln(x/k)=c  -> x = k e^c
     return {
-      prompt: 'حلّ في ℝ équation: ln(x/' + k + ') = ' + c,
+      prompt: 'حلّ في ℝ l\'équation : ln(x/' + k + ') = ' + c,
       placeholder: 'x = …',
       kind: 'expr',
       answer: k + '*e^' + c,
@@ -2275,7 +2276,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ];
     var it = pick(items);
     return {
-      prompt: 'احسب limite: ' + it.q,
+      prompt: 'احسب la limite : ' + it.q,
       kind: 'choice',
       choices: [it.a].concat(it.w),
       correct: it.a,
@@ -2288,7 +2289,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = nz(2, 4), b = nz(-5, 5);
     var ans = 'e^x*(' + a + 'x' + sgn(b + a) + ')';
     return {
-      prompt: 'dérive fonction f(x) = (' + a + 'x' + sgn(b) + ')e^x',
+      prompt: 'dérivée de la fonction f(x) = (' + a + 'x' + sgn(b) + ')e^x',
       placeholder: 'f′(x) = …',
       kind: 'expr',
       answer: ans,
@@ -2311,7 +2312,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var x = (c - b) / a;
     var num = c - b;
     return {
-      prompt: 'حلّ équation: e^(' + a + 'x' + sgn(b) + ') = e^' + c,
+      prompt: 'حلّ l\'équation : e^(' + a + 'x' + sgn(b) + ') = e^' + c,
       placeholder: 'x = …',
       kind: 'expr',
       answer: (num / a).toString(),
@@ -2336,7 +2337,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ];
     var it = pick(items);
     return {
-      prompt: 'احسب limite: ' + it.q,
+      prompt: 'احسب la limite : ' + it.q,
       kind: 'choice', choices: [it.a].concat(it.w), correct: it.a, answer: it.a,
       steps: ['منشوف شكل عدم التعيين.', it.why, 'الجواب: ' + it.a + '.']
     };
@@ -2345,7 +2346,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.integralPoly = function () {
     var a = nz(2, 6), b = nz(-6, 6), c = nz(-6, 6);
     return {
-      prompt: 'احسب primitive: ∫ (' + a + 'x²' + sgn(b) + 'x' + sgn(c) + ') dx',
+      prompt: 'احسب primitive de f(x) = ' + a + 'x²' + sgn(b) + 'x' + sgn(c) + '.',
       placeholder: 'F(x) = … + C',
       kind: 'expr',
       answer: '(' + a + '/3)*x^3 + (' + b + '/2)*x^2 + (' + c + ')*x',
@@ -2410,7 +2411,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = ri(1, 3), b = ri(0, 3), lo = 0, hi = ri(1, 2);
     var val = a * (Math.pow(hi, 3) - Math.pow(lo, 3)) / 3 + b * (hi - lo);
     return {
-      prompt: 'احسب intégrale définie: ∫ من ' + lo + ' لـ ' + hi + ' (' + a + 'x²' + sgn(b) + ') dx',
+      prompt: 'احسب l\'intégrale définie de f(x) = ' + a + 'x²' + sgn(b) + ' entre ' + lo + ' et ' + hi + '.',
       placeholder: 'النتيجة = …',
       kind: 'num',
       answer: val,
@@ -2451,7 +2452,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.derivePoly = function () {
     var a = nz(1, 4), b = nz(-6, 6), c = nz(-6, 6);
     return {
-      prompt: 'dérive: f(x) = ' + a + 'x³' + sgn(b) + 'x²' + sgn(c) + 'x',
+      prompt: 'dériver f(x) = ' + a + 'x³' + sgn(b) + 'x²' + sgn(c) + 'x',
       placeholder: 'f′(x) = …',
       kind: 'expr',
       answer: (3 * a) + '*x^2 + ' + (2 * b) + '*x + ' + c,
@@ -2472,7 +2473,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.deriveSecond = function () {
     var a = nz(1, 3), b = nz(-5, 5), c = nz(-5, 5);
     return {
-      prompt: 'احسب dérivée seconde تبع f(x) = ' + a + 'x³' + sgn(b) + 'x²' + sgn(c) + 'x',
+      prompt: 'احسب la dérivée seconde de f(x) = ' + a + 'x³' + sgn(b) + 'x²' + sgn(c) + 'x',
       placeholder: 'f″(x) = …',
       kind: 'expr',
       answer: (6 * a) + '*x + ' + (2 * b),
@@ -2549,7 +2550,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     // f = kx², g = kx  -> intersections 0 and 1 ; area = k*(1/2-1/3)=k/6
     var area = k / 6;
     return {
-      prompt: 'احسب aire بين courbes f(x) = ' + k + 'x² و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
+      prompt: 'احسب l\'aire entre les courbes f(x) = ' + k + 'x² و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
       placeholder: 'A = …',
       kind: 'num', answer: area, tol: 0.002, traps: [],
       steps: [
@@ -2566,7 +2567,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = ri(1, 3), b = ri(1, 2);
     var m = a * b / 2;
     return {
-      prompt: 'احسب valeur moyenne لـ f(x) = ' + a + 'x على [0,' + b + '].',
+      prompt: 'احسب la valeur moyenne de f(x) = ' + a + 'x على [0,' + b + '].',
       placeholder: 'm = …',
       kind: 'num', answer: m, tol: 0.002, traps: [],
       steps: [
@@ -2615,7 +2616,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var c2 = pick([[1, 3], [2, 5], [1, 2]]);
     var val = (p1[0] / p1[1]) * (c1[0] / c1[1]) + (1 - p1[0] / p1[1]) * (c2[0] / c2[1]);
     return {
-      prompt: 'صندوق فيه كرات. probabilité نختار من الصندوق الأول هو ' + p1[0] + '/' + p1[1] + '. إذا اخترنا من الأول، probabilité الكرة الحمرا ' + c1[0] + '/' + c1[1] + '، وإذا من التاني ' + c2[0] + '/' + c2[1] + '. شو probabilité كرة حمرا؟',
+      prompt: 'صندوق فيه كرات. احتمال إننا نختار من الصندوق الأول هو ' + p1[0] + '/' + p1[1] + '. إذا اخترنا من الأول، probabilité الكرة الحمرا ' + c1[0] + '/' + c1[1] + '، وإذا من التاني ' + c2[0] + '/' + c2[1] + '. شو probabilité كرة حمرا؟',
       placeholder: 'P(R) = …',
       kind: 'num', answer: val, tol: 0.0005, traps: [],
       steps: [
@@ -2639,7 +2640,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     for (var j = 0; j < n; j++) { ps.push(weights[j] / total); sum += xs[j] * ps[j]; }
     var table = xs.map(function (x, i) { return 'x=' + x + ' → p=' + weights[i] + '/' + total; }).join('، ');
     return {
-      prompt: 'قانون probabilité تبع X: ' + table + '. احسب E(X).',
+      prompt: 'قانون احتمال X: ' + table + '. احسب E(X).',
       placeholder: 'E(X) = …',
       kind: 'num', answer: sum, tol: 0.002, traps: [],
       steps: [
@@ -2659,7 +2660,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var v = e2 - e * e;
     var table = xs.map(function (x, i) { return 'x=' + x + ' → p=' + weights[i] + '/' + total; }).join('، ');
     return {
-      prompt: 'قانون probabilité تبع X: ' + table + '. احسب V(X).',
+      prompt: 'قانون احتمال X: ' + table + '. احسب V(X).',
       placeholder: 'V(X) = …',
       kind: 'num', answer: v, tol: 0.003, traps: [],
       steps: [
@@ -2677,7 +2678,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = sa * t[0], b = sb * t[1];
     var z = a + (b < 0 ? ' − ' + Math.abs(b) : ' + ' + b) + 'i';
     return {
-      prompt: 'احسب |z| nombre complexe z = ' + z + '.',
+      prompt: 'احسب le module du nombre complexe z = ' + z + '.',
       placeholder: '|z| = …',
       kind: 'num', answer: t[2], tol: 0.001, traps: [],
       steps: [
@@ -2700,7 +2701,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ];
     var it = pick(items);
     return {
-      prompt: 'عيّن argument nombre z = ' + it.z + ' (بالراديان).',
+      prompt: 'عيّن l\'argument du nombre complexe z = ' + it.z + ' (بالراديان).',
       kind: 'choice', choices: [it.r].concat(it.w), correct: it.r, answer: it.r,
       steps: [
         'منحدّد الربع أول شي، لأنّ argument بتتغيّر مع الإشارات.',
@@ -2754,7 +2755,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.diff1Particular = function () {
     var a = [2, 3, 4, 5][r2(0, 3)], k = nz2(-4, 4), b = a * k, yp = -k;
     return {
-      prompt: 'عندك équation différentielle y′ = ' + a + 'y' + sg2(b) + '. شو solution particulière الثابتة؟',
+      prompt: 'عندك l\'équation différentielle y′ = ' + a + 'y' + sg2(b) + '. شو solution particulière الثابتة؟',
       placeholder: 'y = …',
       kind: 'expr',
       answer: String(yp),
@@ -2798,7 +2799,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = nz2(-4, 4), b = nz2(-5, 5);
     var u = a + 'x' + sg2(b);
     return {
-      prompt: 'احسب dérivée تبع fonction f(x) = arctan(' + u + ').',
+      prompt: 'احسب dérivée de la fonction f(x) = arctan(' + u + ').',
       placeholder: 'f′(x) = …',
       kind: 'expr',
       answer: a + '/(1+(' + u + ')^2)',
@@ -2818,7 +2819,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.arcsinDerive = function () {
     var a = [2, 3, 4][r2(0, 2)];
     return {
-      prompt: 'احسب dérivée تبع fonction f(x) = arcsin(' + a + 'x).',
+      prompt: 'احسب dérivée de la fonction f(x) = arcsin(' + a + 'x).',
       placeholder: 'f′(x) = …',
       kind: 'expr',
       answer: a + '/sqrt(1-(' + a + 'x)^2)',
@@ -4781,6 +4782,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     return t;
   }
   function promptify(s) {
+    if (window.ISO) { try { return window.ISO(s); } catch (e) { } }
     return bidiPass(termize(tidyCoef(delatex(deglue(String(s == null ? '' : s))))));
   }
   function mathifyCore(s) {
@@ -6077,11 +6079,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.areaBetween = function () {
     var k = ri(1, 6);
     if (Math.random() < 0.5) {
-      return { prompt: 'احسب aire بين courbes f(x) = ' + k + 'x² و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
+      return { prompt: 'احسب l\'aire entre les courbes f(x) = ' + k + 'x² و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
         placeholder: 'A = …', kind: 'num', answer: k / 6, tol: 0.002, traps: [{ v: String(k / 3), why: 'هي مساحة المثلث تحت g وحدها؛ لازم تطرح intégrale تبع f.' }],
         steps: ['نقاط التقاطع: ' + k + 'x² = ' + k + 'x ⟹ x = 0 و x = 1.', 'بين 0 و1، g فوق f.', 'A = ∫₀¹ (' + k + 'x − ' + k + 'x²) dx = ' + k + '(1/2 − 1/3) = ' + k + '/6.'] };
     }
-    return { prompt: 'احسب aire بين courbes f(x) = ' + k + 'x³ و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
+    return { prompt: 'احسب l\'aire entre les courbes f(x) = ' + k + 'x³ و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
       placeholder: 'A = …', kind: 'num', answer: k / 4, tol: 0.002, traps: [{ v: String(k / 6), why: 'هيدي مساحة بين x² و x، مش بين x³ و x.' }],
       steps: ['نقاط التقاطع: ' + k + 'x³ = ' + k + 'x ⟹ x = 0 و x = 1 (على المجال الموجب).', 'بين 0 و1، g فوق f.', 'A = ∫₀¹ (' + k + 'x − ' + k + 'x³) dx = ' + k + '(1/2 − 1/4) = ' + k + '/4.'] };
   };
@@ -6102,6 +6104,24 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   var promptify = MB.promptify || mathify;
   var t = (w.I18N && w.I18N.t) ? w.I18N.t : function (k) { return k; };
 
+  var ARRE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  // كل مقطع مش عربي (رياضيات أو فرنسي) بينعزل لحالو LTR، فما بيتقلّب جوّا الجملة العربية
+  function iso(s) {
+    var str = String(s == null ? '' : s), out = '', i = 0;
+    while (i < str.length) {
+      var isAr = ARRE.test(str[i]), j = i;
+      while (j < str.length && ARRE.test(str[j]) === isAr) j++;
+      var seg = str.slice(i, j);
+      if (isAr) out += esc(seg);
+      else {
+        var m = seg.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        out += m[1] + (m[2] ? '<span class="mx" dir="ltr">' + esc(m[2]) + '</span>' : '') + m[3];
+      }
+      i = j;
+    }
+    return out;
+  }
+  var fmt = function (x) { try { return iso(x); } catch (e) { return fmt(x); } };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function key(v) { return String(v == null ? '' : v).replace(/\s+/g, '').replace(/−/g, '-'); }
   function parseSafe(s) { try { return E.parse(String(s)); } catch (e) { return null; } }
@@ -6272,33 +6292,33 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       var pct = Math.round(s.score / s.qs.length * 100);
       var msg = s.score === s.qs.length ? 'كامل مضبوط.' : (pct >= 70 ? 'منيح — راجع الأغلاط وشوف الحل.' : 'لازم ترجع للدرس قبل ما تكمّل.');
       return head +
-        '<div class="qz-score"><b dir="ltr">' + s.score + ' / ' + s.qs.length + '</b><span>' + pct + '%</span></div>' +
-        '<p class="qtext">' + msg + (best && best.best >= s.score ? ' <span class="qz-best">أفضل نتيجة عندك: ' + best.best + ' / ' + best.total + '</span>' : '') + '</p>' +
+        '<div class="qz-score"><b dir="ltr">' + s.score + ' / ' + s.qs.length + '</b><span dir="ltr">' + pct + '%</span></div>' +
+        '<p class="qtext">' + msg + (best && best.best >= s.score ? ' <span class="qz-best">أفضل نتيجة عندك: <bdi dir="ltr">' + best.best + ' / ' + best.total + '</bdi></span>' : '') + '</p>' +
         '<div class="qz-review">' + s.qs.map(function (q, k) {
           var ok = s.answers && s.answers[k];
-          return '<div class="qz-row ' + (ok ? 'ok' : 'bad') + '"><i>' + (k + 1) + '</i><span>' + mathify(q.prompt) + '</span>' +
-            (ok ? '<em>صح</em>' : '<em>' + mathify(q.correct) + '</em>') + '</div>';
+          return '<div class="qz-row ' + (ok ? 'ok' : 'bad') + '"><i>' + (k + 1) + '</i><span>' + fmt(q.prompt) + '</span>' +
+            (ok ? '<em>صح</em>' : '<em>' + fmt(q.correct) + '</em>') + '</div>';
         }).join('') + '</div>' +
         '<button class="btn" onclick="QUIZ.restart(\'' + ch.id + '\')">أعد الـquiz</button>';
     }
 
     var q = s.qs[s.i];
     var html = head + '<div class="qz-bar"><i style="width:' + Math.round(s.i / s.qs.length * 100) + '%"></i></div>' +
-      '<p class="qtext">' + mathify(q.prompt) + '</p><div class="qz-opts">';
+      '<p class="qtext">' + fmt(q.prompt) + '</p><div class="qz-opts">';
     q.options.forEach(function (o, k) {
       var cls = 'btn ghost qz-o';
       if (s.picked !== null) {
         if (key(o) === key(q.correct)) cls += ' ok';
         else if (k === s.picked) cls += ' bad';
       }
-      html += '<button class="' + cls + '"' + (s.picked !== null ? ' disabled' : '') + ' onclick="QUIZ.pick(\'' + ch.id + '\',' + k + ')">' + mathify(o) + '</button>';
+      html += '<button class="' + cls + '"' + (s.picked !== null ? ' disabled' : '') + ' onclick="QUIZ.pick(\'' + ch.id + '\',' + k + ')">' + fmt(o) + '</button>';
     });
     html += '</div>';
     if (s.picked !== null) {
       var good = key(q.options[s.picked]) === key(q.correct);
       html += '<div class="feedback show ' + (good ? 'ok' : 'bad') + '"><b>' + (good ? t('okTitle') : t('badTitle')) + '</b>' +
-        (good ? t('okWhy') : 'الجواب الصح: ' + mathify(q.correct) + '.') + '</div>';
-      if (q.steps && q.steps.length) html += '<div class="steps show qz-steps"><ol>' + q.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
+        (good ? t('okWhy') : 'الجواب الصح: ' + fmt(q.correct) + '.') + '</div>';
+      if (q.steps && q.steps.length) html += '<div class="steps show qz-steps"><ol>' + q.steps.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ol></div>';
       html += '<button class="btn" style="margin-top:12px;width:100%" onclick="QUIZ.next(\'' + ch.id + '\')">' + (s.i === s.qs.length - 1 ? 'شوف النتيجة' : t('nextStep')) + '</button>';
     }
     return html;
@@ -6367,12 +6387,12 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       var inst = it.inst, r = s.res[i];
       html += '<div class="gex-item"><div class="gex-head"><span class="gex-n">' + (i + 2) + '</span>' +
         '<span class="gex-lv">' + (LEVEL_AR[it.level] || it.level) + '</span></div>' +
-        '<p class="qtext">' + promptify(inst.prompt) + '</p>';
+        '<p class="qtext">' + fmt(inst.prompt) + '</p>';
       if (inst.kind === 'choice') {
         html += '<div class="qz-opts">' + (inst.choices || []).map(function (c, k) {
           var cls = 'btn ghost qz-o';
           if (r) { if (key(c) === key(inst.correct)) cls += ' ok'; else if (k === r.pick) cls += ' bad'; }
-          return '<button class="' + cls + '"' + (r ? ' disabled' : '') + ' onclick="GEX.pick(\'' + ch.id + '\',' + i + ',' + k + ')">' + mathify(c) + '</button>';
+          return '<button class="' + cls + '"' + (r ? ' disabled' : '') + ' onclick="GEX.pick(\'' + ch.id + '\',' + i + ',' + k + ')">' + fmt(c) + '</button>';
         }).join('') + '</div>';
       } else {
         html += '<div class="answer-row"><input id="gx' + i + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(inst.placeholder || 'اكتب جوابك') + '"' +
@@ -6382,7 +6402,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       if (r) {
         html += '<div class="feedback show ' + (r.ok ? 'ok' : 'bad') + '"><b>' + (r.ok ? t('okTitle') : t('badTitle')) + '</b>' +
           (r.ok ? t('okWhy') : (r.named ? r.why : 'الجواب الصح: ' + mathify(fmtVal(inst.answer)) + '.')) + '</div>';
-        if (inst.steps && inst.steps.length) html += '<div class="steps show qz-steps"><ol>' + inst.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
+        if (inst.steps && inst.steps.length) html += '<div class="steps show qz-steps"><ol>' + inst.steps.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ol></div>';
       }
       html += '</div>';
     });
@@ -6464,6 +6484,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     w.APP.__scrollPatched = true;
   }
 
+  w.ISO = iso;
   w.QUIZ = QUIZ; w.GEX = GEX;
   if (w.APP && w.APP.refresh) { try { w.APP.refresh(); } catch (e) { } }
 })(window);
