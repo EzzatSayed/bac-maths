@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maths Bac — cours, exercices et tuteur qui nomme l’erreur</title>
-<meta name="description" content="منصّة مجانية لـ mathématiques البكالوريا اللبنانية (GS و SV): cours بالفيديو، résumés بالدارجة مع المصطلحات الفرنسية، exercices مولّدة ومصحّحة بمحرّك رياضي، وتuteur يشرح ويسمّي l’erreur.">
+<title>منصة Maths بلا عقدة — باك وبريفيه: دروس، تمارين، ومدرّس يسمّي الغلطة</title>
+<meta name="description" content="منصّة رياضيات مجانية للبكالوريا وللبريفيه: GS و SV و ES و BR. cours بالفيديو، résumés بالدارجة مع المصطلحات الفرنسية، exercices مولّدة ومصحّحة بمحرّك رياضي، وتuteur يشرح ويسمّي l’erreur.">
 <meta name="theme-color" content="#14161F">
 <link rel="icon" type="image/png" sizes="16x16" href="radical-favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="radical-favicon-32.png">
@@ -13,9 +13,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="radical-apple-touch-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maths Bac">
-<meta property="og:site_name" content="Maths Bac">
-<meta property="og:description" content="منصّة مجانية لـ mathématiques البكالوريا اللبنانية: GS، SV، ES.">
+<meta property="og:title" content="منصة Maths بلا عقدة">
+<meta property="og:site_name" content="منصة Maths بلا عقدة">
+<meta property="og:description" content="منصّة رياضيات مجانية للبكالوريا وللبريفيه: GS، SV، ES، BR.">
 <meta property="og:image" content="mark-avatar-512.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -904,7 +904,676 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   text-decoration:none;color:inherit;background:rgba(255,255,255,.03)}
 .ex-q:hover{border-color:var(--ch-line)}
 .ex-q b{display:block;font-family:var(--mono);font-size:11px;color:var(--ch);margin-bottom:3px}
-.ex-q span{display:block;font-size:13px;line-height:1.65;color:var(--c-on-dark-soft)}
+.ex-q>span{display:block;font-size:13px;line-height:1.65;color:var(--c-on-dark-soft)}
+.ex-q span.mx{display:inline;unicode-bidi:isolate;white-space:nowrap}
+
+/* ═══ الاتجاه B — «بطاقات»: مقياس واحد، ألوان لكل قسم، صفحة درس هادية ═══ */
+:root{
+  --sp1:6px; --sp2:10px; --sp3:14px; --sp4:18px; --sp5:24px; --sp6:32px; --sp7:44px;
+  --t1:11px; --t2:12.5px; --t3:14px; --t4:15px; --t5:19px; --t6:26px;
+  --card:#101A2C; --card-2:#0C1526; --hair:rgba(255,255,255,.075);
+  --c-lesson:#4C8DFF; --c-summary:#2FD3A5; --c-practice:#FFC061; --c-quiz:#8FA8FF;
+  --c-exam:#F2B45C; --c-tutor:#B79BFF; --c-obj:#7FD1E8;
+}
+body{background:#080E1B !important; color:#EDF2FB}
+.wrap{max-width:720px; margin:0 auto; padding:var(--sp4) var(--sp4) 96px !important}
+/* ── الرئيسية: كرت البطل ── */
+.hero{background:none !important; padding:0 !important; margin:0 0 var(--sp5) !important}
+.hero-in{position:relative; background:linear-gradient(160deg,#152238,#0E1729 65%) !important;
+  border:1px solid var(--hair); border-radius:20px; padding:var(--sp5) var(--sp4) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.34)}
+.hero-in .kicker{font-size:var(--t1) !important; letter-spacing:1.2px; color:#9FB2CC !important}
+.hero-in h1{font-size:var(--t6) !important; line-height:1.25 !important; margin:var(--sp2) 0 var(--sp2) !important;
+  letter-spacing:-.4px; max-width:16ch}
+.hero-in p{font-size:var(--t3) !important; line-height:1.8 !important; color:#A9B8D0 !important; max-width:34ch}
+.hero-in .cta{margin-top:var(--sp4) !important; background:var(--c-lesson) !important; color:#06101f !important;
+  font-weight:700 !important; border-radius:14px !important; padding:13px 18px !important; font-size:var(--t3) !important;
+  box-shadow:0 10px 24px rgba(76,141,255,.28)}
+.hero-in .trust{margin-top:var(--sp4) !important; display:flex; flex-wrap:wrap; gap:var(--sp2) var(--sp3) !important;
+  padding-top:var(--sp3); border-top:1px solid var(--hair); font-size:var(--t1) !important; color:#8C9CB5 !important}
+.hero-ring{position:absolute; inset-inline-start:var(--sp4); top:var(--sp4); width:58px; height:58px; border-radius:50%;
+  background:conic-gradient(var(--c-lesson) var(--p), rgba(255,255,255,.09) 0); display:flex; align-items:center; justify-content:center}
+.hero-ring::after{content:""; position:absolute; inset:5px; border-radius:50%; background:#101A2C}
+.hero-ring b{position:relative; font-size:var(--t2); font-weight:700; color:#EAF1FF}
+/* ── مبدّل الفروع ── */
+.branchbar{display:grid !important; grid-template-columns:repeat(4,1fr); gap:var(--sp2) !important;
+  background:none !important; padding:0 !important; margin:0 0 var(--sp5) !important; border:0 !important}
+.branchbar button{border:1px solid var(--hair) !important; border-radius:14px !important; padding:var(--sp2) 4px !important;
+  background:var(--card-2) !important; display:flex; flex-direction:column; align-items:center; gap:2px}
+.branchbar button .bc{font-size:var(--t3) !important}
+.branchbar button .bn{font-size:9.5px !important; line-height:1.25; color:#8C9CB5 !important; text-align:center}
+.branchbar button.on{background:linear-gradient(160deg,rgba(76,141,255,.22),rgba(76,141,255,.06)) !important;
+  border-color:rgba(76,141,255,.5) !important}
+/* ── رأس القسم ── */
+.sec{margin:var(--sp5) 0 var(--sp3) !important; padding:0 !important; border:0 !important; display:flex; align-items:center; gap:var(--sp2)}
+.sec h2{font-size:var(--t4) !important; font-weight:600 !important}
+.sec .count{font-family:var(--mono); font-size:var(--t1); color:#8C9CB5; margin-inline-start:auto}
+.sec .line{display:none !important}
+.progress-line{margin:0 0 var(--sp4) !important; display:flex; align-items:center; gap:var(--sp2)}
+.progress-line .bar{flex:1; height:5px !important; border-radius:4px; background:rgba(255,255,255,.08) !important; overflow:hidden}
+.progress-line .bar i{background:linear-gradient(90deg,#2FD3A5,#4C8DFF) !important}
+.progress-line span{font-family:var(--mono); font-size:var(--t1); color:#8C9CB5}
+/* ── الفصول: شبكة بطاقات ── */
+.chapters{display:grid !important; grid-template-columns:1fr 1fr; gap:var(--sp2) !important}
+.ch{display:flex !important; flex-direction:column !important; justify-content:space-between !important;
+  gap:var(--sp3) !important; min-height:104px; padding:var(--sp3) !important; border-radius:16px !important;
+  background:var(--card) !important; border:1px solid var(--hair) !important; box-shadow:none !important}
+.ch .num{order:2; font-family:var(--mono) !important; font-size:10.5px !important; color:#7C8CA6 !important;
+  border:0 !important; background:none !important; width:auto !important; height:auto !important; padding:0 !important}
+.ch .txt{order:1}
+.ch .txt b{font-size:13.5px !important; line-height:1.45 !important; font-weight:600 !important; color:#E7EEFA !important}
+.ch .go,.ch .ring-slot{display:none !important}
+.ch.done{border-color:rgba(47,211,165,.28) !important}
+.ch.done .num{color:#2FD3A5 !important}
+.ch:active{transform:scale(.985)}
+/* ── كرت الامتحانات (أسفل الرئيسية) ── */
+.card.papers-entry{background:linear-gradient(160deg,rgba(242,180,92,.14),var(--card) 70%) !important;
+  border:1px solid rgba(242,180,92,.28) !important; border-radius:18px !important; padding:var(--sp4) !important;
+  margin:var(--sp5) 0 0 !important; box-shadow:none !important}
+.card.papers-entry .pe-row b{font-size:var(--t4) !important; color:#F6E3C4 !important}
+.card.papers-entry .paper-meta{font-size:var(--t2) !important; color:#A9B8D0 !important; line-height:1.7 !important; margin-top:var(--sp1)}
+.card.papers-entry .paper-go{color:var(--c-exam) !important; font-size:var(--t2) !important; margin-top:var(--sp2)}
+.foot{font-size:11px !important; color:#6F7F99 !important; line-height:1.9; margin-top:var(--sp5) !important;
+  padding-top:var(--sp4); border-top:1px solid var(--hair)}
+/* ── صفحة الدرس ── */
+.crumb{font-size:var(--t1) !important; color:#7C8CA6 !important; margin:0 0 var(--sp2) !important}
+h1.title{font-size:var(--t6) !important; line-height:1.25 !important; letter-spacing:-.4px; margin:0 0 var(--sp3) !important}
+.jump{margin:0 0 var(--sp4) !important}
+.jump .btn{background:rgba(76,141,255,.14) !important; border:1px solid rgba(76,141,255,.34) !important;
+  color:#BFD6FF !important; border-radius:12px !important; padding:10px 16px !important; font-size:var(--t2) !important}
+/* شريط الأقسام اللاصق */
+.secnav{position:sticky; top:56px; z-index:18; display:flex; gap:var(--sp2); overflow-x:auto;
+  margin:0 calc(-1 * var(--sp4)) var(--sp4); padding:var(--sp2) var(--sp4);
+  background:rgba(8,14,27,.94); backdrop-filter:blur(16px); border-bottom:1px solid var(--hair);
+  scrollbar-width:none}
+.secnav::-webkit-scrollbar{display:none}
+.secnav a{flex:0 0 auto; font-size:var(--t2); color:#B7C6DC; background:rgba(255,255,255,.05);
+  border:1px solid var(--hair); border-radius:999px; padding:7px 13px; white-space:nowrap; text-decoration:none}
+.secnav a.on{color:#06101f; font-weight:700; border-color:transparent}
+.secnav a[data-k="obj"].on{background:var(--c-obj)}
+.secnav a[data-k="lesson"].on{background:var(--c-lesson)}
+.secnav a[data-k="summary"].on{background:var(--c-summary)}
+.secnav a[data-k="practice"].on{background:var(--c-practice)}
+.secnav a[data-k="quiz"].on{background:var(--c-quiz)}
+.secnav a[data-k="exam"].on{background:var(--c-exam)}
+.secnav a[data-k="tutor"].on{background:var(--c-tutor)}
+/* البطاقات */
+.card,.board,.tutor{background:var(--card) !important; border:1px solid var(--hair) !important;
+  border-radius:18px !important; padding:var(--sp4) !important; margin:0 0 var(--sp3) !important;
+  box-shadow:none !important; position:relative; overflow:hidden}
+.card h3,.board .qhead,.tutor h3{font-size:var(--t3) !important; font-weight:600 !important;
+  display:flex; align-items:center; gap:var(--sp2); margin:0 0 var(--sp3) !important; color:#E7EEFA}
+.card h3::before,.board .qhead::before,.tutor h3::before{content:""; width:7px; height:7px; border-radius:50%;
+  background:var(--c-lesson); flex:0 0 auto}
+.card.c-obj h3::before{background:var(--c-obj)}
+.card.c-sum h3::before{background:var(--c-summary)}
+.card.c-form h3::before{background:var(--c-summary)}
+.card.c-ex h3::before{background:var(--c-practice)}
+.board.qz .qhead::before{background:var(--c-quiz)}
+.board.gex .qhead::before,.board:not(.qz):not(.exam) .qhead::before{background:var(--c-practice)}
+.board.exam .qhead::before{background:var(--c-exam)}
+.tutor h3::before{background:var(--c-tutor)}
+.card.c-obj{border-color:rgba(127,209,232,.22) !important}
+.card.c-sum,.card.c-form{border-color:rgba(47,211,165,.18) !important}
+.card.c-ex{border-color:rgba(255,192,97,.18) !important}
+.board.qz{border-color:rgba(143,168,255,.22) !important}
+.board.exam{border-color:rgba(242,180,92,.26) !important}
+.tutor{border-color:rgba(183,155,255,.26) !important;
+  background:linear-gradient(160deg,rgba(183,155,255,.12),var(--card) 60%) !important}
+/* فراغات داخل البطاقات */
+.card p,.card .sub,.board p,.tutor .sub{font-size:var(--t2) !important; line-height:1.85 !important; color:#A9B8D0 !important}
+.obj-list{gap:var(--sp2) !important}
+.obj-list li b{font-size:var(--t2) !important}
+.sum-row{padding:var(--sp3) 0 !important; border-bottom:1px solid var(--hair) !important}
+.sum-row:last-child{border-bottom:0 !important; padding-bottom:0 !important}
+.sum-label{font-size:var(--t2) !important; color:#8FA2BC !important}
+.sum-body p{font-size:var(--t3) !important; color:#E7EEFA !important; line-height:1.85 !important}
+.formula{padding:var(--sp2) 0 !important; border-bottom:1px solid var(--hair) !important}
+.formula:last-child{border-bottom:0 !important}
+.formula code{font-family:var(--mono) !important; font-size:var(--t3) !important; color:#EAF1FF}
+.video,.vport{border-radius:14px !important; overflow:hidden; border:1px solid var(--hair) !important}
+.video-meta{margin-top:var(--sp2) !important; font-size:var(--t1) !important}
+/* أزرار */
+.btn{border-radius:12px !important; font-size:var(--t2) !important; padding:11px 16px !important;
+  border:1px solid var(--hair) !important; background:rgba(255,255,255,.05) !important; color:#DCE6F6 !important}
+.btn.ghost{background:rgba(255,255,255,.04) !important}
+.btn:not(.ghost){background:var(--c-lesson) !important; color:#06101f !important; font-weight:700 !important; border-color:transparent !important}
+/* شريط سفلي ثابت — والمحتوى بيتنفّس قبلو */
+.dock{position:fixed; inset-inline:0; bottom:0; z-index:26; display:flex; align-items:center; gap:var(--sp2);
+  padding:10px var(--sp4) calc(10px + env(safe-area-inset-bottom));
+  background:rgba(8,14,27,.96); backdrop-filter:blur(16px); border-top:1px solid rgba(183,155,255,.26)}
+.dock .av{width:30px; height:30px; border-radius:50%; background:var(--c-tutor); color:#0A1120;
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700}
+.dock .tx{font-size:var(--t2); color:#CBD8EC}
+.dock .go{margin-inline-start:auto; font-size:var(--t1); color:var(--c-tutor)}
+@media(min-width:760px){
+  .chapters{grid-template-columns:repeat(3,1fr) !important}
+  .wrap{padding:var(--sp6) var(--sp5) 96px !important}
+  h1.title,.hero-in h1{font-size:30px !important}
+}
+.hero-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp2); margin-top:var(--sp4);
+  padding-top:var(--sp4); border-top:1px solid var(--hair)}
+.hero-stats div{display:flex; flex-direction:column; gap:2px}
+.hero-stats b{font-size:20px; font-weight:700; letter-spacing:-.3px; color:#F2F7FF}
+.hero-stats span{font-size:10.5px; color:#8C9CB5}
+/* ── الشريط العلوي: سطر واحد مرتّب ── */
+.top{position:sticky; top:0; z-index:24; background:rgba(8,14,27,.94); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--hair)}
+.top-in{display:flex !important; align-items:center; gap:8px !important; padding:10px 14px !important;
+  flex-wrap:nowrap !important; overflow:hidden}
+.top .mark{width:28px !important; height:28px !important; border-radius:8px; flex:0 0 auto}
+.top .brand{font-size:14px !important; font-weight:700 !important; white-space:nowrap !important;
+  line-height:1 !important; flex:0 0 auto}
+.top .spacer{flex:1 1 auto}
+.top .chip{font-size:10.5px !important; padding:4px 8px !important; border-radius:999px !important;
+  white-space:nowrap !important; flex:0 0 auto; background:rgba(76,141,255,.14) !important;
+  border:1px solid rgba(76,141,255,.3) !important; color:#BFD6FF !important}
+.top .chip span{display:none !important}
+.top .back-btn{font-size:11.5px !important; padding:5px 10px !important; border-radius:999px !important;
+  background:rgba(255,255,255,.06) !important; border:1px solid var(--hair) !important; color:#CBD8EC !important;
+  white-space:nowrap !important; flex:0 0 auto}
+.themebtn{width:32px !important; height:32px !important; padding:0 !important; background:transparent !important;
+  border:0 !important; color:#9FB0C9 !important; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center}
+.themebtn svg{width:19px !important; height:19px !important; fill:none; stroke:currentColor; stroke-width:1.6}
+.themebtn .acc-ini{font-size:12px; font-weight:700; color:#BFD6FF}
+/* ── بطاقات الفصول: بلا حافّة ملوّنة قديمة، محاذاة يمين ── */
+.ch{border-inline-start:1px solid var(--hair) !important; text-align:start !important}
+.ch::before,.ch::after{display:none !important}
+.ch .txt{width:100%}
+.ch .txt b{display:block; text-align:start !important; font-size:13.5px !important}
+.ch .num{align-self:flex-start !important; text-align:start !important; font-size:10.5px !important}
+.ch.done .num::after{content:" · تمّ"}
+/* ── قائمة الأهداف ── */
+.obj-list{display:flex; flex-direction:column; gap:7px !important; margin:0 !important; padding:0 !important}
+.obj-list li{list-style:none !important; text-align:start !important; padding:0 !important}
+.obj-list li::before{content:"—"; color:var(--c-obj); margin-inline-end:7px; opacity:.75}
+.obj-list li b{font-weight:500 !important; color:#DCE6F6 !important}
+/* ── شريط الأقسام: أول زر كامل ── */
+.secnav{padding-inline:var(--sp4) !important; scroll-padding-inline:var(--sp4)}
+.mark-link{display:inline-flex; align-items:center; justify-content:center; padding:4px; margin:-4px;
+  border-radius:10px; flex:0 0 auto; -webkit-tap-highlight-color:transparent; text-decoration:none}
+.mark-link:active{background:rgba(255,255,255,.08)}
+.ch{align-items:flex-start !important}
+.ch .txt b{text-align:start !important}
+/* ── مقدّمة الرئيسية ── */
+.card.intro{padding:var(--sp4) !important}
+.intro-row{display:grid; grid-template-columns:78px 1fr; gap:var(--sp2); padding:var(--sp3) 0;
+  border-bottom:1px solid var(--hair)}
+.intro-row:first-child{padding-top:0}
+.intro-row b{font-size:var(--t2); color:var(--c-obj); font-weight:600}
+.intro-row span{font-size:var(--t2); line-height:1.85; color:#B9C7DB}
+.intro-link{display:inline-block; margin-top:var(--sp3); font-size:var(--t2); color:var(--c-lesson); text-decoration:none}
+.card.stats-card{padding:var(--sp4) !important; margin-top:0 !important}
+.stats-row{display:grid !important; grid-template-columns:repeat(3,1fr); gap:var(--sp2);
+  margin:0 !important; padding:0 !important; border:0 !important}
+.stats-row div{display:flex; flex-direction:column; gap:3px; align-items:center; text-align:center}
+.stats-row b{font-size:22px; font-weight:700; letter-spacing:-.4px; color:#F2F7FF}
+.stats-row span{font-size:10.5px; color:#8C9CB5}
+/* ── صفحة عنّا ── */
+.about-lead{font-size:var(--t3); line-height:1.9; color:#B9C7DB; margin:0 0 var(--sp4)}
+.about-list{display:flex; flex-direction:column; gap:9px; margin:0; padding:0}
+.about-list li{list-style:none; font-size:var(--t2); line-height:1.85; color:#B9C7DB; padding-inline-start:16px; position:relative}
+.about-list li::before{content:"—"; position:absolute; inset-inline-start:0; color:var(--c-summary); opacity:.8}
+/* ── كرت «كمّل من وين وقفت» ── */
+.card.cont{display:flex; align-items:center; justify-content:space-between; gap:var(--sp3);
+  text-decoration:none; padding:var(--sp3) var(--sp4) !important; margin-bottom:var(--sp3) !important;
+  background:linear-gradient(160deg,rgba(76,141,255,.18),var(--card) 70%) !important;
+  border-color:rgba(76,141,255,.34) !important}
+.cont-l{display:flex; flex-direction:column; gap:3px}
+.cont-k{font-size:10.5px; color:#9FB6D8}
+.cont-l b{font-size:var(--t4); font-weight:700; color:#F2F7FF}
+.cont-go{color:#8FB6FF; font-size:18px}
+.card.cont:active{transform:scale(.99)}
+/* ── تسجيل الدخول: بالهيدر وبالمقدّمة ── */
+.acc-top{width:auto !important; padding:0 10px 0 8px !important; height:32px !important; gap:5px;
+  border:1px solid rgba(76,141,255,.34) !important; border-radius:999px !important; background:rgba(76,141,255,.12) !important}
+.acc-top::after{content:"حسابي"; font-size:11px; color:#BFD6FF; font-family:var(--font)}
+.acc-top svg{width:15px !important; height:15px !important; stroke:#BFD6FF}
+.intro-foot{display:flex; align-items:center; justify-content:space-between; gap:var(--sp3); margin-top:var(--sp3);
+  padding-top:var(--sp3); border-top:1px solid var(--hair)}
+.intro-acc{font-size:var(--t2) !important; color:#06101f !important; background:var(--c-lesson) !important;
+  font-weight:700 !important; border-radius:11px !important; padding:10px 14px !important; border:0 !important}
+.intro-link{margin:0 !important}
+/* ── تصحيح الفراغات: كل .wrap بلا حشوة سفلية كبيرة، والحشوة بس صفحة الدرس ── */
+.wrap{padding-bottom:var(--sp5) !important}
+body:has(.dock) .wrap{padding-bottom:100px !important}
+.card.stats-card{margin-bottom:var(--sp3) !important}
+/* مبدّل الفروع — محدد بالمِيزة كرمال ما ينكسر */
+button[onclick^="APP.setBranch"]{background:#0C1526 !important; border:1px solid rgba(255,255,255,.09) !important;
+  border-radius:14px !important; padding:10px 4px !important; display:flex !important; flex-direction:column !important;
+  align-items:center !important; gap:2px !important; min-height:0 !important; box-shadow:none !important}
+button[onclick^="APP.setBranch"] .bc{font-size:14px !important; color:#DCE6F6 !important; font-weight:700 !important}
+button[onclick^="APP.setBranch"] .bn{font-size:9.5px !important; line-height:1.25 !important; color:#8C9CB5 !important;
+  text-align:center !important; white-space:normal !important}
+button[onclick^="APP.setBranch"].on{background:linear-gradient(160deg,rgba(76,141,255,.26),rgba(76,141,255,.07)) !important;
+  border-color:rgba(76,141,255,.55) !important}
+button[onclick^="APP.setBranch"].on .bc{color:#BFD6FF !important}
+
+
+div.branchbar{background:transparent !important; border:0 !important; display:grid !important;
+  grid-template-columns:repeat(4,1fr) !important; gap:10px !important; padding:0 !important;
+  margin:0 0 24px !important; border-radius:0 !important}
+.sec-h{display:flex; align-items:center; gap:10px; margin:0 0 10px}
+.sec-h span{font-size:11.5px; font-weight:800; letter-spacing:.4px; color:#8C9CB5; white-space:nowrap}
+.sec-h:after{content:""; flex:1; height:1px; background:rgba(255,255,255,.07)}
+/* مسار الصفحة: سطر واحد بلا لف */
+.top .crumbs, .crumbs{white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; min-width:0 !important}
+.crumb{white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important; max-width:100% !important}
+/* شرطة الأهداف عاليمين دايماً */
+.obj-list li{display:flex !important; align-items:baseline !important; direction:rtl !important}
+.obj-list li::before{order:-1 !important; flex:0 0 auto !important; margin-inline-end:7px !important; margin-inline-start:0 !important}
+/* شريط الأقسام: كل الأقراص واضحة، وإذا فاض محتوى في تلاشي عالحد */
+.secnav{gap:6px !important; padding:8px 12px !important; scroll-behavior:smooth}
+.secnav a{font-size:11.5px !important; padding:6px 9px !important; flex:0 0 auto !important}
+.secnav.more-left{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px);mask-image:linear-gradient(to right,transparent 0,#000 26px)}
+.secnav.more-right{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 26px);mask-image:linear-gradient(to left,transparent 0,#000 26px)}
+.secnav.more-left.more-right{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
+.mx{unicode-bidi:isolate !important; white-space:nowrap}
+
+</style>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   الاتجاه B — «دافئ»: طبقة تصميم فوق التطبيق، بلا لمس أي منطق.
+   ألوان، عمق، أزرار نضغطة، وحركة. كل شي بـ transform/opacity فقط.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ١) المفاتيح: نفس أسماء المتغيّرات الموجودة، قيم جديدة */
+:root,html:not([data-theme="dark"]){
+  --c-surface:#FFF6EF;
+  --c-surface-alt:#FFFFFF;
+  --c-surface-sunken:#FFF0E4;
+  --c-ink:#1B1330;
+  --c-ink-soft:#6B6480;
+  --c-board:#FFFFFF;
+  --c-board-light:#FFFAF5;
+  --c-board-deep:#FFF3E8;
+  --c-on-dark:#1B1330;
+  --c-on-dark-soft:#6B6480;
+  --c-accent:#B0316A;
+  --c-accent-ink:#FFFFFF;
+  --c-accent-hover:#8F2655;
+  --c-btn:#FF3D8B;
+  --c-btn-ink:#FFFFFF;
+  --c-line:#F0E7DE;
+  --c-line-soft:#F7EFE8;
+  --c-line-on-dark:rgba(27,19,48,.12);
+  --line-strong:rgba(27,19,48,.16);
+  --shadow-tint:rgba(27,19,48,.14);
+  --c-ok:#00856B; --c-hint:#B26A00; --c-bad:#C2245E;
+  --c-success:#00856B; --c-success-ink:#006B56;
+  --c-error:#C2245E;  --c-error-ink:#9E1C4C;
+  --fill-1:rgba(27,19,48,.04);
+  --fill-2:rgba(27,19,48,.07);
+  --edge:rgba(27,19,48,.14);
+  --edge-strong:rgba(27,19,48,.3);
+  --dots:rgba(27,19,48,.10);
+  --on-fill:#1B1330;
+  --on-accent:#FFFFFF;
+  --deep:#1B1330;
+  --accent-soft:rgba(255,61,139,.10);
+  --accent-edge:rgba(255,61,139,.28);
+  --accent-glow:rgba(255,61,139,.20);
+  --scrim:rgba(27,19,48,.45);
+  --r:18px; --r-sm:12px;
+  --shadow:0 2px 4px rgba(27,19,48,.05),0 18px 40px -18px rgba(27,19,48,.30);
+  --shadow-lift:0 3px 6px rgba(27,19,48,.06),0 26px 50px -22px rgba(27,19,48,.38);
+  --font:"Cairo","IBM Plex Sans Arabic","IBM Plex Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+
+  /* ألوان الفروع */
+  --b-gs:#6D4AFF; --b-sv:#00B894; --b-es:#FF8A00; --b-br:#FF3D8B;
+  --g-warm:linear-gradient(100deg,#FF7A45,#FF3D8B);
+  --g-cool:linear-gradient(120deg,#6D4AFF,#8B6BFF);
+}
+
+/* ٢) الخلفية والأساس */
+body{
+  background:
+    radial-gradient(700px 420px at 88% -60px, #FFE0CC 0%, rgba(255,224,204,0) 62%),
+    radial-gradient(600px 420px at 6% 120px, #FFE3EF 0%, rgba(255,227,239,0) 60%),
+    var(--c-surface);
+  background-attachment:fixed;
+}
+
+/* ٣) الأزرار: سميكة، بتنضغط */
+.btn{
+  background-image:var(--g-warm);
+  background-color:#FF3D8B;
+  border:0;color:#fff;font-weight:800;border-radius:16px;
+  box-shadow:0 6px 0 #C2245E,0 18px 30px -16px rgba(255,61,139,.7);
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.btn:hover{filter:saturate(1.06)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #C2245E,0 8px 18px -12px rgba(255,61,139,.6)}
+.btn.ghost{
+  background-image:none;background:#fff;color:var(--c-ink);
+  box-shadow:0 5px 0 #EADFD4;border:1.5px solid #EADFD4;
+}
+.btn.ghost:active{transform:translateY(3px);box-shadow:0 2px 0 #EADFD4}
+/* تغطية قواعد المرحلة ٤: نص أبيض على الوردي، وزر ثانوي مقروء */
+.btn:not(.ghost){background-image:var(--g-warm) !important;background-color:#FF3D8B !important;color:#fff !important;border:0 !important;
+  box-shadow:0 6px 0 #C2245E,0 18px 30px -16px rgba(255,61,139,.7) !important}
+.btn:not(.ghost):active{transform:translateY(4px);box-shadow:0 2px 0 #C2245E !important}
+.btn.ghost{background:#fff !important;color:var(--c-ink) !important;border:1.5px solid #EADFD4 !important;box-shadow:0 5px 0 #EADFD4 !important}
+.btn[disabled],.btn:disabled{opacity:.55 !important}
+
+/* ٤) البطاقات: حواف كبيرة، عمق ناعم، بلا حدود */
+.card,.board,.parts,.sum-row{
+  border-radius:var(--r);
+  border-color:transparent;
+  box-shadow:var(--shadow);
+  background:var(--c-surface-alt);
+}
+.ch{border-radius:16px;box-shadow:0 12px 26px -16px rgba(27,19,48,.3);border:0;background:#fff}
+.ch:hover{transform:translateY(-1px)}
+
+/* ٥) الهيدر: كريمي شفاف */
+.hdr,.top{
+  background:rgba(255,246,239,.9);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--c-line);
+}
+
+/* ٦) شريط الفروع: حبّات ملوّنة */
+.branchbar button{
+  border-radius:14px;font-weight:800;border:1.5px solid var(--c-line);background:#fff;
+  box-shadow:0 4px 0 #EFE3D8;transition:transform .12s ease,box-shadow .12s ease;
+}
+.branchbar button:active{transform:translateY(3px);box-shadow:0 1px 0 #EFE3D8}
+.branchbar button.on{
+  color:#fff;border-color:transparent;background-image:var(--g-warm);
+  box-shadow:0 5px 0 #C2245E;
+}
+
+/* ٧) العنوان الرئيسي */
+.hero h1,.title{letter-spacing:-.6px;font-weight:900}
+.hero{
+  border-radius:0 0 28px 28px;
+  background:
+    radial-gradient(420px 220px at 90% 0%, rgba(255,122,69,.22), transparent 65%),
+    radial-gradient(420px 240px at 0% 30%, rgba(255,61,139,.16), transparent 65%);
+}
+
+/* ٨) شريط التقدّم: بيتعبّى */
+.bar,.pbar,.qz-bar{height:8px;border-radius:99px;background:#F3E6DC;overflow:hidden}
+.bar i,.pbar i,.qz-bar i{background-image:var(--g-warm);border-radius:99px;transition:width .6s cubic-bezier(.22,.9,.3,1)}
+
+/* ٩) الحركة: دخول العناصر، انتقال الصفحة، نبض الحلقة */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes sheen{from{background-position:-120% 0}to{background-position:220% 0}}
+
+.reveal{opacity:1} /* fail-safe: never hidden */
+.reveal.in{animation:riseIn .42s cubic-bezier(.22,.9,.3,1) forwards}
+.page-in{animation:pageIn .32s cubic-bezier(.22,.9,.3,1) both}
+.card:active,.board:active{transform:scale(.995)}
+
+/* حلقة التقدّم (إن وجدت) */
+.ring-fill{transition:stroke-dashoffset .7s cubic-bezier(.22,.9,.3,1)}
+
+/* ١٠) احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1}
+  .reveal.in,.page-in{animation:none}
+  .btn,.btn:active,.ch,.branchbar button,.branchbar button:active{transform:none;transition:none}
+  .bar i,.pbar i,.qz-bar i,.ring-fill{transition:none}
+}
+
+/* ═══ ١١) B في الوضعين: نفس الورق الكريمي حتى لو الصفحة حاملة data-theme=dark ═══ */
+[data-theme="dark"]{
+  --c-surface:#FFF6EF;
+  --c-surface-alt:#FFFFFF;
+  --c-surface-sunken:#FFF0E4;
+  --c-ink:#1B1330;
+  --c-ink-soft:#6B6480;
+  --c-board:#FFFFFF;
+  --c-board-light:#FFFAF5;
+  --c-board-deep:#FFF3E8;
+  --c-on-dark:#1B1330;
+  --c-on-dark-soft:#6B6480;
+  --c-accent:#B0316A;
+  --c-accent-ink:#FFFFFF;
+  --c-accent-hover:#8F2655;
+  --c-btn:#FF3D8B;
+  --c-btn-ink:#FFFFFF;
+  --c-line:#F0E7DE;
+  --c-line-soft:#F7EFE8;
+  --c-line-on-dark:rgba(27,19,48,.12);
+  --line-strong:rgba(27,19,48,.16);
+  --shadow-tint:rgba(27,19,48,.14);
+  --c-ok:#00856B; --c-hint:#B26A00; --c-bad:#C2245E;
+  --c-success:#00856B; --c-success-ink:#006B56;
+  --c-error:#C2245E;  --c-error-ink:#9E1C4C;
+  --fill-1:rgba(27,19,48,.04);
+  --fill-2:rgba(27,19,48,.07);
+  --edge:rgba(27,19,48,.14);
+  --edge-strong:rgba(27,19,48,.3);
+  --dots:rgba(27,19,48,.10);
+  --on-fill:#1B1330;
+  --on-accent:#FFFFFF;
+  --deep:#1B1330;
+  --accent-soft:rgba(255,61,139,.10);
+  --accent-edge:rgba(255,61,139,.28);
+  --accent-glow:rgba(255,61,139,.20);
+  --scrim:rgba(27,19,48,.45);
+  --r:18px; --r-sm:12px;
+  --shadow:0 2px 4px rgba(27,19,48,.05),0 18px 40px -18px rgba(27,19,48,.30);
+  --shadow-lift:0 3px 6px rgba(27,19,48,.06),0 26px 50px -22px rgba(27,19,48,.38);
+  --font:"Cairo","IBM Plex Sans Arabic","IBM Plex Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+
+  /* ألوان الفروع */
+  --b-gs:#6D4AFF; --b-sv:#00B894; --b-es:#FF8A00; --b-br:#FF3D8B;
+  --g-warm:linear-gradient(100deg,#FF7A45,#FF3D8B);
+  --g-cool:linear-gradient(120deg,#6D4AFF,#8B6BFF);
+}
+html,body{background:var(--c-surface);color:var(--c-ink)}
+
+
+/* ═══ ١٢) تثبيت أسطح B فوق أي طبقة سابقة ═══ */
+.hero{background:
+    radial-gradient(420px 220px at 90% 0%, rgba(255,122,69,.18), transparent 65%),
+    radial-gradient(420px 240px at 0% 30%, rgba(255,61,139,.12), transparent 65%),
+    #FFFBF6 !important;
+  border:0 !important}
+.hero h1,.hero .heroTitle,.hero-title{color:#1B1330 !important;line-height:1.25 !important;display:block !important}
+.hero h1 .u{color:#6B6480 !important;display:inline-block !important;position:relative !important}
+.hero p,.hero .sub,.hero-sub{color:#5B5470 !important}
+.card,.ch,.board,.sheet,.tutor,.cov,.bwrap,.panel,.stat,.stats > *{background:#fff !important;border-color:#F0E7DE !important}
+.card *,.ch *,.stat *{color:#1B1330}
+.stat b,.stat .num{color:#1B1330 !important}
+.hero-stats,.hero-stats *{color:#5B5470 !important}
+.hero-stats b{color:#1B1330 !important}
+
+
+/* ═══ ١٣) نفكّ رموز الطبقة الغامقة السابقة ونحوّلها لورق B ═══ */
+:root,html:not([data-theme="dark"]),html[data-theme="dark"]{
+  --card:#FFFFFF; --card-2:#FFFBF6; --hair:#EFE5DA;
+  --c-lesson:#B0316A; --c-summary:#00856B; --c-practice:#B26A00;
+  --c-quiz:#5B4BA8; --c-exam:#C2245E; --c-tutor:#6B4BA8; --c-obj:#0E6E7A;
+}
+body{background:#FFF6EF !important; color:#1B1330 !important}
+.hero{background:none !important; padding:0 !important}
+.hero-in{background:none !important; border:0 !important; box-shadow:none !important}
+.hero-in h1,.hero-in .kicker{color:#1B1330 !important}
+.hero-in .kicker{color:#8F2655 !important}
+.hero-in p,.hero-in .trust,.hero-in .trust *{color:#5B5470 !important}
+
+/* ═══ ١٤) نصوص B: حبر غامق على الورق، والرمادي للثانوي ═══ */
+.card,.ch,.board,.stat,.stats,.cov,.sheet,.tutor{color:#1B1330 !important}
+.card h1,.card h2,.card h3,.card h4,.card b,.card strong,.card p,.card li,.card span,.card td,.card th,
+.ch b,.ch span,.ch small,.board h1,.board h2,.board h3,.board h4,.board p,.board b,.board span,
+.stat b,.stat span,.stat small,.cov b,.cov span,.sheet b,.sheet span{color:#1B1330 !important}
+.card .sub,.card .muted,.ch small,.ch .sub,.stat span,.stat small,.card .why,.card .note{color:#6B6480 !important}
+.card .sec-h,.card h3.sec-h{color:#8F2655 !important}
+.branchbar button{background:#fff !important;color:#1B1330 !important;border:1.5px solid #EFE5DA !important;box-shadow:0 4px 0 #F2E6DA !important}
+.branchbar button.on{background:#B0316A !important;color:#fff !important;border-color:transparent !important;box-shadow:0 5px 0 #8A1E4E !important}
+.branchbar button.on *{color:#fff !important}
+.hdr .btn,.hdr button,.hdr a{color:#1B1330 !important}
+.hdr .pill,.hdr .chip,.hdr .tab{background:#FFF0E4 !important;color:#5B4260 !important;border:1px solid #EFE0D2 !important}
+.hero-in h1{line-height:1.28 !important;display:block !important}
+.hero-in h1 .u{display:inline-block !important;margin-top:2px}
+
+/* ═══ ١٥) شريط الفروع وبطاقات الفصول: حبر واضح ═══ */
+.branchbar button,.branchbar button *{color:#1B1330 !important}
+.branchbar button.on,.branchbar button.on *{color:#fff !important}
+.ch,.ch *{color:#1B1330 !important}
+.ch{background:#fff !important;border:1px solid #F0E7DE !important;border-radius:16px !important}
+.ch .ch-n,.ch .num,.ch .ch-sub,.ch small{color:#8A7F98 !important}
+.hdr,.top{background:rgba(255,248,242,.96) !important;border-bottom:1px solid #EFE3D8 !important}
+.hdr *, .top *{color:#1B1330 !important}
+
+/* ═══ ١٦) رفع الأولوية: نصوص الفصول والفروع ═══ */
+.chapters .ch *{color:#1B1330 !important}
+.chapters .ch .ch-n,.chapters .ch .ch-sub,.chapters .ch small,.chapters .ch .n{color:#8A7F98 !important}
+.branchbar button span,.branchbar button b,.branchbar button small,.branchbar button i{color:inherit !important}
+.branchbar button.on span,.branchbar button.on b,.branchbar button.on small{color:#fff !important}
+.hero-in .trust span,.hero-in .trust b{color:#5B5470 !important}
+.hero-stats,.hero-stats *{color:#5B5470 !important}
+.hero-stats b,.hero-stats strong{color:#1B1330 !important}
+
+/* ═══ ١٧) أولوية مطلقة: نصوص B داخل #app ═══ */
+#app .ch .txt b,#app .ch .txt span,#app .ch .txt small,#app .ch .ch-name,#app .ch b,#app .ch span{color:#1B1330 !important}
+#app .ch .txt small,#app .ch .ch-sub,#app .ch .n{color:#8A7F98 !important}
+#app .card p,#app .card .sub,#app .board p,#app .tutor .sub,#app .sum-body p,#app .card li{color:#5B5470 !important}
+#app .card h3,#app .card h4,#app .card b,#app .card strong,#app .card .sec-h{color:#1B1330 !important}
+#app .branchbar button,#app .branchbar button span,#app .branchbar button b,#app .branchbar button small,#app .branchbar button i{color:#1B1330 !important}
+#app .branchbar button.on,#app .branchbar button.on span,#app .branchbar button.on b,#app .branchbar button.on small{color:#fff !important}
+#app .secnav a{color:#5B5470 !important}
+#app .ch{background:#fff !important;border:1px solid #F0E7DE !important}
+
+/* ═══ ١٨) ترتيب الفصول: ١،٢،٣ من أول السطر، والنص عربي جوّا البطاقة ═══ */
+.chapters{direction:ltr !important}
+.chapters .ch{direction:rtl !important}
+.chapters .ch .txt{text-align:right !important}
+
+/* ═══ ١٩) رقائق الهيدر: تباين واضح ═══ */
+.top .chip,.hdr .chip,#app .chip{background:#FFF0E4 !important;color:#8F2655 !important;border:1px solid #EFE0D2 !important;font-weight:700 !important}
+.top .chip b,.top .chip span{color:#8F2655 !important}
+.top .chip.on{background:#B0316A !important;color:#fff !important}
+.top .chip.on b,.top .chip.on span{color:#fff !important}
+
+/* ═══ ٢٠) شريط الأقسام وشريط الأسفل: ورق B ═══ */
+.secnav{background:#FFF4EA !important;border:1px solid #EFE0D2 !important;border-radius:14px !important;padding:6px !important}
+.secnav a{background:#fff !important;color:#5B5470 !important;border:1px solid #EFE0D2 !important;border-radius:10px !important;font-weight:700 !important}
+.secnav a.on{background:#B0316A !important;color:#fff !important;border-color:transparent !important}
+.secnav a.on *{color:#fff !important}
+.dock,.dock *{background:#FFF8F2 !important;color:#1B1330 !important}
+.dock{border-top:1px solid #EFE0D2 !important;box-shadow:0 -8px 24px -18px rgba(27,19,48,.35) !important}
+.dock .fab,.dock button{background:#B0316A !important;color:#fff !important}
+
+/* ═══ ٢١) شريط الأقسام: بيلتف بدل ما ينقص ═══ */
+.secnav{flex-wrap:wrap !important;overflow:visible !important}
+.secnav a{flex:0 0 auto !important}
+
+/* ═══ ٢٢) شريط الأقسام: التبويب النشط واضح + هامش ═══ */
+#app .secnav{margin:10px 14px !important;padding:8px !important;gap:8px !important}
+#app .secnav a{color:#5B5470 !important;background:#fff !important}
+#app .secnav a.on{background:#B0316A !important;color:#fff !important;border-color:transparent !important;box-shadow:0 0 0 2px #F3D5E3 !important}
+#app .secnav a.on *{color:#fff !important;background:transparent !important}
+
+/* ═══ ٢٣) عنوان المثال: بيلتف وما بيتقصّ ═══ */
+.card.ex .qtext{direction:ltr !important;text-align:left !important;white-space:normal !important;overflow-wrap:anywhere !important;font-weight:700 !important;font-size:15px !important;line-height:1.6 !important}
+.card.ex .qtext .mx,.card.ex .qtext span{white-space:normal !important}
+
+/* ═══ ٢٤) صيغ KaTeX والرموز: حبر غامق على الورق ═══ */
+#app .katex,#app .katex *,#app .mx,#app .mx *,#app .f,#app .f *{color:#1B1330 !important}
+#app .card.formules,#app .card.fml{background:#fff !important}
+#app .card .frow,#app .card .frm,#app .card .frow *{color:#1B1330 !important}
+
+/* ═══ ٢٥) بطاقة الصيغ: نص واضح ═══ */
+#app .formulas .formula,#app .formulas .formula *,#app .formulas code,#app .formulas span{color:#1B1330 !important}
+#app .formulas .formula code{color:#8F2655 !important}
+
+/* ═══ ٢٦) صفوف الصيغ: LTR وبيلتف ═══ */
+#app .formulas .formula{display:flex !important;flex-wrap:wrap !important;gap:4px 10px !important;direction:ltr !important;text-align:left !important;align-items:baseline !important}
+#app .formulas .formula code,#app .formulas .formula span{white-space:normal !important;overflow-wrap:anywhere !important;direction:ltr !important;text-align:left !important}
+
+/* ═══ ٢٧) شريط علوي: زر رجوع مكرّر، ورقائق الأقسام ═══ */
+.top .back-btn{display:none !important}
+#app .qhead .tag,#app .board .tag{background:#B0316A !important;color:#fff !important;border-color:transparent !important;font-weight:800 !important;letter-spacing:.3px !important}
+#app .qhead .n,#app .qhead .count{color:#5B5470 !important}
+
+/* ═══ ٢٨) صفوف الملخّص: عمود التسمية منفصل، والنص بيلتف جوّاتو ═══ */
+#app .sum-row{display:grid !important;grid-template-columns:86px minmax(0,1fr) !important;gap:12px !important;align-items:start !important}
+#app .sum-body{min-width:0 !important;overflow-wrap:anywhere !important;word-break:normal !important}
+#app .sum-body p,#app .sum-body{white-space:normal !important}
+#app .sum-row > *:first-child{text-align:start !important;justify-self:start !important}
+
+/* ═══ ٢٩) الشريط السفلي: ما بيتلاصق ═══ */
+#app .dock,#app .dock-in{display:flex !important;align-items:center !important;gap:12px !important}
+#app .dock .dock-txt,#app .dock .hint,#app .dock span{flex:1 1 auto !important;min-width:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+#app .dock > *:first-child{flex:0 0 auto !important}
+
+/* ═══ ٣٠) الملخّص على الموبايل: التسمية فوق النص، مش جنبُه ═══ */
+@media (max-width:760px){
+  #app .sum-row{grid-template-columns:1fr !important;gap:6px !important}
+  #app .sum-label{justify-self:start !important;text-align:start !important;font-size:12px !important;letter-spacing:.4px !important;opacity:.9 !important}
+  #app .sum-label::after{content:"";display:block;height:2px;margin-top:3px;border-radius:2px;background:#EFE0D2}
+}
+
+/* ═══ ٣١) الملخّص: التسمية دايماً فوق النص ═══ */
+#app .sum-row{grid-template-columns:minmax(0,1fr) !important;gap:6px !important}
+#app .sum-label{justify-self:start !important;text-align:start !important;direction:ltr !important;font-size:12px !important;color:#8F2655 !important;letter-spacing:.4px !important;padding:0 !important}
+
+/* ٩) التذييل: سطر المنصّة قبل سطر المصدر */
+.foot-name{font-weight:700;color:var(--c-ink);margin:0 0 6px;line-height:1.6}
+.foot .foot-name bdi{font-family:var(--mono);font-size:.94em}
+
+/* ١٠) الشريط العلوي بالثيم الفاتح: أيقونات ونصوص مقروءة، وما في تراكب */
+.top .themebtn{color:#6B6480 !important}
+.top .acc-top{background:#FFF0E4 !important;border:1px solid #EFE0D2 !important;color:#8F2655 !important}
+.top .acc-top::after{color:#8F2655 !important}
+.top .acc-top svg{stroke:#8F2655 !important}
+.top .acc-ini{color:#8F2655 !important}
+.top .tutor-top{width:auto !important;padding:0 10px 0 8px !important;border-radius:999px !important;
+  background:#FFF0E4 !important;border:1px solid #EFE0D2 !important;color:#8F2655 !important;gap:5px}
+.top .tutor-top svg{stroke:#8F2655 !important}
+.top .back-btn{background:#fff !important;border:1px solid #EFE0D2 !important;color:#1B1330 !important}
+
+/* ١١) تفاصيل: مسافة داخل حبّة الحساب، وعناوين فرنسية بتلفّ بدل ما تنقص */
+.top .acc-top,.top .tutor-top{gap:8px !important;padding:0 12px !important}
+.card h3 .mx,.card .qtext .mx,.card .ex-title .mx,.paper-meta .mx{white-space:normal !important}
+
+.crumb{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.5}
+
+.card .qtext bdi,.card .qtext .mx,.card .qtext span,.card h3 bdi{white-space:normal !important}
+.card .qtext,.card.c-ex .qtext{white-space:normal !important;overflow-wrap:anywhere !important}
+
+/* ١٢) letter-spacing بيفكّ الحروف العربية المتّصلة — ممنوع على أي نص عربي */
+[dir="rtl"],[dir="rtl"] *,.rtl,.rtl *{letter-spacing:normal !important}
+
+/* ١٣) حقل سؤال المدرّس: حافّة ناعمة بدل الخط الغامق */
+.tutor-input input,#tpanel .tutor-input input{border:1px solid #EFE0D2 !important;background:#fff !important;
+  box-shadow:0 1px 2px rgba(27,19,48,.05) !important;color:#1B1330 !important}
+.tutor-input input:focus,#tpanel .tutor-input input:focus{border-color:#FF8FB8 !important;box-shadow:0 0 0 3px rgba(255,61,139,.12) !important}
+.tutor-input input::placeholder{color:#A79FBA !important}
+
+/* ١٤) الشرح المفصّل: أمثلة، أسرع طريق، أخطاء شائعة، خلاصة */
+.ex-detail{margin-top:var(--sp3)}
+.xd-item{border-top:1px solid #EFE0D2;padding:16px 0 4px}
+.xd-item:first-child{border-top:0;padding-top:2px}
+.xd-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.xd-n{width:22px;height:22px;border-radius:50%;background:#FF3D8B;color:#fff;font-size:12px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.xd-lv{font-size:11px;font-weight:800;color:#8F2655;background:#FFF0E4;border:1px solid #EFE0D2;border-radius:999px;padding:2px 9px}
+.xd-q{font-size:15px;font-weight:700;color:#1B1330;line-height:1.7;margin:0 0 10px}
+.xd-steps{list-style:none;padding:0;margin:0 0 10px;counter-reset:xd}
+.xd-steps li{position:relative;padding:0 34px 0 0;margin:0 0 10px;line-height:1.75;font-weight:600;color:#1B1330}
+.xd-steps li:before{counter-increment:xd;content:counter(xd);position:absolute;right:0;top:2px;width:22px;height:22px;
+  border-radius:8px;background:#FFF0E4;color:#8F2655;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.xd-why{display:block;font-weight:400;color:#6B6480;font-size:13.5px;line-height:1.75;margin-top:3px}
+.xd-ans{background:#FFF7F1;border:1px solid #EFE0D2;border-radius:12px;padding:10px 12px;font-weight:600;color:#1B1330;margin:0}
+.xd-note{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF0E4;color:#5B4260;line-height:1.75;font-size:13.5px}
+.xd-mist-row{border-top:1px solid #EFE0D2;padding:12px 0}
+.xd-mist-row:first-child{border-top:0;padding-top:2px}
+.xd-wrong,.xd-right{display:flex;align-items:baseline;gap:8px;font-weight:600;line-height:1.7;flex-wrap:wrap}
+.xd-right{margin-top:6px}
+.xd-tag{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;flex:0 0 auto}
+.xd-tag.bad{background:#FDE7EC;color:#B3123F}
+.xd-tag.ok{background:#E6F4EC;color:#1E7F5C}
+.xd-list{margin:0;padding:0 18px 0 0;line-height:1.9;color:#1B1330}
+.xd-list li{margin:0 0 6px}
+.xd-check{margin-top:12px;padding-top:12px;border-top:1px solid #EFE0D2}
 
 </style>
 </head>
@@ -927,12 +1596,12 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   'use strict';
   var STRINGS = {
     ar: {
-      brand: 'Maths Bac', brandSub: 'MATHS · BAC',
+      brand: 'Maths بلا عقدة', brandSub: 'منصة · باك وبريفيه',
       kicker: 'Bac Libanais · Mathématiques',
-      heroTitle: 'Maths Bac<br><span class="u">فصل بلا عقدة<svg viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M2 5.5C40 2.2 90 1.6 198 4.6" stroke="#E7B45A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/></svg></span>',
+      heroTitle: 'Maths بلا عقدة<br><span class="u">باك وبريفيه، فصل فصل<svg viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M2 5.5C40 2.2 90 1.6 198 4.6" stroke="#E7B45A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/></svg></span>',
       heroText: 'الدرس بالفيديو، الملخّص بالدارجة مع المصطلحات الفرنسية، تمرين مولّد ومصحّح بمحرّك رياضي، ومدرّس بيسمّي الغلطة.',
       startFrom: 'ابدأ من', trust1: 'بلا تسجيل', trust2: 'بلا دفع', trust3: 'محرّك مش تخمين',
-      chapters: 'Chapitres', done: 'terminé', back: 'Chapitres',
+      chapters: 'Chapitres', done: 'منجز', back: 'Chapitres',
       lesson: 'Leçon', play: 'شوف الفيديو', openYoutube: 'افتح على YouTube ↗', fromChannel: 'Chaîne Maths Bila3o2da — Bac',
       summary: 'Résumé', formulas: 'Formules',
       exercise: 'Exercice', exerciseSet: 'Exercices', correct: 'تصحيح', newQuestion: 'تمرين جديد', showSolution: 'شوف الحل', nextStep: 'الخطوة التالية',
@@ -966,6 +1635,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       emptyAnswer: 'اكتب جوابك أول شي.',
       parseError: 'ما فهمت التعبير. جرّب متل',
       correctIs: 'الجواب الصح هو:', correctSolutionIs: 'الحل الصح هو',
+      footName: 'Maths بلا عقدة — منصّة رياضيات للباك وللبريفيه: <bdi dir="ltr">GS</bdi> · <bdi dir="ltr">SV</bdi> · <bdi dir="ltr">ES</bdi> · <bdi dir="ltr">BR</bdi>.',
       footA: 'الدروس من قناة', footB: '، والتمارين مولّدة ومصحّحة بمحرّك رياضي.', footC: 'بلا حساب وبلا تتبّع — تقدّمك محفوظ على جهازك.',
       allChapters: 'كل الفصول', counter: 'صح'
     },
@@ -1629,8 +2299,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   ];
 
   META.settings = {
-    brand: 'رياضيات الباك',
-    tagline: 'الرياضيات للباك، فصل فصل، وبلا عقدة.',
+    brand: 'Maths بلا عقدة',
+    tagline: 'الرياضيات للباك وللبريفيه، فصل فصل، وبلا عقدة.',
     channelUrl: 'https://www.youtube.com/@mathsbila3o2de',
     supportNote: 'الدروس من قناة Maths بلا عقدة'
   };
@@ -2262,7 +2932,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var a = nz(2, 5), b = nz(-6, 6);
     var f = 'ln(' + a + 'x' + sgn(b) + ')';
     return {
-      prompt: 'احسب dérivée de la fonction f(x) = ' + f,
+      prompt: 'Dérivée de f(x) = ' + f,
       placeholder: 'f′(x) = …',
       kind: 'expr',
       answer: a + '/(' + a + 'x' + sgn(b) + ')',
@@ -2283,7 +2953,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var k = ri(2, 6), c = nz(1, 4);
     var b = k * c; // ln(x/k)=c  -> x = k e^c
     return {
-      prompt: 'حلّ في ℝ l\'équation : ln(x/' + k + ') = ' + c,
+      prompt: 'حلّ المعادلة: ln(x/' + k + ') = ' + c,
       placeholder: 'x = …',
       kind: 'expr',
       answer: k + '*e^' + c,
@@ -2311,7 +2981,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ];
     var it = pick(items);
     return {
-      prompt: 'احسب la limite : ' + it.q,
+      prompt: 'Limite : ' + it.q,
       kind: 'choice',
       choices: [it.a].concat(it.w),
       correct: it.a,
@@ -2347,7 +3017,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var x = (c - b) / a;
     var num = c - b;
     return {
-      prompt: 'حلّ l\'équation : e^(' + a + 'x' + sgn(b) + ') = e^' + c,
+      prompt: 'حلّ المعادلة: e^(' + a + 'x' + sgn(b) + ') = e^' + c,
       placeholder: 'x = …',
       kind: 'expr',
       answer: (num / a).toString(),
@@ -2372,7 +3042,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ];
     var it = pick(items);
     return {
-      prompt: 'احسب la limite : ' + it.q,
+      prompt: 'Limite : ' + it.q,
       kind: 'choice', choices: [it.a].concat(it.w), correct: it.a, answer: it.a,
       steps: ['منشوف شكل عدم التعيين.', it.why, 'الجواب: ' + it.a + '.']
     };
@@ -2381,7 +3051,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.integralPoly = function () {
     var a = nz(2, 6), b = nz(-6, 6), c = nz(-6, 6);
     return {
-      prompt: 'احسب primitive de f(x) = ' + a + 'x²' + sgn(b) + 'x' + sgn(c) + '.',
+      prompt: 'Primitive : ∫ (' + a + 'x²' + sgn(b) + 'x' + sgn(c) + ') dx',
       placeholder: 'F(x) = … + C',
       kind: 'expr',
       answer: '(' + a + '/3)*x^3 + (' + b + '/2)*x^2 + (' + c + ')*x',
@@ -2403,7 +3073,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   GEN.integralLn = function () {
     var a = nz(2, 5), b = nz(-6, 6), k = nz(2, 6) * a;
     return {
-      prompt: 'احسب: ∫ ' + k + '/(' + a + 'x' + sgn(b) + ') dx',
+      prompt: 'Intégrale : ∫ ' + k + '/(' + a + 'x' + sgn(b) + ') dx',
       placeholder: 'F(x) = … + C',
       kind: 'expr',
       answer: (k / a) + '*ln(abs(' + a + 'x' + sgn(b) + '))',
@@ -4023,11 +4693,11 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     exercises: [
       {
         id: 'ln-2x-4',
-        title: 'domaine وdérivée وéquation تبع f(x) = ln(2x + 4)',
+        title: 'Domaine de définition, dérivée et équation avec f(x) = ln(2x + 4)',
         prompt: 'f(x) = ln(2x + 4). منبلّش من domaine de définition.',
         steps: [
           {
-            ask: 'شو domaine de définition؟ (اكتب شرط x)',
+            ask: 'شو مجال التعريف؟ اكتب الشرط على x',
             expect: ['x>-2', 'x>−2', 'x > -2', 'x > −2', '-2'],
             praise: 'برافو: لازم 2x + 4 > 0، يعني x > −2.',
             hint: 'logarithme معرّف بس على nombres réels positifs: 2x + 4 > 0.',
@@ -4054,7 +4724,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
             mistake: [{ when: ['0', '4'], say: 'logarithme تبع 4 هو ln 4 ≈ 1.386، مش 4 ولا 0.' }]
           },
           {
-            ask: 'حلّ équation f(x) = 0.',
+            ask: 'حلّ f(x) = 0.',
             expect: ['-1.5', '−1.5', '-3/2', '−3/2'],
             praise: 'برافو: ln(2x + 4) = 0 يعني 2x + 4 = 1، فـ x = −3/2.',
             hint: 'ln(A) = 0 يعني A = 1، يعني 2x + 4 = 1.',
@@ -4065,7 +4735,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
           }
         ],
         solution: [
-          { ar: 'مجال التعريف: ما تحت اللوغاريتم لازم يكون موجب', m: '2x + 4 > 0 ⟹ x > −2 ; ]−2 ; +∞[' },
+          { ar: 'مجال التعريف: ما تحت اللوغاريتم لازم يكون موجب', m: '2x + 4 > 0 ⟹ x ∈ ]−2 ; +∞[' },
           'f′(x) = 2/(2x + 4) = 1/(x + 2)',
           'f(0) = ln 4 ≈ 1.386',
           { ar: 'اللوغاريتم بينعدم عند الواحد، والحلّ داخل مجال التعريف', m: '2x + 4 = 1 ⟹ x = −3/2' }
@@ -4111,7 +4781,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
             mistake: [{ when: ['سالبة', 'سالب'], say: 'exponentielle ما بتكون سالبة أبداً، فـ f′ موجبة دايماً.' }]
           },
           {
-            ask: 'حلّ équation f(x) = 1.',
+            ask: 'حلّ f(x) = 1.',
             expect: ['0.5', '0,5', '1/2'],
             praise: 'برافو: e^(2x−1) = 1 يعني 2x − 1 = 0، فـ x = 1/2.',
             hint: 'e^A = 1 يعني A = 0، يعني 2x − 1 = 0.',
@@ -4707,8 +5377,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     try { localStorage.setItem(THEME_KEY, v); } catch (e) {}
   }
   (function () {
-    var v = 'dark';
-    try { v = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+    var v = 'light';
+    try { v = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
     applyTheme(v);
   })();
   // ── طبقة محتوى بعيدة (اختيارية) ────────────────────────────────────────
@@ -4814,6 +5484,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var t = String(s == null ? '' : s);
     t = t.replace(/\(([−-]?\d+(?:[.,]\d+)?)\)\s*[·*]\s*([A-Za-z√π])/g, '$1$2');
     t = t.replace(/(^|[^0-9A-Za-zÀ-ÿ.,)])1(?=[A-Za-z√π])(?![eE](?![A-Za-z]))/g, '$1');
+    t = t.replace(/\^\(?([0-9])\)?(?![0-9])/g, function (m, d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+d); });
     return t;
   }
   function promptify(s) {
@@ -4847,7 +5518,18 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       var t2 = t.replace(/\s+$/, ''), tail = t.slice(t2.length);
       out.push(lead + '<bdi dir="ltr">' + t2 + '</bdi>' + tail);
     }
-    return out.join('');
+    var h = out.join('');
+    // دمج كلمات عربية متتالية بمقطع واحد: ما بينكسر الترتيب ولا يطلع حرف بمحل غلط
+    h = h.replace(/(?:<bdi dir="rtl">[^<]*<\/bdi>\s*){2,}/g, function (m) {
+      var txt = m.replace(/<bdi dir="rtl">|<\/bdi>/g, '');
+      return '<bdi dir="rtl">' + txt + '</bdi>';
+    });
+    // بلا تعشيش مكرر
+    for (var k = 0; k < 3; k++) {
+      h = h.replace(/<bdi dir="ltr"><bdi dir="ltr">([^<]*)<\/bdi><\/bdi>/g, '<bdi dir="ltr">$1</bdi>');
+      h = h.replace(/<bdi dir="rtl"><bdi dir="rtl">([^<]*)<\/bdi><\/bdi>/g, '<bdi dir="rtl">$1</bdi>');
+    }
+    return h;
   }
   // خطوات الحل: رقم الخطوة ببلوك لحاله أول السطر، والرياضيات معزولة LTR
   // سطر عربي لحاله (يمين)، وتحته سطر الرياضيات لحاله (يسار) — ما منخلط الاتنين بسطر واحد
@@ -4937,7 +5619,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
   function topBar(back) {
     return '<div class="top"><div class="top-in">' +
-      '<img class="mark" src="mark-face-256.png" alt="" width="36" height="36">' + (back ? '<button class="back-btn" onclick="location.hash=\'#/\'">‹ ' + t('back') + '</button>' : '') +
+      '<a class="mark-link" href="#/" aria-label="Maths Bac — الرئيسية"><img class="mark" src="mark-face-256.png" alt="" width="36" height="36"></a>' + (back ? '<button class="back-btn" onclick="location.hash=\'#/\'">‹ ' + t('back') + '</button>' : '') +
       '<div class="brand">' + t('brand') + '</div>' +
       '<div class="spacer"></div><div class="chip"><b>' + C.branches[state.branch].short + '</b><span> · ' + C.branches[state.branch].name + '</span></div>' +
       (function(){var s=(window.BAC_ACCOUNTS&&BAC_ACCOUNTS.current&&BAC_ACCOUNTS.current());return '<button class="themebtn acc-top" onclick="BAC_ACCOUNTS.open()" aria-label="حسابي" title="حسابي">'+(s?'<span class="acc-ini">'+String(s.name).trim().slice(0,1)+'</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.6 20c1.2-3.6 4-5.4 7.4-5.4s6.2 1.8 7.4 5.4"/></svg>')+'</button>';})()+
@@ -4946,29 +5628,73 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '</div></div>';
   }
 
+  function renderAbout() {
+    var cnt = {};
+    Object.keys(C.branches).forEach(function (k) { cnt[k] = chaptersFor(k).length; });
+    var html = topBar(true) + '<div class="wrap about">';
+    html += '<h1 class="title">عنّا</h1>';
+    html += '<p class="about-lead">Maths بلا عقدة — منصّة رياضيات مجانية للباك وللبريفيه: <bdi dir="ltr">GS</bdi> و<bdi dir="ltr">SV</bdi> و<bdi dir="ltr">ES</bdi> و<bdi dir="ltr">BR</bdi>. شرح باللهجة اللبنانية، والمصطلحات الرياضية بالفرنسي، خطوة خطوة، حسب منهج CRDP.</p>';
+    html += '<div class="card"><h3>شو في بالمنصّة</h3><ul class="about-list">' +
+      '<li>كل درس فيه فيديو، ملخّص، فرمولات، وتمارين مصحّحة.</li>' +
+      '<li>كويز قصير بكل درس، وتصحيح فوري مع الخطوات.</li>' +
+      '<li>أسئلة من الامتحانات الرسمية محلولة سؤال سؤال، وكل سؤال مربوط بدرسه.</li>' +
+      '<li>مدرّس ذكي بيناقشك بالخطوات وما بيعطيك الجواب دغري.</li>' +
+      '<li>لوح خط يد: تكتب حلّك وبينصحّح.</li>' +
+      '<li>حساب بيحفظ تقدّمك بين الأجهزة.</li></ul></div>';
+    html += '<div class="card"><h3>الأرقام</h3><ul class="about-list">' +
+      '<li>' + ['GS','SV','ES','BR'].map(function (k) { return '<span dir="ltr">' + k + ' ' + cnt[k] + '</span> درس'; }).join(' · ') + '.</li>' +
+      '<li>' + ((window.PAPERS || []).length) + ' أوراق رسمية محلولة، وكل ورقة سؤال سؤال.</li>' +
+      '<li>المنصّة مجانية بالكامل — بلا اشتراك وبلا دفع.</li></ul></div>';
+    html += '<div class="card"><h3>من وين بلّشنا</h3><p class="sub">من قناة يوتيوب Maths بلا عقدة (@mathsbila3o2de) وصفحة تيك توك، وبعدها صار في منصّة تجمع الدروس والتمارين والأوراق الرسمية بمكان واحد.</p></div>';
+    html += '<div class="foot"><div class="foot-name">' + t('footName') + '</div>' + t('footA') + ' <a href="https://www.youtube.com/@mathsbila3o2de" target="_blank" rel="noopener">Maths بلا عقدة</a>' + t('footB') + '</div>';
+    html += '</div>';
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
   function renderHome() {
     var list = chaptersFor(state.branch), p = progress();
     var done = list.filter(function (c) { return p[c.id] && p[c.id].ok >= 3; }).length;
     var next = list.filter(function (c) { return !(p[c.id] && p[c.id].ok >= 3); })[0] || list[0];
     var pct = list.length ? Math.round(done / list.length * 100) : 0;
+    var _qn = 0;
+    (window.PAPERS || []).forEach(function (pp) { (pp.parts || []).forEach(function (pt) { _qn += (pt.qs || []).length; }); });
+    var _stats = '<div class="hero-stats">' +
+      '<div><b>' + pct + '%</b><span>من المنهج</span></div>' +
+      '<div><b>' + done + '/' + list.length + '</b><span>درس</span></div>' +
+      '<div><b>' + _qn + '</b><span>سؤال امتحان</span></div></div>';
+    var _u = null;
+    try { _u = (window.BAC_ACCOUNTS && BAC_ACCOUNTS.current) ? BAC_ACCOUNTS.current() : null; } catch (e) { }
+    var _who = (_u && _u.name) ? String(_u.name).trim() : '';
+    var _cont = '<div class="wrap"><a class="card cont" href="#/c/' + next.id + '">' +
+      '<div class="cont-l"><span class="cont-k">' + (_who ? ('أهلين ' + _who + ' — كمّل من وين وقفت') : (done ? 'كمّل من وين وقفت' : 'ابدأ من أول درس')) + '</span>' +
+      '<b>' + nameOf(next) + '</b></div>' +
+      '<span class="cont-go">‹</span></a></div>';
+    var _intro = '<div class="wrap"><div class="card intro">' +
+      '<div class="intro-row"><b>مين نحن</b><span>Maths بلا عقدة — منصّة رياضيات مجانية للباك وللبريفيه: <bdi dir="ltr">GS</bdi> و <bdi dir="ltr">SV</bdi> و <bdi dir="ltr">ES</bdi> و <bdi dir="ltr">BR</bdi>. بلّشت من قناة يوتيوب وصفحة تيك توك، وهلق صارت منصّة كاملة.</span></div>' +
+      '<div class="intro-row"><b>شو بتاخد</b><span>كل درس فيه فيديو، ملخّص، فرمولات، تمارين مصحّحة، كويز، وأسئلة من الامتحانات الرسمية محلولة — وكل سؤال مربوط بدرسه.</span></div>' +
+      '<div class="intro-row"><b>كيف منشرح</b><span>باللهجة اللبنانية، والمصطلحات الرياضية بالفرنسي، خطوة خطوة، وكل شي حسب منهج CRDP.</span></div>' +
+      '<div class="intro-foot"><button class="intro-acc" onclick="BAC_ACCOUNTS.open()">' + (_who ? ('حسابي — ' + _who) : 'تسجيل الدخول / إنشاء حساب') + '</button>' +
+      '<a class="intro-link" href="#/about">عنّا كاملة ←</a></div>' +
+      '</div></div>';
+
+
 
     var html = topBar(false);
     html += '<div class="hero"><div class="hero-in">' +
       '<div class="kicker">' + t('kicker') + '</div>' +
       '<h1>' + t('heroTitle') + '</h1>' +
       '<p>' + t('heroText') + '</p>' +
-      '<button class="cta" onclick="location.hash=\'#/c/' + next.id + '\'">Commencer par « ' + nameOf(next) + ' » <span style="opacity:.6">←</span></button>' +
       '<div class="trust"><span><i>✓</i> ' + t('trust1') + '</span><span><i>✓</i> ' + t('trust2') + '</span><span><i>✓</i> ' + t('trust3') + '</span></div>' +
       '</div></div>';
 
-    html += '<div class="wrap"><div class="branchbar">';
+    html += _intro + _cont + '<div class="wrap"><div class="card stats-card">' + _stats.replace('hero-stats', 'stats-row') + '</div></div>' + '<div class="wrap"><div class="sec-h"><span>اختر فرعك</span></div><div class="branchbar">'
     Object.keys(C.branches).forEach(function (b) {
       html += '<button class="' + (state.branch === b ? 'on' : '') + '" onclick="APP.setBranch(\'' + b + '\')">' +
         '<b class="bc">' + b + '</b><span class="bn">' + C.branches[b].name + '</span></button>';
     });
     html += '</div>';
 
-    html += '<div class="card papers-entry" onclick="location.hash=\'#/papers\'"><div class="pe-row"><b>Examens officiels</b></div><div class="paper-meta">الأوراق الرسمية محلولة سؤال سؤال، وكل سؤال مربوط بدرسه</div><div class="paper-go">شوف الأوراق ←</div></div>';
     html += '<div class="sec"><h2>' + t('chapters') + '</h2><div class="line"></div><span class="count">' + done + '/' + list.length + '</span></div>';
     html += '<div class="progress-line"><div class="bar"><i style="width:' + pct + '%"></i></div><span>' + pct + '% ' + t('done') + '</span></div>';
     html += '<div class="chapters">';
@@ -4980,7 +5706,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         (pctC ? ring(pctC) : '<div class="go">‹</div>') + '</div>';
     });
     html += '</div>';
-    html += '<div class="foot">' + t('footA') + ' <a href="https://www.youtube.com/@mathsbila3o2de" target="_blank" rel="noopener">Maths بلا عقدة</a>' + t('footB') + '<br>' + t('footC') + '</div>';
+    html += '<div class="card papers-entry" onclick="location.hash=\'#/papers\'"><div class="pe-row"><b>Examens officiels</b></div><div class="paper-meta">الأوراق الرسمية محلولة سؤال سؤال، وكل سؤال مربوط بدرسه</div><div class="paper-go">شوف الأوراق ←</div></div>';
+    html += '<div class="foot"><div class="foot-name">' + t('footName') + '</div>' + t('footA') + ' <a href="https://www.youtube.com/@mathsbila3o2de" target="_blank" rel="noopener">Maths بلا عقدة</a>' + t('footB') + '<br>' + t('footC') + '</div>';
     html += '</div>';
     app.innerHTML = html;
   }
@@ -5014,16 +5741,30 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var SCR = (window.SCRIPTED && window.SCRIPTED.byChapter && window.SCRIPTED.byChapter[ch.id]) || null;
     var inst = SCR ? null : instFor(ch);
     var html = topBar(true) + '<div class="wrap">';
-    html += '<div class="crumb"><a href="#/">' + t('chapters') + '</a> / ' + C.branches[state.branch].short + ' / ' + ch.name + '</div>';
+    html += '<div class="crumb"><a href="#/">' + t('chapters') + '</a> / ' + C.branches[state.branch].short + '</div>';
     html += '<h1 class="title">' + nameOf(ch) + '</h1>';
     html += '<div class="jump"><button class="btn" onclick="APP.jumpPractice()">' + t('jumpPractice') + '</button></div>';
+    html += '<nav class="secnav" id="secnav">' +
+      '<a href="#s-obj" data-k="obj">Aperçu</a>' +
+      '<a href="#s-lesson" data-k="lesson">Leçon</a>' +
+      '<a href="#s-summary" data-k="summary">Résumé</a>' +
+      '<a href="#s-practice" data-k="practice">Exercices</a>' +
+      '<a href="#quizmount" data-k="quiz">Quiz</a>' +
+      '<a href="#exammount" data-k="exam">Examens</a>' +
+      '<a href="#s-tutor" data-k="tutor">Professeur</a>' +
+      '</nav>';
+    setTimeout(function () { var n = document.getElementById('secnav'); if (!n) return;
+      function u() { var m = n.scrollWidth - n.clientWidth, x = Math.abs(n.scrollLeft);
+        n.classList.toggle('more-left', x < m - 4); n.classList.toggle('more-right', x > 4); }
+      n.addEventListener('scroll', u, { passive: true }); window.addEventListener('resize', u); u(); }, 80);
 
     // objectives — same slot in every lesson, built from the chapter's own sections
-    html += '<div class="card obj"><h3>' + t('objectives') + '</h3><p class="sub">' + t('objectivesIntro') + '</p><ul class="obj-list">' +
-      (ch.sections || []).map(function (sec) {
-        return '<li><b>' + mathify(sec.label || sec.t || '') + '</b></li>';
-      }).join('') +
-      '</ul></div>';
+    var OBJ = (ch.objectives || []).filter(function (x) { return x && String(x).trim(); });
+    if (OBJ.length) {
+      html += '<div class="card obj c-obj" id="s-obj"><h3>' + t('objectives') + '</h3><p class="sub">' + t('objectivesIntro') + '</p><ul class="obj-list">' +
+        OBJ.map(function (o) { return '<li><b>' + mathify(String(o)) + '</b></li>'; }).join('') +
+        '</ul></div>';
+    }
 
     // lesson
     var MP4L = (state.lang && state.lang[ch.id]) || 'FR';
@@ -5034,7 +5775,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var part = (state.parts && state.parts[ch.id]) || 'II';
     if (part1 && part === 'I') vid = part1;
     var playing = state.play[ch.id] && !!(vid || MP4);
-    html += '<div class="card"><h3>' + t('lesson') + '</h3>';
+    html += '<div class="card c-lesson" id="s-lesson"><h3>' + t('lesson') + '</h3>';
     if (part1) {
       html += '<div class="parts">' +
         '<button class="chip part' + (part === 'I' ? ' on' : '') + '" onclick="APP.part(\'' + ch.id + '\',\'I\')">' + t('part1') + '</button>' +
@@ -5066,10 +5807,10 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '</div></div>';
 
     // worked example — same slot in every lesson
-    html += '<div class="card ex"><h3>' + t('workedExample') + '</h3>';
+    html += '<div class="card ex c-ex" id="s-practice"><h3>' + t('workedExample') + '</h3>';
     if (SCR && SCR.exercises && SCR.exercises.length) {
       var ex0 = SCR.exercises[0];
-      html += '<p class="qtext">' + mathify(ex0.title) + '</p>' +
+      html += '<p class="qtext" dir="auto">' + mathify(ex0.title) + '</p>' +
         stepList(ex0.solution, 'wex');
     } else {
       var wex = newQuestion(ch);
@@ -5083,7 +5824,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     html += '</div>';
 
     // summary
-    html += '<div class="card"><h3>' + t('summary') + '</h3>';
+    html += '<div class="card c-sum" id="s-summary"><h3>' + t('summary') + '</h3>';
     ch.sections.forEach(function (sec) {
       var label = sec.label || sec.t || '';
       var body = sec.fr || sec.ar || sec.p || '';
@@ -5094,12 +5835,12 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     html += '</div>';
 
     // formulas
-    html += '<div class="card"><h3>' + t('formulas') + '</h3><div class="formulas">';
+    html += '<div class="card c-form" id="s-formulas"><h3>' + t('formulas') + '</h3><div class="formulas">';
     ch.formulas.forEach(function (f) { html += '<div class="formula"><code>' + f.e + '</code><span>' + mathify(f.n) + '</span></div>'; });
     html += '</div></div>';
 
     // quiz — اختيار من متعدّد، جوابه من المحرّك
-    html += '<div class="board qz" id="quizmount"></div>';
+    html += '<div class="board qz" id="quizmount" data-sec="quiz"></div>';
     // practice
     if (SCR) { html += scriptedCard(ch, SCR); } else if (!inst) {
       html += '<div class="board"><div class="qhead"><span class="tag">' + t('exerciseSet') + '</span></div>' +
@@ -5110,7 +5851,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (inst.kind === 'choice') {
       html += '<div id="choices" style="display:grid;gap:7px">';
       inst.choices.forEach(function (c, i) {
-        html += '<button class="btn ghost" style="text-align:right;font-weight:500;padding:11px 14px" onclick="APP.choose(' + i + ')">' + mathify(c) + '</button>';
+        html += '<button class="btn ghost" style="text-align:right;font-weight:500;padding:11px 14px" onclick="APP.choose(' + i + ')">' + mathify(c).replace(/\^(\d+)/g, '<sup>$1</sup>') + '</button>';
       });
       html += '</div>';
     } else {
@@ -5128,12 +5869,13 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '<button class="btn ghost" style="flex:1" onclick="APP.showSteps()">' + t('showSolution') + '</button></div></div>';
     }
 
-    html += '<div class="board gex" id="gexmount"></div>';
-    html += '<div class="board exam" id="exammount"></div>';
+    html += '<div class="board gex" id="gexmount" data-sec="practice"></div>';
+    html += '<div class="board explain" id="explainmount" data-sec="exam"></div>';
+    html += '<div class="board exam" id="exammount" data-sec="exam"></div>';
 
     // tutor
     var chat = state.chat[ch.id] || [];
-    html += '<div class="tutor"><h3>' + t('tutor') + '</h3><p class="sub">' + t('tutorSub') + '</p><div class="chat" id="chat">';
+    html += '<div class="tutor" id="s-tutor"><h3>' + t('tutor') + '</h3><p class="sub">' + t('tutorSub') + '</p><div class="chat" id="chat">';
     if (!chat.length) html += '<div class="msg bot"><span class="name">' + t('tutor') + '</span>' + t('tutorEmpty') + '</div>';
     chat.forEach(function (m) { html += renderMsg(m); });
     html += '</div><div class="tutor-input"><input id="tut" type="text" autocomplete="off" placeholder="مثلاً: 3/(3x+2)" onkeydown="if(event.key===\'Enter\')APP.ask()"><button onclick="APP.ask()">' + t('send') + '</button></div>' +
@@ -5156,7 +5898,15 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (qc) { var p = progress()[ch.id] || { ok: 0, tries: 0 }; qc.textContent = p.ok + ' صح / ' + p.tries; }
     if (window.QUIZ) { try { QUIZ.mount(ch); } catch (e) { } }
     if (window.GEX) { try { GEX.mount(ch); } catch (e) { } }
+    if (window.EXPLAIN_UI) { try { EXPLAIN_UI.mount(ch); } catch (e) { } }
     if (window.PAPERS_UI) { try { PAPERS_UI.mountChapter(ch); } catch (e) { } }
+    var _old = document.querySelector('.dock'); if (_old) _old.remove();
+    var _dock = document.createElement('div');
+    _dock.className = 'dock';
+    _dock.innerHTML = '<div class="av">م</div><div class="tx">المدرّس معك — اسأل عن أي خطوة</div><div class="go">↑</div>';
+    _dock.onclick = function () { var tt = document.getElementById('s-tutor'); if (tt) tt.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    document.body.appendChild(_dock);
+    setTimeout(function () { try { window.__watchSections(); } catch (e) { } }, 80);
   }
 
   function renderMsg(m) {
@@ -5437,6 +6187,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   }
   function render() {
     if (window.PAPERS_UI && PAPERS_UI.route()) { ensureTutorFab(); ensureBoardFab(); return; }
+    if ((location.hash || '').indexOf('#/about') === 0) { renderAbout(); return; }
     var ch = currentChapter();
     if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (TUTOR) TUTOR.progress.open(ch.id); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); if (window.BAC_ACCOUNTS) { try { BAC_ACCOUNTS.touch(ch.id); } catch (e) { } } }
     else renderHome();
@@ -5739,6 +6490,31 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   APP.toggleTheme = function () { applyTheme(isDark() ? 'light' : 'dark'); render(); };
 
   window.__mb = { mathify: mathify, promptify: promptify, matches: matches, topBar: topBar };
+  function watchSections() {
+    var nav = document.getElementById('secnav');
+    if (!nav || !window.IntersectionObserver) return;
+    var links = [].slice.call(nav.querySelectorAll('a'));
+    if (links.length) links[0].classList.add('on');
+    var map = {};
+    links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestR = 0;
+      Object.keys(seen).forEach(function (id) { if (seen[id] > bestR) { bestR = seen[id]; best = id; } });
+      if (!best) return;
+      links.forEach(function (l) { l.classList.toggle('on', l === map[best]); });
+      var el = map[best];
+      if (el) {
+        var r = el.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+        if (r.left < nr.left || r.right > nr.right) el.scrollIntoView({ block: 'nearest', inline: 'center' });
+      }
+    }, { rootMargin: '-70px 0px -55% 0px', threshold: [0, .15, .5, 1] });
+    ['s-obj','s-lesson','s-summary','s-formulas','s-practice','quizmount','exammount','s-tutor'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) io.observe(el);
+    });
+  }
+  window.__watchSections = watchSections;
   window.APP = APP;
   window.addEventListener('hashchange', render);
   render();
@@ -6145,6 +6921,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   var ARRE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
   // كل مقطع مش عربي (رياضيات أو فرنسي) بينعزل لحالو LTR، فما بيتقلّب جوّا الجملة العربية
+  var OPCL = { '(': ')', '[': ']', '{': '}', ')': '(', ']': '[', '}': '{' };
+  function cnt(s, c) { return s.split(c).length - 1; }
   function iso(s) {
     var str = String(s == null ? '' : s), out = '', i = 0;
     while (i < str.length) {
@@ -6154,7 +6932,20 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       if (isAr) out += esc(seg);
       else {
         var m = seg.match(/^(\s*)([\s\S]*?)(\s*)$/);
-        out += m[1] + (m[2] ? '<span class="mx" dir="ltr">' + esc(m[2]) + '</span>' : '') + m[3];
+        var core = m[2], pre = '', post = '';
+        // قوس غير متوازن على طرف المقطع لازم يضل برّا العزل، وإلا بينقلب محلّه
+        for (var g = 0; g < 8 && core.length > 1; g++) {
+          var L = core.charAt(core.length - 1), F = core.charAt(0);
+          if ((L === '(' || L === '[' || L === '{') && cnt(core, L) > cnt(core, OPCL[L])) { post = L + post; core = core.slice(0, -1); continue; }
+          if ((F === ')' || F === ']' || F === '}') && cnt(core, F) > cnt(core, OPCL[F])) { pre = pre + F; core = core.slice(1); continue; }
+          break;
+        }
+        // علامة تنقيط لحالها (نقطة آخر الجملة) ما بتنعزل LTR، وإلا بتنقفز لآخر السطر
+        if (core && !/[0-9A-Za-z\u00C0-\u024F\u0370-\u03FF\u2200-\u22FF\u2190-\u21FF]/.test(core)) {
+          out += m[1] + esc(core) + m[3];
+        } else {
+          out += m[1] + esc(pre) + (core ? '<span class="mx" dir="ltr">' + suppify(esc(core)) + '</span>' : '') + esc(post) + m[3];
+        }
       }
       i = j;
     }
@@ -6162,6 +6953,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   }
   var fmt = function (x) { try { return iso(x); } catch (e) { return fmt(x); } };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  // x^2 / x^{2} → أس حقيقي بدل السهم ^
+  function suppify(h) { return String(h).replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/\^(-?\d+(?:[.,]\d+)?)/g, '<sup>$1</sup>'); }
   function key(v) { return String(v == null ? '' : v).replace(/\s+/g, '').replace(/−/g, '-'); }
   function parseSafe(s) { try { return E.parse(String(s)); } catch (e) { return null; } }
   function numOf(s) { var a = parseSafe(s); if (!a) return NaN; try { return E.ev(a, {}); } catch (e) { return NaN; } }
@@ -7947,7 +8740,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   function papers() { return w.PAPERS || []; }
   function byId(id) { var a = papers(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
   function chName(id) { var a = (C && C.chapters) || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i].name; return ''; }
-  var SESSION = { normale: 'session normale', exceptionnelle: 'session exceptionnelle' };
+  var SESSION = { normale: 'Session normale', exceptionnelle: 'Session exceptionnelle' };
 
   function hash() { return String(location.hash || '').replace(/^#/, ''); }
   function isPapers() { return hash() === '/papers'; }
@@ -7973,6 +8766,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
         '<div class="paper-go">افتح الورقة والحلول ←</div></div>';
     });
     html += '<div class="card"><p class="qz-note">كل ورقة بتنعرض بس لمّا تنحلّ كلها وتتحقّق. الأوراق اللي لسا عم تنحلّ ما بتنعرض، أحسن من ورقة ناقصة.</p></div>';
+    html += '<div class="foot foot-papers"><div class="foot-name">' + t('footName') + '</div></div>';
     html += '</div>';
     app.innerHTML = html;
     window.scrollTo(0, 0);
@@ -8056,6 +8850,168 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   w.PAPERS_UI = P;
   if (w.APP && w.APP.refresh) { try { w.APP.refresh(); } catch (e) { } }
+})(window);
+
+</script>
+<script>
+/* ═══ الاتجاه B — الحركة. كل شي transform/opacity، وبيحترم تقليل الحركة ═══ */
+(function (w) {
+  'use strict';
+  var reduce = false;
+  try { reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
+
+  function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i], i); }
+
+  function revealAll(root) {
+    if (reduce || !w.IntersectionObserver) return;
+    var sel = '.wrap > .card, .wrap > .board, .wrap > .ch, .wrap > .sec, .wrap > .hero, .wrap > .intro, .wrap > .cont, .chapters > .ch, .board .qhead';
+    var els = root.querySelectorAll(sel);
+    var io = new w.IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    each(els, function (el, i) {
+      if (el.dataset.rv) return;
+      el.dataset.rv = '1';
+      el.classList.add('reveal');
+      el.style.animationDelay = Math.min(i, 6) * 40 + 'ms';
+      io.observe(el);
+    });
+    // شبكة أمان: إذا ما انطلق المراقب لأي سبب، العناصر ما تضل مخفية
+    setTimeout(function () {
+      each(els, function (el) { if (!el.classList.contains('in')) el.classList.add('in'); });
+    }, 1400);
+  }
+
+  function animateBars(root) {
+    if (reduce) return;
+    var bars = root.querySelectorAll('.bar i, .pbar i, .qz-bar i');
+    each(bars, function (b) {
+      var target = b.style.width || b.getAttribute('data-w');
+      if (!target || target === '0%') return;
+      b.style.width = '0%';
+      w.requestAnimationFrame(function () {
+        w.requestAnimationFrame(function () { b.style.width = target; });
+      });
+    });
+  }
+
+  function pageIn(root) {
+    if (reduce) return;
+    root.classList.remove('page-in');
+    void root.offsetWidth;
+    root.classList.add('page-in');
+  }
+
+  function run() {
+    var root = document.getElementById('app') || document.body;
+    pageIn(root);
+    revealAll(root);
+    animateBars(root);
+  }
+
+  // بعد كل رسم للصفحة (الراوتر بيستبدل الـ HTML)
+  var mo = new w.MutationObserver(function () { run(); });
+  if (document.getElementById('app')) mo.observe(document.getElementById('app'), { childList: true, subtree: false });
+  w.addEventListener('hashchange', function () { setTimeout(run, 30); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  setTimeout(run, 120);
+})(window);
+
+</script>
+<script>
+window.EXPLAIN = {"ln": {"id": "ln", "chapter": "Fonctions logarithmes", "branch": "GS", "examples": [{"level": "سهل", "q": "عيّن domaine de définition تبع f(x) = ln(x − 2)، واحسب النهايتين عند 2⁺ وعند +∞.", "steps": [{"t": "الـ ln معرّف بس على الأعداد الموجبة، فلازم x − 2 > 0.", "why": "ln y موجود بس لمّا y > 0، لأنه هو الأسّ y = e^t، وe^t دايماً موجب."}, {"t": "إذًا Df = ]2 ; +∞[.", "why": "حلّ المتراجحة x − 2 > 0 بيعطي x > 2، والمجال مفتوح عند 2 لأن ln 0 ما في."}, {"t": "لمّا x → 2⁺، بيصير x − 2 → 0⁺، و ln(t) → −∞ لمّا t → 0⁺، إذًا lim f = −∞.", "why": "الـ ln بينزل بلا حدّ عند الصفر من اليمين: ln(0.001) ≈ −6.9."}, {"t": "لمّا x → +∞، بيصير x − 2 → +∞، و ln(t) → +∞، إذًا lim f = +∞.", "why": "الـ ln بيطلع بلا حدود، بس ببطء."}], "answer": "Df = ]2 ; +∞[ ، lim(x→2⁺) f(x) = −∞ ، lim(x→+∞) f(x) = +∞."}, {"level": "متوسط", "q": "f(x) = x − 2 + ln x على ]0 ; +∞[. ادرس تغيّرات f.", "steps": [{"t": "f′(x) = 1 + 1/x.", "why": "مشتقّة x هي 1، ومشتقّة ln x هي 1/x، والمشتقّة بتشتغل حدّ حدّ على الجمع."}, {"t": "على ]0 ; +∞[، 1/x > 0، إذًا f′(x) > 1 > 0: f متزايدة تماماً.", "why": "إشارة المشتقّة بتعطي اتجاه التغيّر، وهي موجبة على كل المجال."}, {"t": "lim(x→0⁺) f(x) = −∞.", "why": "x − 2 → −2 (عدد ثابت) و ln x → −∞، والـ−∞ هي يلي بتغلب."}, {"t": "lim(x→+∞) f(x) = +∞.", "why": "x → +∞ بسرعة، و ln x → +∞ ببطء؛ x هو يلي بيحكم، لأن ln x / x → 0."}], "answer": "f متزايدة تماماً على ]0 ; +∞[، من −∞ لـ+∞."}, {"level": "مستوى الامتحان", "q": "نفس الدالة f(x) = x − 2 + ln x. برهن إنّ المعادلة f(x) = 0 عندها حل وحيد α، وتحقق إنّ 1 < α < 2، واستنتج إشارة f.", "steps": [{"t": "f متّصلة على ]0 ; +∞[ (جمع كثيرة حدود مع ln، والتنين متّصلين)، ومتزايدة تماماً.", "why": "الاتصال + الرتابة التامة هني شرطي TVI: بيعطوا وجود الحل ووحدته بنفس الوقت."}, {"t": "f(1) = 1 − 2 + ln 1 = −1 < 0.", "why": "ln 1 = 0، فبتضل 1 − 2."}, {"t": "f(2) = 2 − 2 + ln 2 = ln 2 ≈ 0.693 > 0.", "why": "ln 2 موجب لأن 2 > 1."}, {"t": "الإشارة تبدّلت على [1 ; 2]، إذًا في حل α في ]1 ; 2[، وهو وحيد لأن f متزايدة تماماً.", "why": "الوحدة ما بتيجي من الإشارتين، بتيجي من الرتابة: دالة متزايدة تماماً ما بتاخد نفس القيمة مرّتين."}, {"t": "إشارة f: سالبة على ]0 ; α[ وموجبة على ]α ; +∞[.", "why": "بما إنّ f متزايدة وبتنعدم عند α، فهي تحت الصفر قبل α وفوقه بعدها."}], "answer": "α وحيد في ]1 ; 2[ (تقريباً 1.56)؛ f(x) < 0 لـ x ∈ ]0 ; α[ و f(x) > 0 لـ x ∈ ]α ; +∞[."}], "faster": {"cue": "إذا شفت ln مع domaine، أو نهاية، أو معادلة f(x) = 0 بلا حل صريح — هيدا درس تغيّرات و TVI، مش حل معادلة.", "path": ["اكتب الـ domaine أول سطر، قبل أي حساب: كل تعبير داخل ln لازم يكون > 0.", "اشتقّ مباشرة بقاعدة (ln u)′ = u′/u — ما تحتاج تفكّك الـ ln لقطع.", "شوف إشارة المشتقّة على المجال: إذا كانت موجبة (أو سالبة) كلها، ما في جدول معقّد، بس رتابة تامة.", "إذا طلبوا حل معادلة: احسب قيمتين بإشارتين مختلفتين، حدّد المجال بيناتهما، وبعدها TVI + الرتابة = وجود ووحدة."], "stuck": "إذا ضعت، ارجع للـ domaine. أكثر الأخطاء بهالفصل بتبلّش من قيمة x ≤ 0 أو من قسمة على صفر، مش من المشتقّة."}, "mistakes": [{"wrong": "ln(x²) = (ln x)²", "why": "ln(x²) = 2 ln|x|، والتربيع شي تاني: جرّب x = e، بتلاقي ln(e²) = 2 بس (ln e)² = 1.", "right": "ln(x²) = 2 ln|x| ، و(ln x)² = ln x · ln x."}, {"wrong": "(ln(x² + 1))′ = 1/(x² + 1)", "why": "نسّيت u′. القاعدة u′/u، مش 1/u.", "right": "(ln(x² + 1))′ = 2x/(x² + 1)."}, {"wrong": "ln(a + b) = ln a + ln b", "why": "الـ ln بيحوّل الضرب لجمع، مش الجمع لجمع: جرّب a = b = 1، بتلاقي ln 2 ≈ 0.693 بس ln 1 + ln 1 = 0.", "right": "ln(a·b) = ln a + ln b فقط."}], "recap": {"memorise": ["Df = ]0 ; +∞[ ، ln 1 = 0 ، ln e = 1", "ln(ab) = ln a + ln b ، ln(a/b) = ln a − ln b ، ln(aⁿ) = n ln a", "(ln u)′ = u′/u", "lim(x→0⁺) ln x = −∞ ، lim(x→+∞) ln x = +∞ ، و ln x / x → 0 عند +∞"], "check": ["هل كتبت الـ domaine قبل كل شي؟", "هل كل تعبير داخل ln أكبر من صفر فعلاً على المجال يلي كتبته؟", "إذا استعملت TVI: هل برهنت الاتصال والرتابة، مش بس الإشارتين؟", "هل المجال مفتوح صح؟ α ∈ ]1 ; 2[ مو [1 ; 2]."]}, "verified": ["ln(1) = 0", "f(1) = -1", "f(2) = ln 2 = 0.6931", "root of x-2+ln x in (1,2) ~ 1.5571", "f'(x) = 1 + 1/x > 0 on x>0", "ln(e^2)=2 and (ln e)^2=1", "d/dx ln(x^2+1) = 2x/(x^2+1)", "ln(2) != ln1+ln1"]}, "exp": {"id": "exp", "chapter": "Fonction exponentielle", "branch": "GS", "examples": [{"level": "سهل", "q": "f(x) = e^(2x − 1). احسب f′(x)، والنهايتين عند −∞ وعند +∞.", "steps": [{"t": "f′(x) = 2 e^(2x − 1).", "why": "القاعدة (e^u)′ = u′ e^u، وهون u = 2x − 1 فـu′ = 2."}, {"t": "على ℝ، e^(2x−1) > 0، إذًا f′(x) > 0: f متزايدة تماماً.", "why": "الأُسّي دايماً موجب، فإشارة المشتقّة هي إشارة u′ = 2، وهي موجبة."}, {"t": "لمّا x → −∞، 2x − 1 → −∞ و e^(−∞) → 0⁺، إذًا lim f = 0.", "why": "الأُسّي ما بيوصل للصفر ولا بيصير سالب: بيقرّب من الصفر من فوق."}, {"t": "لمّا x → +∞، 2x − 1 → +∞ و e^(+∞) → +∞، إذًا lim f = +∞.", "why": "الأُسّي بيكبر أسرع من أي كثيرة حدود."}], "answer": "f′(x) = 2e^(2x−1) > 0 ، lim(x→−∞) f = 0⁺ ، lim(x→+∞) f = +∞."}, {"level": "متوسط", "q": "f(x) = (x + 1) e^(−x) على ℝ. ادرس تغيّرات f واحسب نهايتيها.", "steps": [{"t": "f′(x) = e^(−x) − (x + 1) e^(−x) = −x e^(−x).", "why": "مشتقّة جداء: (uv)′ = u′v + uv′، مع u = x + 1 و v = e^(−x) و v′ = −e^(−x)."}, {"t": "إشارة f′ هي إشارة −x، لأن e^(−x) > 0 دايماً.", "why": "العامل الموجب ما بيغيّر الإشارة، فبيكفي تدرس −x."}, {"t": "إذًا f متزايدة على ]−∞ ; 0[ ومتناقصة على ]0 ; +∞[، وفيها قيمة عظمى f(0) = 1.", "why": "المشتقّة موجبة قبل الصفر وسالبة بعده، فالصفر هو قمّة."}, {"t": "lim(x→+∞) f = 0⁺.", "why": "x/e^x → 0 عند +∞، يعني e^(−x) بيغلب x، فالجواب صفر من فوق."}, {"t": "lim(x→−∞) f = −∞.", "why": "x + 1 → −∞ و e^(−x) → +∞، فالجداء بيروح لـ−∞."}], "answer": "عظمى f(0) = 1، متزايدة على ]−∞ ; 0[ ومتناقصة على ]0 ; +∞[ ، lim(+∞) = 0⁺ ، lim(−∞) = −∞."}, {"level": "مستوى الامتحان", "q": "حلّ في ℝ المعادلة e^(2x) − 3 e^x + 2 = 0.", "steps": [{"t": "نضع X = e^x، مع X > 0.", "why": "لأن e^(2x) = (e^x)² = X²، ولأن الأُسّي ما بياخد قيماً سالبة ولا الصفر — هالشرط هو يلي بيخلّينا نرفض حلول لاحقاً."}, {"t": "المعادلة بتصير X² − 3X + 2 = 0.", "why": "تبديل بسيط: كل e^x صار X وكل e^(2x) صار X²."}, {"t": "المميّز Δ = 9 − 8 = 1، فالجذرين X = (3 ± 1)/2، يعني X = 1 أو X = 2.", "why": "قانون المعادلة من الدرجة التانية: X = (−b ± √Δ)/(2a)."}, {"t": "الجذرين مقبولين لأن 1 > 0 و2 > 0.", "why": "لو طلع X سالب أو صفر، كان ما إله مقابل بـe^x، وكنّا نرفضه."}, {"t": "e^x = 1 يعني x = 0، و e^x = 2 يعني x = ln 2.", "why": "e^x = a مع a > 0 إلها حل وحيد x = ln a، لأن ln هي عكس e^x."}], "answer": "S = { 0 ; ln 2 } ، يعني x = 0 أو x ≈ 0.693."}], "faster": {"cue": "إذا شفت e^(2x) جنب e^x بنفس المعادلة — بدّل X = e^x وارجع لمعادلة من الدرجة التانية. وإذا شفت e^x + x أو e^x − x، اشتقّ: المشتقّة دايماً موجبة، فـTVI بيعطي حل وحيد.", "path": ["شوف إذا في تبديل واضح: X = e^x (وX > 0)، أو X = ln x إذا المعادلة فيها (ln x)².", "اشتقّ: (e^u)′ = u′ e^u. ما تنسى u′ — هي أكتر غلطة بالفصل.", "النهايات: عند +∞ الأُسّي بيغلب أي كثيرة حدود، وعند −∞ بيروح لصفر موجب.", "إذا طلبوا حل معادلة f(x) = 0: قيمتين بإشارتين مختلفتين + TVI، وبعدها الوحدة من الرتابة."], "stuck": "إذا علقت، اسأل حالك: وين الـ e^x وحده؟ عزل e^x على طرف، وباقي المعادلة عالطرف التاني، وبعدها خُد ln للطرفين — بس إذا الطرف التاني ممكن يكون سالب، وقّف: ما في حل."}, "mistakes": [{"wrong": "(e^(2x))′ = e^(2x)", "why": "نسّيت u′: القاعدة (e^u)′ = u′ e^u، وهون u = 2x فـu′ = 2.", "right": "(e^(2x))′ = 2 e^(2x)."}, {"wrong": "e^(a+b) = e^a + e^b", "why": "الأُسّي بيحوّل الجمع لضرب، مش لجمع: جرّب a = b = 0، بتلاقي e^0 = 1 بس e^0 + e^0 = 2.", "right": "e^(a+b) = e^a · e^b."}, {"wrong": "لمّا x → −∞، e^x → −∞", "why": "الأُسّي دايماً موجب: e^(−1000) ≈ 0، مش عدد سالب كبير.", "right": "lim(x→−∞) e^x = 0⁺ ، والـ−∞ بتصير بس مع كثيرات الحدود."}], "recap": {"memorise": ["e^0 = 1 ، e^1 = e ، e^x > 0 لكل x في ℝ", "(e^u)′ = u′ e^u", "e^(a+b) = e^a e^b ، e^(a−b) = e^a / e^b ، e^(−x) = 1/e^x", "lim(x→−∞) e^x = 0⁺ ، lim(x→+∞) e^x = +∞ ، و x/e^x → 0 عند +∞", "ln(e^x) = x لكل x ، و e^(ln x) = x لكل x > 0"], "check": ["هل كتبت Df = ℝ؟ الأُسّي ما عندو شرط مجال، عكس الـ ln.", "هل إشارة المشتقّة مأخوذة من العامل يلي ممكن يكون سالب فقط (e^u دايماً موجب)؟", "بالنهايات: هل كتبت 0⁺ عند −∞ مو 0؟", "إذا بدّلت X = e^x: هل رفضت الحلول يلي فيها X ≤ 0؟"]}, "verified": ["f(0)=1 for (x+1)e^-x", "f'(1) = -1/e = -0.3679", "max of (x+1)e^-x at x=0 equals 1", "roots of e^2x-3e^x+2: x=0 and x=ln2=0.6931", "(e^2x)' at x=0.5 = 2e = 5.4366", "e^0 = 1, e^0+e^0 = 2", "e^-1000 ~ 0 positive", "limit x/e^x at 100 = 3.7e-42"]}};
+</script>
+<script>
+/* ═══ شرح مفصّل لكل فصل — أمثلة مشروحة، أسرع طريق، أخطاء شائعة، خلاصة ═══
+   المحتوى جاهز ومتحقّق من content/ln.json و content/exp.json (check.mjs 15/15).
+   بيتركّب قبل أسئلة الامتحان، وما بيلمس المحرّك ولا المدرّس. */
+(function (w) {
+  'use strict';
+  var DATA = w.EXPLAIN || {};
+  var fmt = function (s) { try { return w.ISO ? w.ISO(s) : esc(s); } catch (e) { return esc(s); } };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function card(title, dot, body) {
+    return '<div class="card c-exp ex-detail"><h3>' + title + '</h3>' + body + '</div>';
+  }
+
+  function renderExamples(d) {
+    var h = '';
+    (d.examples || []).forEach(function (ex, i) {
+      h += '<div class="xd-item">' +
+        '<div class="xd-head"><span class="xd-n">' + (i + 1) + '</span>' +
+        (ex.level ? '<span class="xd-lv">' + esc(ex.level) + '</span>' : '') + '</div>' +
+        '<p class="xd-q">' + fmt(ex.q) + '</p>' +
+        '<ol class="xd-steps">' + (ex.steps || []).map(function (s) {
+          return '<li><b>' + fmt(s.t) + '</b>' + (s.why ? '<span class="xd-why">' + fmt(s.why) + '</span>' : '') + '</li>';
+        }).join('') + '</ol>' +
+        (ex.answer ? '<p class="xd-ans"><b>الجواب:</b> ' + fmt(ex.answer) + '</p>' : '') +
+        '</div>';
+    });
+    return card('أمثلة مشروحة', 'exp', h);
+  }
+
+  function renderFaster(d) {
+    var f = d.faster; if (!f) return '';
+    var h = '';
+    if (f.cue) h += '<p class="xd-q">' + fmt(f.cue) + '</p>';
+    if (f.path && f.path.length) h += '<ol class="xd-steps">' + f.path.map(function (t) {
+      return '<li><b>' + fmt(t) + '</b></li>';
+    }).join('') + '</ol>';
+    if (f.stuck) h += '<p class="xd-note">' + fmt(f.stuck) + '</p>';
+    return card('أسرع طريق للحل', 'exp', h);
+  }
+
+  function renderMistakes(d) {
+    var m = d.mistakes || []; if (!m.length) return '';
+    var h = '<div class="xd-mist">' + m.map(function (x) {
+      return '<div class="xd-mist-row">' +
+        '<div class="xd-wrong"><span class="xd-tag bad">غلط</span>' + fmt(x.wrong) + '</div>' +
+        (x.why ? '<div class="xd-why">' + fmt(x.why) + '</div>' : '') +
+        (x.right ? '<div class="xd-right"><span class="xd-tag ok">صح</span>' + fmt(x.right) + '</div>' : '') +
+        '</div>';
+    }).join('') + '</div>';
+    return card('أخطاء شائعة', 'ex', h);
+  }
+
+  function renderRecap(d) {
+    var r = d.recap; if (!r) return '';
+    var h = '';
+    if (r.memorise && r.memorise.length) h += '<ul class="xd-list">' + r.memorise.map(function (t) {
+      return '<li>' + fmt(t) + '</li>';
+    }).join('') + '</ul>';
+    if (r.check && r.check.length) h += '<div class="xd-check"><b>قبل ما تسلّم:</b><ul class="xd-list">' + r.check.map(function (t) {
+      return '<li>' + fmt(t) + '</li>';
+    }).join('') + '</ul></div>';
+    return card('خلاصة الفصل', 'sum', h);
+  }
+
+  function mount(ch) {
+    var host = document.getElementById('explainmount'); if (!host) return;
+    var d = ch && DATA[ch.id];
+    if (!d) { host.style.display = 'none'; return; }
+    host.style.display = '';
+    host.innerHTML = renderExamples(d) + renderFaster(d) + renderMistakes(d) + renderRecap(d);
+  }
+
+  function fromHash() {
+    var m = /^#\/c\/([^/?#]+)/.exec(String(location.hash || ''));
+    var id = m ? m[1] : '';
+    var host = document.getElementById('explainmount');
+    if (!host) return;
+    if (!id || !DATA[id]) { host.style.display = 'none'; host.innerHTML = ''; return; }
+    var d = DATA[id];
+    host.style.display = '';
+    host.innerHTML = renderExamples(d) + renderFaster(d) + renderMistakes(d) + renderRecap(d);
+  }
+
+  w.EXPLAIN_UI = { mount: mount, refresh: fromHash };
+  // السكربت بيوصل بعد أوّل رسم للفصل، فمنركّب حالنا ومنسمع لتغيير المسار
+  setTimeout(fromHash, 30);
+  setTimeout(fromHash, 400);
+  window.addEventListener('hashchange', function () { setTimeout(fromHash, 30); });
 })(window);
 
 </script>
