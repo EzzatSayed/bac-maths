@@ -864,6 +864,12 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   border:1px solid var(--ch-line);border-radius:999px;padding:2px 9px}
 .gex-item .qtext{margin-bottom:11px}
 
+/* ترقيم الخطوات: الرقم بالنص، بلا نقطة مقلوبة بالـRTL */
+.qz-steps ol{list-style:none;padding-inline-start:0;counter-reset:st;margin:0}
+.qz-steps li{counter-increment:st;position:relative;padding-inline-start:26px}
+.qz-steps li:before{content:counter(st) ".";position:absolute;inset-inline-start:0;top:0;
+  font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--c-on-dark-soft)}
+
 </style>
 </head>
 <body class="rtl">
@@ -6258,7 +6264,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   function renderQ(ch, s) {
     var best = readScores()[ch.id];
-    var head = '<div class="qhead"><span class="tag">Quiz</span><span class="n">' +
+    var head = '<div class="qhead"><span class="tag">Quiz</span><span class="n" dir="ltr">' +
       (s.done ? s.score + ' / ' + s.qs.length : (s.i + 1) + ' / ' + s.qs.length) + '</span></div>';
     if (!s.qs.length) return head + '<p class="qtext">' + esc(t('noExercises')) + '</p>';
 
@@ -6292,7 +6298,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       var good = key(q.options[s.picked]) === key(q.correct);
       html += '<div class="feedback show ' + (good ? 'ok' : 'bad') + '"><b>' + (good ? t('okTitle') : t('badTitle')) + '</b>' +
         (good ? t('okWhy') : 'الجواب الصح: ' + mathify(q.correct) + '.') + '</div>';
-      if (q.steps && q.steps.length) html += '<div class="steps show"><ol>' + q.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
+      if (q.steps && q.steps.length) html += '<div class="steps show qz-steps"><ol>' + q.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
       html += '<button class="btn" style="margin-top:12px;width:100%" onclick="QUIZ.next(\'' + ch.id + '\')">' + (s.i === s.qs.length - 1 ? 'شوف النتيجة' : t('nextStep')) + '</button>';
     }
     return html;
@@ -6355,7 +6361,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   function setState(ch) { if (!GS[ch.id]) GS[ch.id] = { items: buildSet(ch, 6), res: {} }; return GS[ch.id]; }
 
   function renderSet(ch, s) {
-    var html = '<div class="qhead"><span class="tag">' + esc(t('exerciseSet')) + '</span><span class="n">1 – ' + (s.items.length + 1) + '</span></div>';
+    var html = '<div class="qhead"><span class="tag">' + esc(t('exerciseSet')) + '</span><span class="n" dir="ltr">1 – ' + (s.items.length + 1) + '</span></div>';
     html += '<p class="qz-note">التمرين الأول فوق. وهيدي تمارين متدرّجة على نفس الدرس: من الأسهل للأصعب.</p>';
     s.items.forEach(function (it, i) {
       var inst = it.inst, r = s.res[i];
@@ -6376,7 +6382,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       if (r) {
         html += '<div class="feedback show ' + (r.ok ? 'ok' : 'bad') + '"><b>' + (r.ok ? t('okTitle') : t('badTitle')) + '</b>' +
           (r.ok ? t('okWhy') : (r.named ? r.why : 'الجواب الصح: ' + mathify(fmtVal(inst.answer)) + '.')) + '</div>';
-        if (inst.steps && inst.steps.length) html += '<div class="steps show"><ol>' + inst.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
+        if (inst.steps && inst.steps.length) html += '<div class="steps show qz-steps"><ol>' + inst.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
       }
       html += '</div>';
     });
