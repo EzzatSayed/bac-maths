@@ -6272,7 +6272,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       var pct = Math.round(s.score / s.qs.length * 100);
       var msg = s.score === s.qs.length ? 'كامل مضبوط.' : (pct >= 70 ? 'منيح — راجع الأغلاط وشوف الحل.' : 'لازم ترجع للدرس قبل ما تكمّل.');
       return head +
-        '<div class="qz-score"><b>' + s.score + ' / ' + s.qs.length + '</b><span>' + pct + '%</span></div>' +
+        '<div class="qz-score"><b dir="ltr">' + s.score + ' / ' + s.qs.length + '</b><span>' + pct + '%</span></div>' +
         '<p class="qtext">' + msg + (best && best.best >= s.score ? ' <span class="qz-best">أفضل نتيجة عندك: ' + best.best + ' / ' + best.total + '</span>' : '') + '</p>' +
         '<div class="qz-review">' + s.qs.map(function (q, k) {
           var ok = s.answers && s.answers[k];
