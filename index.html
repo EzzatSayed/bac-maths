@@ -871,6 +871,41 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 .qz-steps li:before{content:counter(st) ".";position:absolute;inset-inline-start:0;top:0;
   font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--c-on-dark-soft)}
 
+/* ═══ الامتحانات الرسمية ═══ */
+.papers-entry{cursor:pointer}
+.papers-entry:hover{border-color:var(--ch-line)}
+.pe-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.pe-row b{font-size:15px}
+.paper-card{cursor:pointer}
+.paper-card:hover{border-color:var(--ch-line)}
+.paper-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.paper-row b{font-size:15px}
+.paper-row span{font-size:12px;color:var(--c-soft)}
+.paper-meta{font-size:12.5px;line-height:1.7;color:var(--c-soft);font-family:var(--mono)}
+.paper-meta.big{font-size:13px;margin:2px 0 10px}
+.paper-go{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ch)}
+.paper-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.paper-chips .chip{background:var(--fill-1);border:1px solid var(--edge);color:var(--c-on-dark-soft);font-family:var(--mono)}
+.card.note .src{display:inline-block;margin-top:8px;font-size:12px;color:var(--ch);font-weight:700}
+.part h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.part .pts{font-family:var(--mono);font-size:11px;color:var(--c-soft);font-weight:400}
+.pq{border-top:1px solid var(--c-line);margin-top:14px;padding-top:12px}
+.pq:first-of-type{border-top:0}
+.pq-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.pq-head b{font-family:var(--mono);font-size:12px;color:var(--c-soft)}
+.ch-link{background:var(--fill-1);border:1px solid var(--edge);color:var(--ch);font-size:11px;padding:3px 9px;cursor:pointer}
+.pq-opts{display:grid;gap:6px;margin:8px 0}
+.pq-opt{border:1px solid var(--c-line);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.6}
+.pq-opt.ok{border-color:rgba(30,127,92,.5);background:rgba(30,127,92,.10);font-weight:600}
+.pq-ans{font-size:13px;margin:6px 0 8px;color:var(--c-soft)}
+.pq-ans b{color:var(--ch);font-family:var(--mono)}
+.pq-btn{font-size:12.5px;padding:9px 14px}
+.ex-q{display:block;border:1px solid var(--edge);border-radius:11px;padding:10px 12px;margin-bottom:8px;
+  text-decoration:none;color:inherit;background:rgba(255,255,255,.03)}
+.ex-q:hover{border-color:var(--ch-line)}
+.ex-q b{display:block;font-family:var(--mono);font-size:11px;color:var(--ch);margin-bottom:3px}
+.ex-q span{display:block;font-size:13px;line-height:1.65;color:var(--c-on-dark-soft)}
+
 </style>
 </head>
 <body class="rtl">
@@ -4933,6 +4968,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     });
     html += '</div>';
 
+    html += '<div class="card papers-entry" onclick="location.hash=\'#/papers\'"><div class="pe-row"><b>Examens officiels</b></div><div class="paper-meta">الأوراق الرسمية محلولة سؤال سؤال، وكل سؤال مربوط بدرسه</div><div class="paper-go">شوف الأوراق ←</div></div>';
     html += '<div class="sec"><h2>' + t('chapters') + '</h2><div class="line"></div><span class="count">' + done + '/' + list.length + '</span></div>';
     html += '<div class="progress-line"><div class="bar"><i style="width:' + pct + '%"></i></div><span>' + pct + '% ' + t('done') + '</span></div>';
     html += '<div class="chapters">';
@@ -5093,6 +5129,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     }
 
     html += '<div class="board gex" id="gexmount"></div>';
+    html += '<div class="board exam" id="exammount"></div>';
 
     // tutor
     var chat = state.chat[ch.id] || [];
@@ -5119,6 +5156,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     if (qc) { var p = progress()[ch.id] || { ok: 0, tries: 0 }; qc.textContent = p.ok + ' صح / ' + p.tries; }
     if (window.QUIZ) { try { QUIZ.mount(ch); } catch (e) { } }
     if (window.GEX) { try { GEX.mount(ch); } catch (e) { } }
+    if (window.PAPERS_UI) { try { PAPERS_UI.mountChapter(ch); } catch (e) { } }
   }
 
   function renderMsg(m) {
@@ -5398,6 +5436,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     });
   }
   function render() {
+    if (window.PAPERS_UI && PAPERS_UI.route()) { ensureTutorFab(); ensureBoardFab(); return; }
     var ch = currentChapter();
     if (ch && ACCESS.canOpen(ch)) { renderChapter(ch); if (TUTOR) TUTOR.progress.open(ch.id); if (window.BAC_ANALYTICS) BAC_ANALYTICS.log('chapter_open', ch.id); if (window.BAC_ACCOUNTS) { try { BAC_ACCOUNTS.touch(ch.id); } catch (e) { } } }
     else renderHome();
@@ -5699,7 +5738,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   APP.sxCheck = SX.check; APP.sxSolution = SX.solution; APP.sxNext = SX.next;
   APP.toggleTheme = function () { applyTheme(isDark() ? 'light' : 'dark'); render(); };
 
-  window.__mb = { mathify: mathify, promptify: promptify, matches: matches };
+  window.__mb = { mathify: mathify, promptify: promptify, matches: matches, topBar: topBar };
   window.APP = APP;
   window.addEventListener('hashchange', render);
   render();
@@ -6486,6 +6525,354 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 
   w.ISO = iso;
   w.QUIZ = QUIZ; w.GEX = GEX;
+  if (w.APP && w.APP.refresh) { try { w.APP.refresh(); } catch (e) { } }
+})(window);
+
+</script>
+
+<script>
+/* ═══ الامتحانات الرسمية: أوراق محلولة، كل سؤال مربوط بدرسه ═══ */
+(function (w) {
+  'use strict';
+  var PAPERS = [{
+    id: 'gs-2025-n', branch: 'GS', year: 2025, session: 'normale',
+    date: 'الاثنين 14 تموز 2025',
+    problems: 6, hours: 4, choice: false, points: 20,
+    source: 'https://drive.google.com/file/d/1ZDOieNIvFJqNte4G2kK-XQIyk4VgUhAc/view',
+    note: 'الورقة الأصلية: ست مسائل، أربع ساعات. الحلول مكتوبة من نصّ الورقة ومتحقّقة خطوة خطوة؛ ما في corrigé رسمي منشور لهذه الدورة، فالحلّ حلّي مش حلّ الوزارة.',
+    parts: [
+      { n: 'I', title: 'QCM', points: 3, intro: 'ستّة أسئلة اختيار من متعدّد، وجواب واحد صحّ بكل سؤال، مع التبرير.',
+        qs: [
+          { n: '1', ch: 'ln', q: 'حلول المتراجحة في ℝ: ln(x + 1) + ln 2 < 2 ln 6',
+            opts: ['A. ]−∞ ; 5[', 'B. ]−1 ; 20[', 'C. ]−1 ; 17['], ans: 'C',
+            sol: ['domaine: x + 1 > 0 يعني x > −1.',
+                  'ln(x + 1) + ln 2 = ln(2(x + 1))، و2 ln 6 = ln 36.',
+                  'ln متزايدة تماماً، فالمتراجحة بتصير 2(x + 1) < 36 يعني x < 17.',
+                  'مع domaine: S = ]−1 ; 17[ ⟹ C.'] },
+          { n: '2', ch: 'ln', q: 'f(x) = ln(−2 + e^−x). شو domaine de définition؟',
+            opts: ['A. ]−∞ ; −ln 2[', 'B. ]0 ; +∞[', 'C. ]−ln 2 ; +∞['], ans: 'A',
+            sol: ['لازم −2 + e^−x > 0 يعني e^−x > 2.',
+                  'ln متزايدة: −x > ln 2 يعني x < −ln 2.',
+                  'Df = ]−∞ ; −ln 2[ ⟹ A.'] },
+          { n: '3', ch: 'ln', q: 'حلول المعادلة في ℝ: [ln(x + 1)]² = 1',
+            opts: ['A. e − 1 و −e − 1', 'B. e − 1 و 0', 'C. e − 1 و 1/e − 1'], ans: 'C',
+            sol: ['[ln(x + 1)]² = 1 يعني ln(x + 1) = 1 أو ln(x + 1) = −1.',
+                  'ln(x + 1) = 1 ⟹ x + 1 = e ⟹ x = e − 1.',
+                  'ln(x + 1) = −1 ⟹ x + 1 = 1/e ⟹ x = 1/e − 1.',
+                  'التنين أكبر من −1، فمقبولين ⟹ C.'] },
+          { n: '4', ch: 'int', q: 'lim من x لـ 1⁺ تبع ∫₁ˣ t²e^(t³) dt مقسوم على x³ − 1',
+            opts: ['A. e/2', 'B. e/3', 'C. e'], ans: 'B',
+            sol: ['البسط والمقام بين趋向وا لصفر لمّا x→1، فمنستعمل L’Hôpital.',
+                  'مشتقّة البسط (حسب أساسي حساب التكامل): x²e^(x³).',
+                  'مشتقّة المقام: 3x².',
+                  'النسبة: x²e^(x³)/(3x²) = e^(x³)/3، وعند x = 1 بتصير e/3 ⟹ B.'] },
+          { n: '5', ch: 'formes', q: 'التحويل T معرّف بـ z′ = ((1 + i√2)/√3) z. شو نوعه؟',
+            opts: ['A. translation', 'B. rotation', 'C. dilation'], ans: 'B',
+            sol: ['|a| = √(1 + 2)/√3 = √3/√3 = 1.',
+                  '|a| = 1 و a ≠ 1 يعني دوران بزاوية arg a.',
+                  '⟹ B.'] },
+          { n: '6', ch: 'comb', q: 'صندوق A: 4 باقات ورد و3 باقات توليب. صندوق B: باقة ورد وحدة وباقتين توليب. منختار باقتين من A ومنختار باقة من B. شو عدد الاختيارات اللي فيها على الأقل باقتين ورد وعلى الأكثر باقة توليب وحدة؟',
+            opts: ['A. 6', 'B. 30', 'C. 60'], ans: 'B',
+            sol: ['من A منختار باقتين من 7: C(7,2) = 21، ومن B باقة من 3.',
+                  'إذا B عطت وردة: لازم A تعطي وردة وحدة على الأقل وتوليب باقة وحدة على الأكثر: (ورد، توليب) = 4×3 = 12، أو (وردتين) = C(4,2) = 6. المجموع 18 × 1 = 18.',
+                  'إذا B عطت توليب: لازم A تعطي وردتين وصفر توليب: C(4,2) = 6، × 2 توليب = 12.',
+                  'المجموع 18 + 12 = 30 ⟹ B.'] }
+        ] },
+      { n: 'II', title: 'Géométrie dans l’espace + Suites', points: 2.5, intro: 'الجزء A هندسة بالفضاء، والجزء B متتاليات.',
+        qs: [
+          { n: 'A.1.a', ch: 'plans', q: 'A(3 ; 0 ; 0)، B(0 ; 2 ; 0)، C(0 ; 0 ; 2). تحقّق إنّ النقط مش على استقامة وحدة.',
+            sol: ['AB(−3 ; 2 ; 0) و AC(−3 ; 0 ; 2).',
+                  'AB ∧ AC = (2×2 − 0×0 ; 0×(−3) − (−3)×2 ; (−3)×0 − 2×(−3)) = (4 ; 6 ; 6) ≠ 0.',
+                  'الشعاعين مش مترابطين خطياً ⟹ النقط مش على استقامة وحدة.'] },
+          { n: 'A.1.b', ch: 'plans', q: 'بيّن إنّ معادلة المستوي (ABC) هي 2x + 3y + 3z − 6 = 0.',
+            sol: ['منعوّض التلات نقط: A: 2×3 − 6 = 0 ✓، B: 3×2 − 6 = 0 ✓، C: 3×2 − 6 = 0 ✓.',
+                  'الشعاع الناظمي n(2 ; 3 ; 3): n·AB = −6 + 6 + 0 = 0 و n·AC = −6 + 0 + 6 = 0.',
+                  'فالمستوي صحيح.'] },
+          { n: 'A.2', ch: 'plans', q: 'اكتب جملة معادلات وسيطية للوسيط الصادر من A بالمثلث ABC.',
+            sol: ['الوسيط من A بيمرق من منتصف [BC]: I = ((0+0)/2 ; (2+0)/2 ; (0+2)/2) = (0 ; 1 ; 1).',
+                  'شعاع التوجيه AI = (−3 ; 1 ; 1).',
+                  'x = 3 − 3t ; y = 1 + t ; z = 1 + t، مع t ∈ ℝ.'] },
+          { n: 'B.1', ch: null, q: 'U₀ = 0 و U(n+1) = (U(n) − 3)/(2U(n) − 4). بيّن إنّ U(n+1) − U(n) = (U(n) − 1)(−2U(n) + 3) / (2(U(n) − 2)).',
+            sol: ['منحسب الفرق بمقام مشترك: (U(n) − 3)/(2U(n) − 4) − U(n) = [(U(n) − 3) − U(n)(2U(n) − 4)] / (2U(n) − 4).',
+                  'البسط: −2U(n)² + 5U(n) − 3.',
+                  'والجداء (U(n) − 1)(−2U(n) + 3) = −2U(n)² + 5U(n) − 3.',
+                  'ومنه المساواة، مع 2U(n) − 4 = 2(U(n) − 2).'] },
+          { n: 'B.2.a', ch: null, q: 'بيّن إنّ المتتالية متزايدة (علماً إنّ 1 حدّ أعلى).',
+            sol: ['بالتراجع: 0 ≤ U(n) < 1. U₀ = 0 ✓. وإذا U(n) < 1: U(n) − 1 < 0، و−2U(n) + 3 > 1 > 0، و2(U(n) − 2) < 0.',
+                  'فالجداء (سالب × موجب) سالب، ومقسوم على سالب ⟹ U(n+1) − U(n) > 0.',
+                  'وU(n+1) < 1 لأنّ (U(n) − 3)/(2U(n) − 4) < 1 مع مقام سالب ⟺ U(n) < 1. وأكبر من صفر لأنّ البسط والمقام سالبين.',
+                  'إذن المتتالية متزايدة تماماً.'] },
+          { n: 'B.2.b', ch: null, q: 'استنتج إنّها متقاربة واحسب نهايتها.',
+            sol: ['متزايدة ومحدودة من فوق بـ1 ⟹ متقاربة.',
+                  'النهاية ℓ بتحقّق ℓ = (ℓ − 3)/(2ℓ − 4) ⟹ 2ℓ² − 5ℓ + 3 = 0 ⟹ ℓ = 1 أو ℓ = 3/2.',
+                  'بما إنّ ℓ ≤ 1، النهاية ℓ = 1.'] }
+        ] },
+      { n: 'III', title: 'Nombres complexes', points: 2.5, intro: 'zA = 1 − i، zB = −i، و z′ = −i + i/(z + i) مع z ≠ −i.',
+        qs: [
+          { n: '1', ch: 'cplx-geo', q: 'تحقّق إنّ (z + i)(z′ + i) = i.',
+            sol: ['z′ + i = i/(z + i).', 'فالجداء (z + i)·i/(z + i) = i.'] },
+          { n: '2.a', ch: 'cplx-geo', q: 'بيّن إنّ BM × BM′ = 1.',
+            sol: ['BM = |z − zB| = |z + i|.', 'BM′ = |z′ + i| = |i/(z + i)| = 1/|z + i|.', 'الجداء = 1.'] },
+          { n: '2.b', ch: 'cplx-geo', q: 'بيّن إنّه إذا انتقل M′ على (C) (مركزها B ونصف قطرها 1)، فـM بينتقل على نفس الدائرة.',
+            sol: ['M′ ∈ (C) ⟺ BM′ = 1 ⟺ 1/BM = 1 ⟺ BM = 1 ⟺ M ∈ (C).'] },
+          { n: '3.a', ch: 'cplx-geo', q: 'بيّن إنّ z′ = −i(z − 1 + i)/(z + i).',
+            sol: ['z′ = −i + i/(z + i) = [−i(z + i) + i]/(z + i).',
+                  '−i(z + i) + i = −iz − i² + i = −iz + 1 + i = −i(z − 1 + i).',
+                  'ومنه الشكل المطلوب.'] },
+          { n: '3.b', ch: 'cplx-geo', q: 'بيّن إنّ OM′ = MA/MB.',
+            sol: ['OM′ = |z′| = |−i|·|z − 1 + i| / |z + i| = |z − zA| / |z − zB| = MA/MB.'] },
+          { n: '4', ch: 'cplx-geo', q: 'بيّن إنّه إذا كان M′ من نقط تقاطع (C) و(C′) (مركزها O ونصف قطرها 1)، فالمثلث MAB متساوي الأضلاع.',
+            sol: ['M′ ∈ (C) ⟹ BM′ = 1، ومن 2.a: BM = 1.',
+                  'M′ ∈ (C′) ⟹ OM′ = 1، ومن 3.b: MA = OM′ × MB = 1.',
+                  'وAB = |zA − zB| = |1 − i + i| = 1.',
+                  'إذن MA = MB = AB = 1 ⟹ المثلث متساوي الأضلاع.'] }
+        ] },
+      { n: 'IV', title: 'Probabilités', points: 3, intro: 'جرّة فيها 2 حمرا، 3 سودا و5 خضرا (10 كرات).',
+        qs: [
+          { n: 'A.1', ch: 'prob', q: 'منختار 3 كرات معاً. M: التلاتة نفس اللون. بيّن إنّ P(M) = 11/120 واحسب P(D) مع D: كرة سودا وحدة على الأقل.',
+            sol: ['عدد الاختيارات الممكنة: C(10,3) = 120.',
+                  'نفس اللون: 3 سودا (C(3,3) = 1) أو 3 خضرا (C(5,3) = 10)؛ الحمرا ما بتكفي (2).',
+                  'P(M) = 11/120 ✓.',
+                  'D: عكس «ولا كرة سودا» = C(7,3)/120 = 35/120، فـP(D) = 1 − 35/120 = 85/120 = 17/24.'] },
+          { n: 'A.2', ch: 'prob', q: 'تحقّق إنّ P(M ∩ D) = 1/120 واحسب P(M ∪ D).',
+            sol: ['M ∩ D: التلاتة نفس اللون وفيها سودا ⟹ التلاتة سودا: C(3,3)/120 = 1/120 ✓.',
+                  'P(M ∪ D) = P(M) + P(D) − P(M ∩ D) = 11/120 + 85/120 − 1/120 = 95/120 = 19/24.'] },
+          { n: 'B.1', ch: 'prob', q: 'زهرة (1 إلى 6): إذا طلع 1 أو 2 منختار 3 كرات معاً، وإلا منختار 3 كرات بالتتابع مع الإرجاع. بيّن إنّ P(L|Ā) = 4/25 واحسب P(L ∩ Ā).',
+            sol: ['مع الإرجاع: احتمال نفس اللون = (2/10)³ + (3/10)³ + (5/10)³ = (8 + 27 + 125)/1000 = 160/1000 = 4/25 ✓.',
+                  'P(Ā) = 2/3، فـP(L ∩ Ā) = (2/3)(4/25) = 8/75.'] },
+          { n: 'B.2', ch: 'prob', q: 'بيّن إنّ P(L) = 247/1800.',
+            sol: ['P(L|A) = 11/120 وP(A) = 1/3.',
+                  'P(L) = (1/3)(11/120) + (2/3)(4/25) = 11/360 + 8/75.',
+                  'مقام مشترك 1800: 55/1800 + 192/1800 = 247/1800 ✓.'] },
+          { n: 'B.3', ch: 'prob', q: 'التلات كرات مش نفس اللون. شو احتمال إنّ الزهرة طلعت 1 أو 2؟',
+            sol: ['P(L̄) = 1 − 247/1800 = 1553/1800.',
+                  'P(A ∩ L̄) = P(A) − P(A ∩ L) = 1/3 − 11/360 = 109/360.',
+                  'P(A|L̄) = (109/360) ÷ (1553/1800) = 545/1553 ≈ 0,351.'] }
+        ] },
+      { n: 'V', title: 'Similitudes', points: 3, intro: 'الشكل: AB = 8، BC = 2، CD = 16، DE = 4، C على [BD]، (BC, BA) = π/2 و(DE, DC) = π/2. S تشابه مباشر بيحوّل B لـD وA لـC.',
+        qs: [
+          { n: '1', ch: 'sim', q: 'احسب نسبة S والزاوية α.',
+            sol: ['S(B) = D وS(A) = C، فصورة [BA] هي [DC].',
+                  'النسبة k = DC/BA = 16/8 = 2.',
+                  'الزاوية: BA عمودي على BC (يعني عمودي صاعد)، وDC أفقي نحو اليسار، فـα = π/2.'] },
+          { n: '2', ch: 'sim', q: 'بيّن إنّ S(C) = E.',
+            sol: ['بمعلم (B ; BC, BA): B(0,0)، C(2,0)، D(18,0)، A(0,8)، وE(18,4) لأنّ DE = 4 عمودي على DC.',
+                  'S: z′ = a z + b مع |a| = 2 وarg a = π/2 ⟹ a = 2i.',
+                  'S(B) = D ⟹ b = 18، فـz′ = 2i z + 18. ونتحقّق: S(A) = 2i(8i) + 18 = −16 + 18 = 2 = C ✓.',
+                  'S(C) = 2i(2) + 18 = 18 + 4i = E ✓.'] },
+          { n: '3', ch: 'sim', q: 'عيّن W مركز S.',
+            sol: ['ω = b/(1 − a) = 18/(1 − 2i) = 18(1 + 2i)/5 = 18/5 + (36/5)i.',
+                  'W(3,6 ; 7,2).'] },
+          { n: '4', ch: 'sim', q: 'بيّن إنّ صورة المستقيم (CE) بـS مماس لـ(T′).',
+            sol: ['(CE) شعاعه (16 ; 4) ∝ (4 ; 1)، وصورته شعاع عمودي عليه: (−1 ; 4).',
+                  '(T′) دائرة قطرها [CE]، مركزها (10 ; 2) ونصف قطرها 2√17.',
+                  'المماس عند E عمودي على نصف القطر O′E = (8 ; 2) ∝ (4 ; 1)، فشعاعه (−1 ; 4).',
+                  'وصورة (CE) بتمرق من S(C) = E، فهي نفس المماس عند E ⟹ مماس لـ(T′).'] },
+          { n: '5.a', ch: 'sim', q: 'h = S ∘ S. بيّن إنّ h تحاكي نسبتها −4.',
+            sol: ['النسبة k² = 4 والزاوية 2α = π.',
+                  'تشابه مباشر نسبته موجبة وزاويته π هو تحاكي نسبتها −4.'] },
+          { n: '5.b', ch: 'sim', q: 'عيّن h(A) واستنتج صورة المستقيم (AB) بـh.',
+            sol: ['h(A) = S(S(A)) = S(C) = E.',
+                  'التحاكي بيحوّل مستقيماً لمستقيم موازي، وصورة (AB) بتمرق من E وموازية لـ(AB) العمودي.',
+                  'فصورتها هي (DE).'] },
+          { n: '5.c', ch: 'sim', q: 'N = h(B). بيّن إنّ N نقطة تقاطع (DE) و(BW).',
+            sol: ['N = S(S(B)) = S(D) = 2i(18) + 18 = 18 + 36i ⟹ N(18 ; 36).',
+                  '(DE) هو المستقيم x = 18، وN عليه ✓.',
+                  '(BW) بتمرق من B(0,0) وW(18/5 ; 36/5)، ميلها 2، يعني y = 2x؛ وعند x = 18: y = 36 ✓.'] },
+          { n: '6.a', ch: 'sim', q: 'بمعلم (B ; BC, ¼BA)، بيّن إنّ الشكل العقدي لـh هو z′ = −4z + 9 + 18i.',
+            sol: ['بالمعلم الجديد، e₁ = BC وe₂ = ¼BA = (0 ; 2)، فالنقطة القديمة (x ; y) = (2X ; 2Y).',
+                  'بالقديم h: z′ = −4z + 18 + 36i (لأنّ h(A) = E).',
+                  'منعوّض z = 2X + 2Yi: z′ = −8X − 8Yi + 18 + 36i، ومنرجع للجديد منقسم على 2.',
+                  'Z′ = −4X + 9 + i(18 − 4Y) = −4Z + 9 + 18i ✓.'] },
+          { n: '6.b', ch: 'sim', q: 'عيّن لاحقة W.',
+            sol: ['W(18/5 ; 36/5) بالقديم ⟹ Z = (18/5)/2 + i(36/5)/2 = 9/5 + (18/5)i.',
+                  'ω = 1,8 + 3,6i.'] }
+        ] },
+      { n: 'VI', title: 'Étude d’une fonction', points: 6, intro: 'g(x) = −2e^2x + 2e^x − 1، وf(x) = −e^2x + 2e^x − x.',
+        qs: [
+          { n: 'A.1', ch: 'exp', q: 'احسب نهاية g عند −∞، وبيّن إنّ نهايتها عند +∞ هي −∞.',
+            sol: ['عند −∞: e^x → 0 وe^2x → 0، فـg(x) → −1.',
+                  'عند +∞: g(x) = e^2x(−2 + 2e^−x − e^−2x) → −∞ لأنّ العامل → −2.'] },
+          { n: 'A.2.a', ch: 'exp', q: 'تحقّق إنّ g′(x) = −2e^x(2e^x − 1).',
+            sol: ['مشتقّة −2e^2x هي −4e^2x، ومشتقّة 2e^x هي 2e^x.',
+                  'g′(x) = −4e^2x + 2e^x = −2e^x(2e^x − 1) ✓.'] },
+          { n: 'A.2.b', ch: 'exp', q: 'جدول تغيّرات g.',
+            sol: ['g′(x) = 0 ⟺ 2e^x − 1 = 0 ⟺ x = −ln 2.',
+                  'لـx < −ln 2: g′ > 0 (متزايدة). لـx > −ln 2: g′ < 0 (متناقصة).',
+                  'القيمة العظمى: g(−ln 2) = −2(1/4) + 2(1/2) − 1 = −1/2.'] },
+          { n: 'A.2.c', ch: 'exp', q: 'استنتج إنّ g(x) < 0 لكل x.',
+            sol: ['أكبر قيمة لـg هي −1/2، وهي سالبة.', 'إذن g(x) ≤ −1/2 < 0 لكل x ∈ ℝ.'] },
+          { n: 'B.1.a', ch: 'exp', q: 'احسب نهاية f عند −∞.',
+            sol: ['e^2x → 0 وe^x → 0 و−x → +∞.', 'إذن f(x) → +∞.'] },
+          { n: 'B.1.b', ch: 'exp', q: 'بيّن إنّ (d): y = −x مقارب لـ(C) عند −∞.',
+            sol: ['f(x) − (−x) = −e^2x + 2e^x = e^x(2 − e^x).',
+                  'عند −∞ هالفرق → 0.', 'فالمستقيم (d) مقارب مائل عند −∞.'] },
+          { n: 'B.1.c', ch: 'exp', q: 'ادرس وضع (C) بالنسبة لـ(d).',
+            sol: ['الإشارة هي إشارة 2 − e^x (لأنّ e^x > 0).',
+                  'x < ln 2: (C) فوق (d). x = ln 2: بيتقاطعوا. x > ln 2: (C) تحت (d).'] },
+          { n: 'B.2', ch: 'exp', q: 'بيّن إنّ f′ وg نفس الإشارة، وجدول تغيّرات f.',
+            sol: ['f′(x) = −2e^2x + 2e^x − 1 = g(x) بالضبط.',
+                  'g < 0 دايماً، فـf′ < 0 وf متناقصة تماماً على ℝ.'] },
+          { n: 'B.3', ch: 'exp', q: 'بيّن إنّ المعادلة f(x) = 0 إلها حلّ وحيد α.',
+            sol: ['f مستمرة ومتناقصة تماماً على ℝ، ونهايتها +∞ عند −∞ و−∞ عند +∞.',
+                  'حسب TVI في حلّ وحيد.',
+                  'f(0) = 1 > 0 وf(1) = −e² + 2e − 1 ≈ −2,95 < 0، فـα ∈ ]0 ; 1[.'] },
+          { n: 'B.4', ch: 'exp', q: 'بيّن إنّ معادلة المماس (T) عند الفاصلة 0 هي y = −x + 1.',
+            sol: ['f(0) = −1 + 2 − 0 = 1.', 'f′(0) = g(0) = −2 + 2 − 1 = −1.',
+                  'المماس: y = f′(0)(x − 0) + f(0) = −x + 1 ✓.'] },
+          { n: 'B.5', ch: 'exp', q: 'بيّن إنّ (C) فيها نقطة انعطاف W، وعيّن فاصلتها.',
+            sol: ['f″(x) = g′(x) = −2e^x(2e^x − 1).',
+                  'بتنعدم عند x = −ln 2 وبتغيّر إشارتها (موجبة قبل، سالبة بعد).',
+                  'فنقطة الانعطاف فاصلتها −ln 2، وترتيبها f(−ln 2) = −1/4 + 1 + ln 2 = 3/4 + ln 2.'] },
+          { n: 'B.6', ch: 'exp', q: 'واحدة من (G) و(G′) هي منحني (C). اختارها مع التبرير.',
+            sol: ['(G) هي منحني (C).',
+                  'عند −∞: (C) فوق (d) وبتقرب منها (الفرق e^x(2 − e^x) → 0)، وهيك بيّن بالرسم اليسار.',
+                  'عند +∞: الفرق بيصير → −∞، يعني المنحني بيبعد عن (d) بشكل غير محدود وينزل بسرعة، وهيدا شكل (G)؛ بالرسم (G′) المنحني بيضل موازي تقريباً لـ(d)، وهاد غلط.',
+                  'وكتير نقطة انعطاف عند x = −ln 2 ≈ −0,69، وف متناقصة دايماً — التلاتة بينطبقوا على (G).'] },
+          { n: 'B.7', ch: 'int', q: 'احسب بدلالة α مساحة المنطقة المحدّدة بمحور الفواصل ومحور العينات والمنحني (C).',
+            sol: ['المنطقة بين x = 0 وx = α (لأنّ f > 0 على [0 ; α]).',
+                  'A₁ = ∫₀^α f(x) dx = [−e^2x/2 + 2e^x − x²/2]₀^α.',
+                  '= −e^2α/2 + 2e^α − α²/2 − 3/2.',
+                  'وبما إنّ f(α) = 0: e^2α = 2e^α − α، فـ−e^2α/2 = −e^α + α/2.',
+                  'A₁ = e^α − α²/2 + α/2 − 3/2.'] },
+          { n: 'B.8', ch: 'int', q: 'A المساحة المحدّدة بـ(T) و(C) ومحور الفواصل. بيّن إنّ A = −e^α + α²/2 − α/2 + 2.',
+            sol: ['A = ∫₀^α [(−x + 1) − f(x)]dx + ∫_α^1 (−x + 1)dx.',
+                  'الأولى = [−x²/2 + x]₀^α − A₁ = −α²/2 + α − (e^α − α²/2 + α/2 − 3/2) = α/2 − e^α + 3/2.',
+                  'التانية = [−x²/2 + x]_α^1 = 1/2 + α²/2 − α.',
+                  'المجموع = −e^α + α²/2 − α/2 + 2 ✓.'] },
+          { n: 'B.9', ch: 'int', q: 'استعمل الرسم لتبيّن إنّ A < (1 − α)/2.',
+            sol: ['A = ∫₀^1 (−x + 1)dx − ∫₀^α f(x)dx = 1/2 − ∫₀^α f.',
+                  'من الرسم، (C) مقعّرة على [0 ; α] وفوق الوتر اللي بيوصل (0 ; 1) بـ(α ; 0).',
+                  'مساحة تحت الوتر = α/2، فـ∫₀^α f > α/2.',
+                  'إذن A < 1/2 − α/2 = (1 − α)/2 ✓.'] }
+        ] }
+    ]
+  }];
+
+  w.PAPERS = PAPERS;
+})(window);
+
+</script>
+<script>
+/* ═══ المرحلة 2 — قسم الامتحانات الرسمية ═══ */
+(function (w) {
+  'use strict';
+  var C = w.CONTENT, MB = w.__mb || {};
+  var t = (w.I18N && w.I18N.t) ? w.I18N.t : function (k) { return k; };
+  var topBar = MB.topBar || function () { return ''; };
+  var fmt = function (s) { try { return w.ISO ? w.ISO(s) : esc(s); } catch (e) { return esc(s); } };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function papers() { return w.PAPERS || []; }
+  function byId(id) { var a = papers(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+  function chName(id) { var a = (C && C.chapters) || []; for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i].name; return ''; }
+  var SESSION = { normale: 'session normale', exceptionnelle: 'session exceptionnelle' };
+
+  function hash() { return String(location.hash || '').replace(/^#/, ''); }
+  function isPapers() { return hash() === '/papers'; }
+  function paperId() { var m = hash().match(/^\/p\/([a-z0-9-]+)$/i); return m ? m[1] : null; }
+
+  function head() {
+    return '<div class="wrap"><div class="crumb"><a href="#/">' + t('chapters') + '</a> / Examens officiels</div>';
+  }
+
+  function renderList() {
+    var app = document.getElementById('app');
+    var list = papers().slice().sort(function (a, b) { return b.year - a.year || (a.session === 'normale' ? -1 : 1); });
+    var html = topBar(true) + head() + '<h1 class="title">Examens officiels</h1>' +
+      '<p class="sub">الأوراق الرسمية للبكالوريا اللبنانية، كل سؤال محلول، وكل سؤال مربوط بدرسه. الورقة الأحدث أولاً.</p>';
+    if (!list.length) {
+      html += '<div class="card"><p class="sub">ما في أوراق بعد.</p></div></div>';
+      app.innerHTML = html; return;
+    }
+    list.forEach(function (p) {
+      html += '<div class="card paper-card" onclick="location.hash=\'#/p/' + p.id + '\'">' +
+        '<div class="paper-row"><b>' + p.branch + ' · ' + p.year + '</b><span>' + (SESSION[p.session] || p.session) + '</span></div>' +
+        '<div class="paper-meta">' + p.problems + ' مسائل · ' + p.hours + ' ساعات · ' + p.points + ' نقطة' + (p.choice ? ' · فيها اختيار' : '') + '</div>' +
+        '<div class="paper-go">افتح الورقة والحلول ←</div></div>';
+    });
+    html += '<div class="card"><p class="qz-note">كل ورقة بتنعرض بس لمّا تنحلّ كلها وتتحقّق. الأوراق اللي لسا عم تنحلّ ما بتنعرض، أحسن من ورقة ناقصة.</p></div>';
+    html += '</div>';
+    app.innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  var OPEN = {};
+  function qKey(p, part, q) { return p + '|' + part + '|' + q; }
+
+  function renderPaper(p) {
+    var app = document.getElementById('app');
+    var html = topBar(true) + head() +
+      '<h1 class="title">' + p.branch + ' — ' + p.year + '</h1>' +
+      '<div class="paper-meta big">' + (SESSION[p.session] || p.session) + ' · ' + p.date + '</div>' +
+      '<div class="paper-chips">' +
+      '<span class="chip">' + p.problems + ' مسائل</span>' +
+      '<span class="chip">' + p.hours + ' ساعات</span>' +
+      '<span class="chip">' + p.points + ' نقطة</span>' +
+      (p.choice ? '<span class="chip">فيها اختيار</span>' : '<span class="chip">بلا اختيار</span>') +
+      '</div>';
+    if (p.note) html += '<div class="card note"><p class="qz-note">' + fmt(p.note) + '</p>' +
+      (p.source ? '<a class="src" href="' + p.source + '" target="_blank" rel="noopener">الورقة الأصلية ↗</a>' : '') + '</div>';
+
+    p.parts.forEach(function (part) {
+      html += '<div class="card part"><h3>' + part.n + ' — ' + part.title + ' <span class="pts">' + part.points + ' نقطة</span></h3>' +
+        (part.intro ? '<p class="sub">' + fmt(part.intro) + '</p>' : '');
+      part.qs.forEach(function (q) {
+        var k = qKey(p.id, part.n, q.n), open = !!OPEN[k];
+        html += '<div class="pq"><div class="pq-head"><b>' + part.n + '.' + q.n + '</b>' +
+          (q.ch ? '<button class="chip ch-link" onclick="location.hash=\'#/c/' + q.ch + '\'">' + chName(q.ch) + '</button>' : '') +
+          '</div><p class="qtext">' + fmt(q.q) + '</p>';
+        if (q.opts) {
+          html += '<div class="pq-opts">' + q.opts.map(function (o) {
+            return '<div class="pq-opt' + (open && o.charAt(0) === q.ans ? ' ok' : '') + '">' + fmt(o) + '</div>';
+          }).join('') + '</div>';
+        }
+        if (q.ans) html += '<p class="pq-ans">الجواب: <b>' + q.ans + '</b></p>';
+        html += '<button class="btn ghost pq-btn" onclick="PAPERS.toggle(\'' + p.id + '\',\'' + part.n + '\',\'' + q.n + '\')">' + (open ? 'خبّي الحل' : 'شوف الحل') + '</button>';
+        if (open && q.sol) html += '<div class="steps show qz-steps"><ol>' + q.sol.map(function (s) { return '<li>' + fmt(s) + '</li>'; }).join('') + '</ol></div>';
+        html += '</div>';
+      });
+      html += '</div>';
+    });
+    html += '<div class="foot"><a href="#/papers">كل الأوراق</a> · <a href="#/">' + t('chapters') + '</a></div></div>';
+    app.innerHTML = html;
+  }
+
+  function renderChapterExam(ch) {
+    var host = document.getElementById('exammount'); if (!host) return;
+    var hits = [];
+    papers().forEach(function (p) {
+      p.parts.forEach(function (part) {
+        part.qs.forEach(function (q) {
+          if (q.ch === ch.id) hits.push({ p: p, part: part.n, q: q });
+        });
+      });
+    });
+    if (!hits.length) { host.style.display = 'none'; return; }
+    host.innerHTML = '<div class="qhead"><span class="tag">Examens</span><span class="n" dir="ltr">' + hits.length + '</span></div>' +
+      '<p class="qz-note">أسئلة من الامتحانات الرسمية على هالدرس، مع الحل.</p>' +
+      hits.map(function (h) {
+        return '<a class="ex-q" href="#/p/' + h.p.id + '"><b>' + h.p.branch + ' ' + h.p.year + ' · ' + h.part + '.' + h.q.n + '</b>' +
+          '<span>' + fmt(String(h.q.q).slice(0, 90)) + (String(h.q.q).length > 90 ? '…' : '') + '</span></a>';
+      }).join('');
+  }
+
+  var P = {
+    route: function () {
+      if (isPapers()) { renderList(); return true; }
+      var id = paperId();
+      if (id) { var p = byId(id); if (p) { renderPaper(p); return true; } renderList(); return true; }
+      return false;
+    },
+    toggle: function (pid, part, qn) {
+      var k = qKey(pid, part, qn);
+      OPEN[k] = !OPEN[k];
+      renderPaper(byId(pid));
+    },
+    mountChapter: function (ch) { renderChapterExam(ch); },
+    list: papers
+  };
+
+  w.PAPERS_UI = P;
   if (w.APP && w.APP.refresh) { try { w.APP.refresh(); } catch (e) { } }
 })(window);
 
