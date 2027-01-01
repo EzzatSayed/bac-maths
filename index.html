@@ -835,6 +835,35 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
 .vport.vbtn{cursor:pointer}
 .vport .poster{width:100%;height:100%;object-fit:cover}
 .parts .chip.part{font-weight:600}
+/* ═══ المرحلة 1: Quiz + تمارين متدرّجة — نفس عيلة الـboard بلا تغيير بالتصميم ═══ */
+.qz-o{display:block;width:100%;text-align:right;font-weight:500;padding:11px 14px;margin-bottom:8px;border-radius:11px}
+.qz-o[disabled]{cursor:default;opacity:1}
+.qz-o.ok{background:rgba(30,127,92,.30);border-color:rgba(120,220,180,.6)}
+.qz-o.bad{background:rgba(184,64,47,.32);border-color:rgba(255,170,150,.6)}
+.qz-opts{margin-bottom:2px}
+.qz-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:2px 0 14px}
+.qz-bar i{display:block;height:100%;background:var(--ch);transition:width .2s ease}
+.qz-note{font-size:12.5px;line-height:1.7;margin:0 0 12px;color:var(--c-on-dark-soft)}
+.qz-score{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+.qz-score b{font-size:30px;line-height:1;font-weight:800;color:var(--c-on-dark)}
+.qz-score span{font-family:var(--mono);font-size:13px;color:var(--c-on-dark-soft)}
+.qz-best{display:inline-block;margin-inline-start:6px;font-family:var(--mono);font-size:11.5px;color:var(--c-on-dark-soft)}
+.qz-review{margin:12px 0 14px;display:grid;gap:6px}
+.qz-row{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:start;font-size:13px;line-height:1.65;
+  padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:rgba(255,255,255,.04)}
+.qz-row i{font-family:var(--mono);font-size:11px;color:var(--c-on-dark-soft);font-style:normal}
+.qz-row em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--c-on-dark-soft);white-space:nowrap}
+.qz-row.ok{border-color:rgba(120,220,180,.45)}
+.qz-row.bad{border-color:rgba(255,170,150,.45)}
+.gex-item{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}
+.gex-item:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.gex-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.gex-n{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--c-on-dark-soft);border:1px solid var(--edge);
+  border-radius:8px;padding:2px 8px}
+.gex-lv{font-family:var(--mono);font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--ch);
+  border:1px solid var(--ch-line);border-radius:999px;padding:2px 9px}
+.gex-item .qtext{margin-bottom:11px}
+
 </style>
 </head>
 <body class="rtl">
@@ -4918,7 +4947,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var fn = GEN[fam.g]; if (!fn) return null;
     var inst = fn(); inst.family = fam.g;
     if (inst.kind === 'choice') {
-      var correctText = inst.correct;
+      var correctText = inst.correct || inst.answer;
       var arr = inst.choices.slice();
       for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp; }
       inst.choices = arr; inst.correct = correctText;
@@ -5025,6 +5054,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     ch.formulas.forEach(function (f) { html += '<div class="formula"><code>' + f.e + '</code><span>' + mathify(f.n) + '</span></div>'; });
     html += '</div></div>';
 
+    // quiz — اختيار من متعدّد، جوابه من المحرّك
+    html += '<div class="board qz" id="quizmount"></div>';
     // practice
     if (SCR) { html += scriptedCard(ch, SCR); } else if (!inst) {
       html += '<div class="board"><div class="qhead"><span class="tag">' + t('exerciseSet') + '</span></div>' +
@@ -5053,6 +5084,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
       '<button class="btn ghost" style="flex:1" onclick="APP.showSteps()">' + t('showSolution') + '</button></div></div>';
     }
 
+    html += '<div class="board gex" id="gexmount"></div>';
+
     // tutor
     var chat = state.chat[ch.id] || [];
     html += '<div class="tutor"><h3>' + t('tutor') + '</h3><p class="sub">' + t('tutorSub') + '</p><div class="chat" id="chat">';
@@ -5076,6 +5109,8 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
     var inp = document.getElementById('ans'); if (inp && !('ontouchstart' in window)) inp.focus({ preventScroll: true });
     var qc = document.getElementById('qcount');
     if (qc) { var p = progress()[ch.id] || { ok: 0, tries: 0 }; qc.textContent = p.ok + ' صح / ' + p.tries; }
+    if (window.QUIZ) { try { QUIZ.mount(ch); } catch (e) { } }
+    if (window.GEX) { try { GEX.mount(ch); } catch (e) { } }
   }
 
   function renderMsg(m) {
@@ -5656,6 +5691,7 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   APP.sxCheck = SX.check; APP.sxSolution = SX.solution; APP.sxNext = SX.next;
   APP.toggleTheme = function () { applyTheme(isDark() ? 'light' : 'dark'); render(); };
 
+  window.__mb = { mathify: mathify, promptify: promptify, matches: matches };
   window.APP = APP;
   window.addEventListener('hashchange', render);
   render();
@@ -5776,6 +5812,654 @@ html:not([data-theme="dark"]) .btn.ghost:hover{background:var(--c-surface-sunken
   // 6) إعادة حساب اللائحة والترتيب
   if (C.applyProgramme) C.applyProgramme(C.chapters);
   if (w.APP && w.APP.refresh) w.APP.refresh();
+})(window);
+
+</script>
+
+<script>
+/* ═══ المرحلة 1 — مولّدات إضافية: hom، sim، formes، والبريفيه الناقصة ═══
+   كل جواب بينحسب بالكود، ما في رقم مكتوب بإيد. */
+(function (w) {
+  'use strict';
+  var GEN = w.GEN || {};
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[ri(0, a.length - 1)]; }
+  function cx(x, y) {
+    var xs = x < 0 ? '−' + (-x) : String(x);
+    if (y === 0) return xs;
+    var mag = Math.abs(y) === 1 ? 'i' : Math.abs(y) + 'i';
+    return xs + (y < 0 ? ' − ' + mag : ' + ' + mag);
+  }
+  function sb(b) { return b === 0 ? '' : (b > 0 ? ' + ' + b : ' − ' + (-b)); }
+
+  /* ── Homothéties ── */
+  GEN.homPoint = function () {
+    var ox = ri(-2, 2), oy = ri(-2, 2), k = pick([2, 3, -2]), mx = ri(-3, 3), my = ri(-3, 3);
+    var px = ox + k * (mx - ox), py = oy + k * (my - oy);
+    return { prompt: 'homothétie مركزها Ω(' + ox + ' ; ' + oy + ') ونسبتها k = ' + k + '. صورة M(' + mx + ' ; ' + my + ') هي M′(x′ ; y′). احسب x′.',
+      placeholder: 'x′ = …', kind: 'num', answer: px, tol: 0.001,
+      traps: [{ v: String(k * mx), why: 'ما منضرب الإحداثي بالنسبة وحدها: العلاقة ΩM′ = k ΩM بتعني x′ − xΩ = k(x − xΩ).' },
+              { v: String(ox + k * mx), why: 'خلطت: لازم تطرح xΩ قبل الضرب، وبعدها ترجّع تجمعها.' }],
+      steps: ['homothétie: ΩM′ = k ΩM، يعني x′ − xΩ = k(x − xΩ).',
+        'x′ − (' + ox + ') = ' + k + ' × (' + mx + ' − (' + ox + ')) = ' + k + ' × ' + (mx - ox) + '.',
+        'x′ = ' + ox + ' + ' + (k * (mx - ox)) + ' = ' + px + '.'] };
+  };
+  GEN.homRatio = function () {
+    var k = pick([2, 3, 4, -2, -3]), r = ri(2, 8);
+    var ans = Math.abs(k) * r;
+    return { prompt: 'دائرة نصف قطرها ' + r + ' سم، صُورت بـhomothétie نسبتها ' + k + '. شو نصف قطر الصورة؟',
+      placeholder: 'r′ = …', kind: 'num', answer: ans, tol: 0.001,
+      traps: [{ v: String(k * r), why: 'الطول ما بيصير سالب: معامل التكبير هو |k| = ' + Math.abs(k) + '.' }],
+      steps: ['صورة دائرة بـhomothétie هي دائرة، ونصف قطرها |k| × r.', '|k| = ' + Math.abs(k) + ' و r = ' + r + '.', 'r′ = ' + ans + ' سم.'] };
+  };
+  GEN.homFixed = function () {
+    return { prompt: 'بـhomothétie مركزها Ω ونسبتها k ≠ 1، شو النقطة الثابتة الوحيدة؟', kind: 'choice',
+      answer: 'Ω (المركز)', correct: 'Ω (المركز)',
+      choices: ['Ω (المركز)', 'أي نقطة على المستقيم (ΩM)', 'ما في نقطة ثابتة'],
+      traps: [], steps: ['h(Ω) = Ω دايماً، لأن ΩΩ = 0 وأي عدد مضروب بصفر بيضل صفر.', 'وأي نقطة تانية M ما بتبقى بمكانها لمّا k ≠ 1.'] };
+  };
+
+  /* ── Similitudes planes directes ── */
+  GEN.simRatio = function () {
+    var k = ri(2, 4), ang = pick([30, 45, 60, 90]);
+    var c = Math.cos(ang * Math.PI / 180), s = Math.sin(ang * Math.PI / 180);
+    var ar = Math.round(k * c * 1000) / 1000, ai = Math.round(k * s * 1000) / 1000;
+    return { prompt: 'similitude مباشرة معاملها a = ' + k + '(cos ' + ang + '° + i sin ' + ang + '°) ≈ ' + cx(ar, ai) + '. شو نسبتها؟',
+      placeholder: 'النسبة = …', kind: 'num', answer: k, tol: 0.001,
+      traps: [{ v: String(ang), why: 'الزاوية هي arg a، مش النسبة. النسبة هي |a|.' }],
+      steps: ['similitude مباشرة z′ = a z + b: نسبتها |a| وزاويتها arg a.', '|a| = ' + k + '.', 'النسبة = ' + k + '.'] };
+  };
+  GEN.simAngle = function () {
+    var k = ri(2, 4), ang = pick([30, 45, 60, 90]);
+    return { prompt: 'similitude مباشرة نسبتها ' + k + ' وزاويتها ' + ang + '°. شو معاملها a بالشكل الأُسّي؟', kind: 'choice',
+      answer: k + 'e^(i' + ang + '°)', correct: k + 'e^(i' + ang + '°)',
+      choices: [k + 'e^(i' + ang + '°)', ang + 'e^(i' + k + '°)', k + 'e^(i' + (ang * 2) + '°)'],
+      traps: [], steps: ['الشكل الأُسّي هو |a| e^(iθ).', '|a| = ' + k + ' و θ = ' + ang + '°.', 'a = ' + k + 'e^(i' + ang + '°).'] };
+  };
+  GEN.simCentre = function () {
+    var a = pick([2, 3]), bx = ri(-2, 2), by = ri(-2, 2);
+    var wx = Math.round(bx / (1 - a) * 1000) / 1000;
+    return { prompt: 'similitude مباشرة z′ = ' + a + 'z + (' + cx(bx, by) + '). مركزها ω = b/(1 − a). احسب فاصلة المركز.',
+      placeholder: 'xω = …', kind: 'num', answer: wx, tol: 0.001,
+      traps: [{ v: String(bx / (1 + a)), why: 'المقام هو 1 − a مش 1 + a.' }],
+      steps: ['المركز حلّ ω = a ω + b ⟹ ω(1 − a) = b.', 'ω = b / (1 − a) = (' + cx(bx, by) + ') / (1 − ' + a + ').', 'فاصلة المركز = ' + wx + '.'] };
+  };
+
+  /* ── Formes complexes ── */
+  GEN.formType = function () {
+    var t = pick([
+      { a: '1', b: '2 + i', name: 'translation', why: 'المعامل 1: ما في تكبير ولا دوران، بس إضافة ثابت.' },
+      { a: '2', b: '1 − i', name: 'homothétie', why: 'المعامل حقيقي غير 1: تكبير بنسبة 2 بلا دوران.' },
+      { a: 'e^(i60°)', b: '0', name: 'rotation', why: '|a| = 1 و a ≠ 1: دوران بزاوية 60°.' },
+      { a: '−1', b: '3i', name: 'symétrie centrale', why: 'a = −1: homothétie نسبتها −1، يعني تناظر مركزي.' }
+    ]);
+    var opts = ['translation', 'homothétie', 'rotation', 'symétrie centrale'];
+    return { prompt: 'التحويل z′ = (' + t.a + ')z + (' + t.b + '). شو نوعه؟', kind: 'choice',
+      answer: t.name, correct: t.name, choices: opts, traps: [],
+      steps: ['منقارن مع z′ = a z + b.', t.why, 'إذن التحويل ' + t.name + '.'] };
+  };
+  GEN.formImage = function () {
+    var bx = ri(-4, 4), by = ri(-4, 4), zx = ri(-3, 3), zy = ri(-3, 3);
+    return { prompt: 'translation شعاعها b = ' + cx(bx, by) + '. صورة النقطة z = ' + cx(zx, zy) + ': احسب فاصلة الصورة.',
+      placeholder: 'x′ = …', kind: 'num', answer: zx + bx, tol: 0.001,
+      traps: [{ v: String(zx * bx), why: 'الإزاحة جمع مش ضرب: z′ = z + b.' }],
+      steps: ['translation: z′ = z + b.', 'x′ = ' + zx + ' + ' + bx + ' = ' + (zx + bx) + '.'] };
+  };
+
+  /* ── Brevet: مولّدات ناقصة ── */
+  GEN.brInterval = function () {
+    var a = -ri(1, 5), b = ri(2, 7);
+    var opts = ['أكبر من ' + a + ' وأصغر أو يساوي ' + b, 'أكبر أو يساوي ' + a + ' وأصغر من ' + b, 'بين ' + a + ' و ' + b + ' بالضبط'];
+    return { prompt: 'المجال ]' + a + ' ; ' + b + '] بيعني:', kind: 'choice',
+      answer: opts[0], correct: opts[0], choices: opts, traps: [],
+      steps: ['القوس المفتوح ] يعني العدد مش داخل المجال.', 'القوس المسكّر ] يعني العدد داخل المجال.', 'إذن: أكبر من ' + a + ' وأصغر أو يساوي ' + b + '.'] };
+  };
+  GEN.brEq = function () {
+    var a = ri(2, 6), x = ri(2, 7), b = ri(1, 9), c = a * x + b;
+    return { prompt: 'حلّ المعادلة: ' + a + 'x + ' + b + ' = ' + c + '. شو قيمة x؟', placeholder: 'x = …', kind: 'num', answer: x, tol: 0.001,
+      traps: [{ v: String(c / a), why: 'نسيت تطرح ' + b + ' قبل ما تقسم على ' + a + '.' }],
+      steps: ['مننقل ' + b + ' للطرف التاني بإشارة معاكسة: ' + a + 'x = ' + c + ' − ' + b + '.', a + 'x = ' + (c - b) + '.', 'x = ' + (c - b) + ' ÷ ' + a + ' = ' + x + '.'] };
+  };
+  GEN.brCoeff = function () {
+    var k = ri(2, 6), x1 = ri(2, 5), x2 = x1 + ri(1, 4);
+    return { prompt: 'جدول تناسبي: ' + x1 + ' كغ بـ' + (k * x1) + ' ل.ل. شو تكلّف ' + x2 + ' كغ بنفس التناسب؟',
+      placeholder: 'الجواب بالليرة', kind: 'num', answer: k * x2, tol: 0.5,
+      traps: [{ v: String(k * x1 + k * (x2 - x1)), why: 'التناسب ضرب بمعامل ثابت، مش جمع مبلغ ثابت.' }],
+      steps: ['معامل التناسب k = ' + (k * x1) + ' ÷ ' + x1 + ' = ' + k + '.', 'منضرب: ' + x2 + ' × ' + k + ' = ' + (k * x2) + '.'] };
+  };
+  GEN.brSlope = function () {
+    var a = pick([-3, -2, -1, 2, 3]), xa = ri(-2, 2), ya = ri(-2, 3);
+    var xb = xa + ri(1, 3), yb = ya + a * (xb - xa);
+    return { prompt: 'A(' + xa + ' ; ' + ya + ') و B(' + xb + ' ; ' + yb + '). شو معامل directeur للمستقيم (AB)؟',
+      placeholder: 'a = …', kind: 'num', answer: a, tol: 0.001,
+      traps: [{ v: String((xb - xa) / (yb - ya)), why: 'قلبت الكسر: الفرق بالعينات فوق والفرق بالفواصل تحت.' }],
+      steps: ['a = (yB − yA) / (xB − xA).', 'a = (' + yb + ' − ' + ya + ') / (' + xb + ' − ' + xa + ') = ' + (yb - ya) + ' / ' + (xb - xa) + '.', 'a = ' + a + '.'] };
+  };
+  GEN.brThalesRec = function () {
+    return { prompt: 'إذا كانت النقط A و M و B على استقامة وحدة، و A و N و C على استقامة وحدة، وبعدنا AM/AB = AN/AC وبنفس الترتيب. شو النتيجة؟', kind: 'choice',
+      answer: 'المستقيمان (MN) و (BC) متوازيان', correct: 'المستقيمان (MN) و (BC) متوازيان',
+      choices: ['المستقيمان (MN) و (BC) متوازيان', 'المثلثان متقايسان', 'لا شي، خاصية طاليس ما بتنعكس'],
+      traps: [], steps: ['هيدي réciproque تبع طاليس: تساوي الأنصبة مع نفس الترتيب بيعطي توازي.', 'إذن (MN) ∥ (BC).'] };
+  };
+  GEN.brAligne = function () {
+    var a = pick([2, 3, -2]), xa = ri(-2, 0), ya = ri(-1, 2);
+    var xb = xa + 1, yb = ya + a, xc = xa + 2, yc = ya + 2 * a;
+    return { prompt: 'A(' + xa + ' ; ' + ya + ')، B(' + xb + ' ; ' + yb + ')، C(' + xc + ' ; ' + yc + '). شو وضع النقط؟', kind: 'choice',
+      answer: 'على استقامة وحدة', correct: 'على استقامة وحدة',
+      choices: ['على استقامة وحدة', 'ما هنّ على استقامة وحدة', 'ما بنقدر نعرف من الإحداثيات'],
+      traps: [], steps: ['ميل (AB) = (' + yb + ' − ' + ya + ')/(' + xb + ' − ' + xa + ') = ' + a + '.', 'ميل (AC) = (' + yc + ' − ' + ya + ')/(' + xc + ' − ' + xa + ') = ' + a + '.', 'الميلين متساويين وفيهن نقطة مشتركة A، فالنقط على استقامة وحدة.'] };
+  };
+  GEN.brTrigSide = function () {
+    var hyp = ri(2, 6) * 2, ang = 60, adj = hyp / 2;
+    return { prompt: 'مثلث قائم الزاوية، الوتر = ' + hyp + ' سم وزاوية حادّة = 60°. احسب الضلع المجاور لهالزاوية (cos 60° = 0.5).',
+      placeholder: 'المجاور = …', kind: 'num', answer: adj, tol: 0.001,
+      traps: [{ v: String(hyp * 2), why: 'cos = المجاور ÷ الوتر، فالمجاور = الوتر × cos، مش ÷ cos.' }],
+      steps: ['cos = المجاور ÷ الوتر.', 'المجاور = ' + hyp + ' × 0.5 = ' + adj + ' سم.'] };
+  };
+  GEN.brSysGraph = function () {
+    var a = ri(2, 4), b1 = ri(-3, 3), b2 = b1 + pick([1, 2, 3, -1, -2]);
+    if (b2 === 0) b2 = b1 + 3;
+    return { prompt: 'الجملة: y = ' + a + 'x' + sb(b1) + ' و y = ' + a + 'x' + sb(b2) + '. شو عدد الحلول؟', kind: 'choice',
+      answer: 'ما في حل — المستقيمان متوازيان', correct: 'ما في حل — المستقيمان متوازيان',
+      choices: ['ما في حل — المستقيمان متوازيان', 'حل وحيد', 'حلول لا نهائية'],
+      traps: [], steps: ['نفس معامل directeur a = ' + a + ' يعني مستقيمين متوازيين.', 'متوازيان وغير منطبقين (b مختلف)، فما في نقطة تقاطع.', 'إذن ما في حل.'] };
+  };
+  GEN.brMediatrice = function () {
+    return { prompt: 'شو تعريف محور القطعة [AB]؟', kind: 'choice',
+      answer: 'المستقيم العمودي على [AB] والمارق من منتصفها', correct: 'المستقيم العمودي على [AB] والمارق من منتصفها',
+      choices: ['المستقيم العمودي على [AB] والمارق من منتصفها', 'المستقيم المارق من A و B', 'المستقيم الموازي لـ[AB] والمارق من منتصفها'],
+      traps: [], steps: ['محور القطعة عمودي عليها ومارق من منتصفها.', 'كل نقطة عليه بعدها عن A نفس بعدها عن B.'] };
+  };
+
+  w.GEN = GEN;
+})(window);
+
+/* ═══ توصيل العائلات: فصول كانت بلا تمارين مولّدة، وفصول رقيقة بتنوّع أسئلتها ═══ */
+(function (w) {
+  'use strict';
+  var C = w.CONTENT; if (!C || !C.chapters) return;
+  var EXTRA = {
+    'hom': [{ g: 'homPoint', n: 2 }, { g: 'homRatio', n: 1 }, { g: 'homFixed', n: 1 }],
+    'sim': [{ g: 'simRatio', n: 2 }, { g: 'simAngle', n: 1 }, { g: 'simCentre', n: 1 }],
+    'formes': [{ g: 'formType', n: 2 }, { g: 'formImage', n: 2 }],
+    'comb': [{ g: 'arrangement', n: 1 }],
+    'cplx-geo': [{ g: 'complexSetVar', n: 2 }],
+    'cplx-exp': [{ g: 'complexExpVar', n: 2 }],
+    'br-reels': [{ g: 'brInterval', n: 1 }],
+    'br-alg': [{ g: 'brEq', n: 1 }],
+    'br-droites-cercles': [{ g: 'brMediatrice', n: 1 }],
+    'br-proportion': [{ g: 'brCoeff', n: 1 }],
+    'br-droites-repere': [{ g: 'brSlope', n: 1 }],
+    'br-thales': [{ g: 'brThalesRec', n: 1 }],
+    'br-geo-analytique': [{ g: 'brAligne', n: 1 }],
+    'br-trigo': [{ g: 'brTrigSide', n: 1 }],
+    'br-systemes': [{ g: 'brSysGraph', n: 1 }]
+  };
+  C.chapters.forEach(function (ch) {
+    var add = EXTRA[ch.id]; if (!add) return;
+    var have = (ch.families || []).map(function (f) { return f.g; });
+    add.forEach(function (f) { if (have.indexOf(f.g) < 0) (ch.families = ch.families || []).push(f); });
+  });
+})(window);
+
+/* ═══ تنويع أسئلة الفصول اللي كانت بتكرّر نفس السؤال ═══ */
+(function (w) {
+  'use strict';
+  var GEN = w.GEN || {};
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[ri(0, a.length - 1)]; }
+  function cx(x, y) {
+    var xs = x < 0 ? '−' + (-x) : String(x);
+    if (y === 0) return xs;
+    var mag = Math.abs(y) === 1 ? 'i' : Math.abs(y) + 'i';
+    return xs + (y < 0 ? ' − ' + mag : ' + ' + mag);
+  }
+
+  // cplx-geo: مجموعات نقطية بأرقام متغيّرة
+  GEN.complexSetVar = function () {
+    if (Math.random() < 0.6) {
+      var a = ri(-4, 4), b = ri(-4, 4), r = ri(1, 6);
+      var right = 'cercle مركزها A(' + a + ',' + b + ') ونصف قطرها ' + r;
+      return { prompt: 'ensemble |z − (' + cx(a, b) + ')| = ' + r + ' بتمثّل؟', kind: 'choice',
+        answer: right, correct: right,
+        choices: [right, 'cercle مركزها O ونصف قطرها ' + r, 'cercle مركزها A(' + a + ',' + b + ') ونصف قطرها ' + (r * r), 'droite'],
+        traps: [], steps: ['|z − z_A| = r هي équation cercle مركزها A(' + a + ',' + b + ') ونصف قطرها r.', 'إذن cercle مركزها A(' + a + ',' + b + ') ونصف قطرها ' + r + '.'] };
+    }
+    var p = ri(-4, 4), q = ri(-4, 4); if (p === q) q = p + 2;
+    var mid = (p + q) / 2;
+    var right2 = 'محور عمودي على [AB] عند x = ' + mid;
+    return { prompt: 'ensemble |z − ' + p + '| = |z − ' + q + '| بتمثّل؟', kind: 'choice',
+      answer: right2, correct: right2,
+      choices: [right2, 'cercle مركزها O', 'محور أفقي عند y = ' + mid, 'المستقيم x = ' + p],
+      traps: [], steps: ['تساوي المسافتين إلى نقطتين ثابتتين يعني محور القطعة بينهما.', 'المنتصف هو x = (' + p + ' + ' + q + ')/2 = ' + mid + '.', 'إذن محور عمودي عند x = ' + mid + '.'] };
+  };
+
+  // cplx-exp: من الشكل الأُسّي للجبرى بأرقام متغيّرة
+  GEN.complexExpVar = function () {
+    var r = ri(1, 5), k = pick(['π/2', 'π', '3π/2']);
+    var x = k === 'π' ? -r : 0, y = k === 'π/2' ? r : (k === '3π/2' ? -r : 0);
+    var right = 'z = ' + cx(x, y);
+    var wrong = ['z = ' + cx(y, x), 'z = ' + cx(-x, -y), 'z = ' + cx(x === 0 ? r : 0, 0)];
+    return { prompt: 'z = ' + r + 'e^(i' + k + '). شو قيمته الجبرية؟', kind: 'choice',
+      answer: right, correct: right, choices: [right].concat(wrong), traps: [],
+      steps: ['e^(iθ) = cos θ + i sin θ.', k + ': cos = ' + (x === 0 ? '0' : '−1') + ' و sin = ' + (y === 0 ? '0' : (y > 0 ? '1' : '−1')) + '.', 'إذن z = ' + cx(x, y) + '.'] };
+  };
+
+  // br-droites-cercles: الوضع النسبي بكل الحالات
+  GEN.brTangente = function () {
+    var r = ri(3, 9), mode = pick(['eq', 'eq', 'out', 'in']);
+    var d = mode === 'eq' ? r : (mode === 'out' ? r + ri(1, 3) : Math.max(1, r - ri(1, 3)));
+    var ans = mode === 'eq' ? 'مماس' : (mode === 'out' ? 'خارجي' : 'قاطع');
+    return { prompt: 'دائرة نصف قطرها ' + r + ' سم، والمسافة من مركزها لمستقيم (d) هي ' + d + ' سم. شو وضع المستقيم بالنسبة للدائرة؟',
+      placeholder: 'اكتب: مماس / قاطع / خارجي', kind: 'choice', answer: ans, correct: ans,
+      choices: ['مماس', 'قاطع', 'خارجي'], traps: [],
+      steps: ['منقارن d مع r.', 'd = ' + d + ' و r = ' + r + '.',
+        mode === 'eq' ? 'd = r، فالمستقيم مماس بنقطة وحدة.' : (mode === 'out' ? 'd > r، فالمستقيم خارج الدائرة.' : 'd < r، فالمستقيم قاطع للدائرة بنقطتين.')] };
+  };
+
+  // br-trigo: كل ثلاثيات فيثاغورس الشائعة
+  GEN.brTrig = function () {
+    var t = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13],
+      [8, 15, 17], [15, 8, 17], [9, 12, 15], [12, 9, 15], [7, 24, 25], [20, 21, 29], [10, 24, 26]][ri(0, 12)];
+    return { prompt: 'مثلث قائم الزاوية: الوتر = ' + t[2] + ' والمقابل للزاوية = ' + t[1] + '. احسب sin للزاوية (بلا تقريب).',
+      placeholder: 'sin = …', kind: 'num', answer: t[1] / t[2], tol: 0.001,
+      traps: [{ v: String(t[0] / t[2]), why: 'هاد cos (المجاور ÷ الوتر). sin = المقابل ÷ الوتر.' }],
+      steps: ['sin = المقابل ÷ الوتر.', 'sin = ' + t[1] + ' ÷ ' + t[2] + '.', 'sin = ' + t[1] + '/' + t[2] + '.'] };
+  };
+
+  // app: مساحة بين منحنيين — معاملات أوسع وحالتين
+  GEN.areaBetween = function () {
+    var k = ri(1, 6);
+    if (Math.random() < 0.5) {
+      return { prompt: 'احسب aire بين courbes f(x) = ' + k + 'x² و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
+        placeholder: 'A = …', kind: 'num', answer: k / 6, tol: 0.002, traps: [{ v: String(k / 3), why: 'هي مساحة المثلث تحت g وحدها؛ لازم تطرح intégrale تبع f.' }],
+        steps: ['نقاط التقاطع: ' + k + 'x² = ' + k + 'x ⟹ x = 0 و x = 1.', 'بين 0 و1، g فوق f.', 'A = ∫₀¹ (' + k + 'x − ' + k + 'x²) dx = ' + k + '(1/2 − 1/3) = ' + k + '/6.'] };
+    }
+    return { prompt: 'احسب aire بين courbes f(x) = ' + k + 'x³ و g(x) = ' + k + 'x بين نقطتي تقاطعهما.',
+      placeholder: 'A = …', kind: 'num', answer: k / 4, tol: 0.002, traps: [{ v: String(k / 6), why: 'هيدي مساحة بين x² و x، مش بين x³ و x.' }],
+      steps: ['نقاط التقاطع: ' + k + 'x³ = ' + k + 'x ⟹ x = 0 و x = 1 (على المجال الموجب).', 'بين 0 و1، g فوق f.', 'A = ∫₀¹ (' + k + 'x − ' + k + 'x³) dx = ' + k + '(1/2 − 1/4) = ' + k + '/4.'] };
+  };
+
+  w.GEN = GEN;
+})(window);
+
+</script>
+<script>
+/* ═══ المرحلة 1 — Quiz (10 أسئلة) + مجموعة تمارين متدرّجة (5–8) ═══
+   كل سؤال جوابه من محرّك التوليد، والاختيارات الغلط بتتحقّق إنها فعلاً غلط. */
+(function (w) {
+  'use strict';
+  var C = w.CONTENT, GEN = w.GEN, E = w.Engine;
+  if (!C || !GEN || !E) return;
+  var MB = w.__mb || {};
+  var mathify = MB.mathify || function (s) { return esc(s); };
+  var promptify = MB.promptify || mathify;
+  var t = (w.I18N && w.I18N.t) ? w.I18N.t : function (k) { return k; };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function key(v) { return String(v == null ? '' : v).replace(/\s+/g, '').replace(/−/g, '-'); }
+  function parseSafe(s) { try { return E.parse(String(s)); } catch (e) { return null; } }
+  function numOf(s) { var a = parseSafe(s); if (!a) return NaN; try { return E.ev(a, {}); } catch (e) { return NaN; } }
+
+  function sameAnswer(user, inst) {
+    if (!String(user || '').trim()) return false;
+    if (inst.kind === 'num') {
+      var v = numOf(user); if (!isFinite(v)) return false;
+      return Math.abs(v - Number(inst.answer)) <= (inst.tol || 0.001);
+    }
+    return sameVal(user, inst.answer);
+  }
+  var PTS = [0.7, 1.3, 2.1, 3.7, 5.2, -1.4, -2.3];
+  function sampleVals(expr) {
+    var a = parseSafe(expr); if (!a) return null;
+    var out = [];
+    for (var i = 0; i < PTS.length; i++) {
+      var v = null;
+      try { var r = E.ev(a, { x: PTS[i], n: PTS[i], t: PTS[i] }); if (isFinite(r)) v = r; } catch (e) { v = null; }
+      out.push(v);
+    }
+    return out;
+  }
+  // نفس الدالة رياضياً؟ مقارنة عددية على نقاط ثابتة، وإلا مقارنة بنيوية
+  function sameVal(a, b) {
+    if (key(a) === key(b)) return true;
+    var A = sampleVals(a), B = sampleVals(b);
+    if (A && B) {
+      var cmp = 0, bad = false;
+      for (var i = 0; i < PTS.length; i++) {
+        if (A[i] == null || B[i] == null) continue;
+        cmp++;
+        if (Math.abs(A[i] - B[i]) > 1e-6 * Math.max(1, Math.abs(A[i]))) { bad = true; break; }
+      }
+      if (cmp >= 3 && !bad) return true;
+      if (cmp >= 3 && bad) return false;
+    }
+    var pa = parseSafe(a), pb = parseSafe(b);
+    if (!pa || !pb) return false;
+    try { return E.same(pa, pb); } catch (e) { return false; }
+  }
+
+  function equiv(v, inst) {
+    if (inst.kind === 'num') {
+      var n = Number(v); if (!isFinite(n)) return key(v) === key(inst.answer);
+      return Math.abs(n - Number(inst.answer)) <= (inst.tol || 0.001);
+    }
+    return sameVal(v, inst.answer);
+  }
+
+  // عائلات الفصل اللي عندها مولّد فعلاً
+  function fams(ch) { return (ch.families || []).filter(function (f) { return typeof GEN[f.g] === 'function'; }); }
+  function makeInst(f) { var inst = GEN[f.g](); inst.family = f.g; if (inst.kind === 'choice' && !inst.correct) inst.correct = inst.answer; return inst; }
+  // عرض الأرقام: عدد صحيح، وإلا كسر بسيط، وإلا أربع خانات
+  function fmtVal(v) {
+    var str = String(v == null ? '' : v).trim();
+    if (!/^-?\d+(\.\d+)?$/.test(str)) return str;
+    var n = Number(str);
+    if (!isFinite(n)) return str;
+    if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+    for (var q = 2; q <= 40; q++) {
+      var p2 = n * q;
+      if (Math.abs(p2 - Math.round(p2)) < 1e-9) return Math.round(p2) + '/' + q;
+    }
+    return String(Math.round(n * 10000) / 10000);
+  }
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t2 = a[i]; a[i] = a[j]; a[j] = t2; } return a; }
+
+  // ── سؤال اختيار من متعدّد، مبني على جواب المولّد ─────────────────────
+  function buildQuestion(f) {
+    var inst = makeInst(f);
+    if (inst.kind === 'choice') {
+      var correct = String(inst.correct || inst.answer);
+      var opts = (inst.choices || []).map(String);
+      if (opts.indexOf(correct) < 0) opts.unshift(correct);
+      opts = opts.filter(function (v, i) { return opts.indexOf(v) === i; });
+      if (opts.length < 2) return null;
+      return { prompt: inst.prompt, options: shuffle(opts), correct: correct, steps: inst.steps || [], family: f.g };
+    }
+    var seen = {}, list = [];
+    function add(v) {
+      if (v == null) return;
+      var k = key(v); if (!k || seen[k]) return;
+      if (equiv(v, inst)) return;
+      for (var z = 0; z < list.length; z++) if (sameVal(v, list[z])) return;
+      seen[k] = 1; list.push(String(v));
+    }
+    (inst.traps || []).forEach(function (tr) { add(tr.v); });
+    var addRaw = add;
+    add = function (v) { if (v != null && inst.kind !== 'choice' && Math.abs(Number(v)) < 1e-12 && Math.abs(Number(inst.answer)) > 1e-12 && !/[a-zA-Z]/.test(String(v))) return; addRaw(v); };
+    for (var i = 0; i < 14 && list.length < 3; i++) {
+      try { var o = GEN[f.g](); add(o.kind === 'choice' ? (o.correct || o.answer) : o.answer); } catch (e) { }
+    }
+    if (list.length < 3 && inst.kind === 'num') {
+      var base = Number(inst.answer);
+      [1, -1, 2, -2, 10, 0.5].forEach(function (d) { if (list.length < 3) add(String(Math.round((base + d) * 1000) / 1000)); });
+    }
+    if (list.length < 2) return null;
+    var opts2 = shuffle([String(inst.answer)].concat(list)).map(fmtVal);
+    return { prompt: inst.prompt, options: opts2, correct: fmtVal(String(inst.answer)), steps: inst.steps || [], family: f.g, kind: inst.kind };
+  }
+
+  function buildQuiz(ch, n) {
+    var list = fams(ch); if (!list.length) return [];
+    var out = [], counts = {}, turn = 0;
+    function pass(maxSame, tries) {
+      var guard = 0;
+      while (out.length < n && guard++ < tries) {
+        var f = list[turn % list.length]; turn++;
+        var q = buildQuestion(f); if (!q) continue;
+        var k = key(q.prompt), c = counts[k] || 0;
+        if (c >= maxSame) continue;
+        counts[k] = c + 1; out.push(q);
+      }
+    }
+    pass(1, n * 30);
+    if (out.length < n) pass(3, n * 20);
+    if (out.length < n) pass(99, n * 10);
+    return out.slice(0, n);
+  }
+
+  // ── الحفظ: على الجهاز + على حساب الطالب ──────────────────────────────
+  var LKEY = 'bac_quiz_v1';
+  function readScores() { try { return JSON.parse(localStorage.getItem(LKEY) || '{}'); } catch (e) { return {}; } }
+  function writeScores(o) { try { localStorage.setItem(LKEY, JSON.stringify(o)); } catch (e) { } }
+  function API() { return (location.hostname.indexOf('pages.dev') > -1 ? '' : 'https://bac-maths-95c.pages.dev') + '/api'; }
+  function account() { try { return JSON.parse(localStorage.getItem('bac_student') || 'null'); } catch (e) { return null; } }
+
+  function saveScore(chId, score, total) {
+    var all = readScores(), prev = all[chId];
+    if (!prev || score > prev.best) all[chId] = { best: score, total: total, at: new Date().toISOString() };
+    writeScores(all);
+    var s = account();
+    if (s && s.token) {
+      fetch(API() + '/quiz', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ token: s.token, chapter: chId, score: score, total: total }) }).catch(function () { });
+    }
+  }
+  var pulled = false;
+  function pullScores() {
+    var s = account(); if (!s || !s.token || pulled) return;
+    pulled = true;
+    fetch(API() + '/quiz?token=' + encodeURIComponent(s.token)).then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.quiz) return;
+        var all = readScores(), changed = false;
+        j.quiz.forEach(function (row) {
+          var p = all[row.chapter];
+          if (!p || (row.score | 0) > p.best) { all[row.chapter] = { best: row.score | 0, total: row.total | 0, at: row.taken_at }; changed = true; }
+        });
+        if (changed) writeScores(all);
+      }).catch(function () { });
+  }
+
+  // ── واجهة الـQuiz ────────────────────────────────────────────────────
+  var S = {};
+  function st(ch) { if (!S[ch.id]) S[ch.id] = { qs: buildQuiz(ch, 10), i: 0, score: 0, picked: null, done: false }; return S[ch.id]; }
+
+  function renderQ(ch, s) {
+    var best = readScores()[ch.id];
+    var head = '<div class="qhead"><span class="tag">Quiz</span><span class="n">' +
+      (s.done ? s.score + ' / ' + s.qs.length : (s.i + 1) + ' / ' + s.qs.length) + '</span></div>';
+    if (!s.qs.length) return head + '<p class="qtext">' + esc(t('noExercises')) + '</p>';
+
+    if (s.done) {
+      var pct = Math.round(s.score / s.qs.length * 100);
+      var msg = s.score === s.qs.length ? 'كامل مضبوط.' : (pct >= 70 ? 'منيح — راجع الأغلاط وشوف الحل.' : 'لازم ترجع للدرس قبل ما تكمّل.');
+      return head +
+        '<div class="qz-score"><b>' + s.score + ' / ' + s.qs.length + '</b><span>' + pct + '%</span></div>' +
+        '<p class="qtext">' + msg + (best && best.best >= s.score ? ' <span class="qz-best">أفضل نتيجة عندك: ' + best.best + ' / ' + best.total + '</span>' : '') + '</p>' +
+        '<div class="qz-review">' + s.qs.map(function (q, k) {
+          var ok = s.answers && s.answers[k];
+          return '<div class="qz-row ' + (ok ? 'ok' : 'bad') + '"><i>' + (k + 1) + '</i><span>' + mathify(q.prompt) + '</span>' +
+            (ok ? '<em>صح</em>' : '<em>' + mathify(q.correct) + '</em>') + '</div>';
+        }).join('') + '</div>' +
+        '<button class="btn" onclick="QUIZ.restart(\'' + ch.id + '\')">أعد الـquiz</button>';
+    }
+
+    var q = s.qs[s.i];
+    var html = head + '<div class="qz-bar"><i style="width:' + Math.round(s.i / s.qs.length * 100) + '%"></i></div>' +
+      '<p class="qtext">' + mathify(q.prompt) + '</p><div class="qz-opts">';
+    q.options.forEach(function (o, k) {
+      var cls = 'btn ghost qz-o';
+      if (s.picked !== null) {
+        if (key(o) === key(q.correct)) cls += ' ok';
+        else if (k === s.picked) cls += ' bad';
+      }
+      html += '<button class="' + cls + '"' + (s.picked !== null ? ' disabled' : '') + ' onclick="QUIZ.pick(\'' + ch.id + '\',' + k + ')">' + mathify(o) + '</button>';
+    });
+    html += '</div>';
+    if (s.picked !== null) {
+      var good = key(q.options[s.picked]) === key(q.correct);
+      html += '<div class="feedback show ' + (good ? 'ok' : 'bad') + '"><b>' + (good ? t('okTitle') : t('badTitle')) + '</b>' +
+        (good ? t('okWhy') : 'الجواب الصح: ' + mathify(q.correct) + '.') + '</div>';
+      if (q.steps && q.steps.length) html += '<div class="steps show"><ol>' + q.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
+      html += '<button class="btn" style="margin-top:12px;width:100%" onclick="QUIZ.next(\'' + ch.id + '\')">' + (s.i === s.qs.length - 1 ? 'شوف النتيجة' : t('nextStep')) + '</button>';
+    }
+    return html;
+  }
+
+  function paint(ch) {
+    var host = document.getElementById('quizmount'); if (!host) return;
+    var s = st(ch);
+    host.innerHTML = renderQ(ch, s);
+  }
+
+  var QUIZ = {
+    mount: function (ch) { pullScores(); paint(ch); },
+    pick: function (chId, k) {
+      var ch = chapterById(chId), s = ch && st(ch); if (!s || s.done || s.picked !== null) return;
+      s.picked = k;
+      if (!s.answers) s.answers = {};
+      var good = key(s.qs[s.i].options[k]) === key(s.qs[s.i].correct);
+      s.answers[s.i] = good;
+      if (good) s.score++;
+      paint(ch);
+    },
+    next: function (chId) {
+      var ch = chapterById(chId), s = ch && st(ch); if (!s) return;
+      if (s.i < s.qs.length - 1) { s.i++; s.picked = null; paint(ch); return; }
+      s.done = true;
+      saveScore(chId, s.score, s.qs.length);
+      paint(ch);
+    },
+    restart: function (chId) {
+      var ch = chapterById(chId); if (!ch) return;
+      S[chId] = { qs: buildQuiz(ch, 10), i: 0, score: 0, picked: null, done: false, answers: {} };
+      paint(ch);
+    },
+    build: buildQuiz
+  };
+
+  // ── مجموعة التمارين المتدرّجة ────────────────────────────────────────
+  var LEVELS = {};
+  ((C.generators || []) || []).forEach(function (g) { LEVELS[g.id] = g.level; });
+  var LEVEL_AR = { easy: 'facile', medium: 'moyen', exam: 'examen' };
+  var GS = {};
+
+  function buildSet(ch, n) {
+    var list = fams(ch); if (!list.length) return [];
+    var order = { easy: 0, medium: 1, exam: 2 };
+    var pool = list.slice().sort(function (a, b) { return (order[LEVELS[a.g]] ?? 1) - (order[LEVELS[b.g]] ?? 1); });
+    var out = [], used = {}, guard = 0, turn = 0;
+    while (out.length < n && guard++ < n * 12) {
+      var f = pool[turn % pool.length]; turn++;
+      var inst = makeInst(f), g2 = 0;
+      while (used[key(inst.prompt)] && g2++ < 6) inst = makeInst(f);
+      if (used[key(inst.prompt)]) continue;
+      used[key(inst.prompt)] = 1;
+      out.push({ inst: inst, level: LEVELS[f.g] || 'medium' });
+    }
+    return out;
+  }
+
+  function setState(ch) { if (!GS[ch.id]) GS[ch.id] = { items: buildSet(ch, 6), res: {} }; return GS[ch.id]; }
+
+  function renderSet(ch, s) {
+    var html = '<div class="qhead"><span class="tag">' + esc(t('exerciseSet')) + '</span><span class="n">1 – ' + (s.items.length + 1) + '</span></div>';
+    html += '<p class="qz-note">التمرين الأول فوق. وهيدي تمارين متدرّجة على نفس الدرس: من الأسهل للأصعب.</p>';
+    s.items.forEach(function (it, i) {
+      var inst = it.inst, r = s.res[i];
+      html += '<div class="gex-item"><div class="gex-head"><span class="gex-n">' + (i + 2) + '</span>' +
+        '<span class="gex-lv">' + (LEVEL_AR[it.level] || it.level) + '</span></div>' +
+        '<p class="qtext">' + promptify(inst.prompt) + '</p>';
+      if (inst.kind === 'choice') {
+        html += '<div class="qz-opts">' + (inst.choices || []).map(function (c, k) {
+          var cls = 'btn ghost qz-o';
+          if (r) { if (key(c) === key(inst.correct)) cls += ' ok'; else if (k === r.pick) cls += ' bad'; }
+          return '<button class="' + cls + '"' + (r ? ' disabled' : '') + ' onclick="GEX.pick(\'' + ch.id + '\',' + i + ',' + k + ')">' + mathify(c) + '</button>';
+        }).join('') + '</div>';
+      } else {
+        html += '<div class="answer-row"><input id="gx' + i + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(inst.placeholder || 'اكتب جوابك') + '"' +
+          (r ? ' value="' + esc(r.val || '') + '" disabled' : '') + ' onkeydown="if(event.key===\'Enter\')GEX.check(\'' + ch.id + '\',' + i + ')">' +
+          '<button class="btn"' + (r ? ' disabled' : '') + ' onclick="GEX.check(\'' + ch.id + '\',' + i + ')">' + esc(t('correct')) + '</button></div>';
+      }
+      if (r) {
+        html += '<div class="feedback show ' + (r.ok ? 'ok' : 'bad') + '"><b>' + (r.ok ? t('okTitle') : t('badTitle')) + '</b>' +
+          (r.ok ? t('okWhy') : (r.named ? r.why : 'الجواب الصح: ' + mathify(fmtVal(inst.answer)) + '.')) + '</div>';
+        if (inst.steps && inst.steps.length) html += '<div class="steps show"><ol>' + inst.steps.map(function (x) { return '<li>' + mathify(x) + '</li>'; }).join('') + '</ol></div>';
+      }
+      html += '</div>';
+    });
+    return html;
+  }
+
+  function paintSet(ch) {
+    var host = document.getElementById('gexmount'); if (!host) return;
+    var s = setState(ch);
+    if (!s.items.length) { host.style.display = 'none'; return; }
+    host.innerHTML = renderSet(ch, s);
+  }
+
+  function record(chId, ok) {
+    var p; try { p = JSON.parse(localStorage.getItem('bac_progress') || '{}'); } catch (e) { p = {}; }
+    var c = p[chId] || { ok: 0, tries: 0 };
+    c.tries = (c.tries || 0) + 1; if (ok) c.ok = (c.ok || 0) + 1;
+    p[chId] = c;
+    try { localStorage.setItem('bac_progress', JSON.stringify(p)); } catch (e) { }
+    if (w.BAC_ACCOUNTS && w.BAC_ACCOUNTS.afterAnswer) { try { w.BAC_ACCOUNTS.afterAnswer(chId); } catch (e) { } }
+    var qc = document.getElementById('qcount');
+    if (qc) qc.textContent = c.ok + ' صح / ' + c.tries;
+  }
+
+  var GEX = {
+    mount: function (ch) { paintSet(ch); },
+    build: buildSet,
+    _state: GS,
+    check: function (chId, i) {
+      var ch = chapterById(chId), s = ch && setState(ch); if (!s) return;
+      var it = s.items[i]; if (!it || s.res[i]) return;
+      var inp = document.getElementById('gx' + i);
+      var val = inp ? inp.value : '';
+      if (!String(val).trim()) { if (inp) inp.focus(); return; }
+      var ok = sameAnswer(val, it.inst);
+      var named = false, why = '';
+      if (!ok) {
+        (it.inst.traps || []).forEach(function (tr) { if (!named && sameAnswer(val, { kind: it.inst.kind, answer: tr.v, tol: it.inst.tol })) { named = true; why = tr.why; } });
+      }
+      s.res[i] = { ok: ok, val: val, named: named, why: why };
+      record(chId, ok);
+      paintSet(ch);
+    },
+    pick: function (chId, i, k) {
+      var ch = chapterById(chId), s = ch && setState(ch); if (!s) return;
+      var it = s.items[i]; if (!it || s.res[i]) return;
+      var ok = key(it.inst.choices[k]) === key(it.inst.correct);
+      s.res[i] = { ok: ok, pick: k, val: it.inst.choices[k], named: false, why: '' };
+      record(chId, ok);
+      paintSet(ch);
+    }
+  };
+
+  function chapterById(id) {
+    var list = (C.chapters || []);
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  // ── تمرير الفيديو تحت الهيدر لمّا ينضغط play ─────────────────────────
+  if (w.APP && typeof w.APP.play === 'function' && !w.APP.__scrollPatched) {
+    var orig = w.APP.play;
+    w.APP.play = function (id) {
+      orig(id);
+      try {
+        requestAnimationFrame(function () {
+          var v = document.querySelector('.video');
+          if (!v) return;
+          var top = document.querySelector('.top');
+          var h = (top && top.offsetHeight) || 0;
+          var box = v.getBoundingClientRect();
+          if (box.top < h + 6) {
+            var y = box.top + (window.pageYOffset || document.documentElement.scrollTop || 0) - h - 10;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          }
+        });
+      } catch (e) { }
+    };
+    w.APP.__scrollPatched = true;
+  }
+
+  w.QUIZ = QUIZ; w.GEX = GEX;
+  if (w.APP && w.APP.refresh) { try { w.APP.refresh(); } catch (e) { } }
 })(window);
 
 </script>
